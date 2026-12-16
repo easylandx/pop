@@ -50,11 +50,30 @@ small{display:block;opacity:.75;margin-top:4px}
 .frame{flex:1;min-height:0;position:relative;overflow:hidden}
 .frame iframe{position:absolute;top:0;left:50%;border:0;background:#fff;box-shadow:0 8px 30px #0002;transform-origin:top center}
 footer{text-align:center;padding:14px;background:#fff6b8;font-size:.9rem}footer a{color:#6d28d9;font-weight:700}
+.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#helpBtn{width:42px;height:42px;flex:none;padding:0;border-radius:50%;border:2px solid #2b2130;background:#eeff00;color:#2b2130;font:italic 800 24px/1 Georgia,"Times New Roman",serif;box-shadow:0 0 6px #eeff00,0 0 16px #eeff00}
+.link{display:block;border:0;border-radius:6px;background:none;padding:8px 0 0;color:#2457d6;text-decoration:underline;margin:0 auto}
+#help{width:min(620px,calc(100% - 24px));max-height:min(88vh,88dvh);padding:0;border:0;border-radius:22px;background:#fdfbe6;color:#2b2130;box-shadow:0 24px 70px #0005;overscroll-behavior:contain}
+#help::backdrop{background:#2b213080}
+.help-head{position:sticky;top:0;z-index:1;display:flex;gap:8px;align-items:center;padding:12px 14px;background:linear-gradient(110deg,#fff07a,#8ee8e0 55%,#d9b8ff)}
+.help-head h2{flex:1;min-width:0;margin:0;font-size:1.15rem;line-height:1.25}
+.help-head button{padding:6px 11px}
+#helpBody{padding:2px 14px 6px}
+#helpBody section{margin-top:12px;padding:14px;border-radius:16px;background:#fff}
+#helpBody section.hot{background:#fff1c7}
+#helpBody h3{margin:0 0 6px;font-size:1.02rem}
+#helpBody ul,#helpBody ol{margin:0;padding-left:20px}#helpBody li{margin-top:7px}
+#helpBody code{background:#f1e9ff;border-radius:6px;padding:1px 5px;font-size:.88em;overflow-wrap:anywhere}
+#helpBody a{color:#2457d6;font-weight:700}
+#helpBody details{margin-top:10px}#helpBody summary{cursor:pointer;font-weight:700}
+.help-foot{padding:6px 14px 16px}.help-foot button{width:100%}
+html:has(#help[open]){overflow:hidden}
+#copyToken.ok{background:#2e7d32;border-color:#2e7d32;color:#fff}
 @media(max-width:860px){.app{grid-template-columns:1fr}.stage{position:static;height:82vh}}
 </style>
 </head>
 <body>
-<header><div><h1>🎈 Pop</h1><p data-t="tag"></p></div><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></header>
+<header><div><h1>🎈 Pop</h1><p data-t="tag"></p></div><div class="head-actions"><button type="button" id="helpBtn" data-help aria-haspopup="dialog">i</button><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></div></header>
 <main class="app">
 <form class="editor" id="form" autocomplete="off">
   <button type="button" class="wide main" id="demo" data-t="demo"></button>
@@ -101,9 +120,11 @@ footer{text-align:center;padding:14px;background:#fff6b8;font-size:.9rem}footer 
       <small data-t="genNote"></small>
       <button type="button" class="wide main" id="getToken" data-t="genBtn"></button>
       <div id="genOut" role="status"></div>
+      <button type="button" class="link" data-help data-t="needHelp" aria-haspopup="dialog"></button>
     </div>
     <label for="token" data-t="token"></label>
-    <div class="row"><input id="token" type="password" class="grow" autocomplete="off"><button type="button" id="forget" data-t="forget"></button></div>
+    <div class="row"><input id="token" type="password" class="grow" autocomplete="off"><button type="button" id="copyToken" aria-live="polite"></button><button type="button" id="forget" data-t="forget"></button></div>
+    <p class="msg" id="copyMsg" role="status"></p>
     <small data-t="tokenHelp"></small>
     <button type="button" class="wide main" id="surge" data-t="pubSurge"></button>
     <div id="surgeOut"></div>
@@ -117,6 +138,13 @@ footer{text-align:center;padding:14px;background:#fff6b8;font-size:.9rem}footer 
   <div class="frame" id="frame"><iframe id="view" title="Preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
 </section>
 </main>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="help-head"><h2 id="helpTitle" data-t="helpTitle"></h2>
+    <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
+    <button type="button" id="helpX">✕</button></div>
+  <div id="helpBody"></div>
+  <div class="help-foot"><button type="button" class="main" id="helpOk" data-t="helpOk"></button></div>
+</dialog>
 <footer>© 2026 <a href="https://easylandx.github.io/" target="_blank" rel="noopener">EasyLandX</a> · Pop</footer>
 
 <script>
@@ -128,7 +156,8 @@ const $ = id => document.getElementById(id);
 const FIELDS = ["title","tagline","services","phone","email","address","instagram","website","slug"];
 
 const UI = {
-en:{tag:"Your one-page website in under a minute",demo:"🎲 Fill Random Demo",secText:"Your page",title:"Site title / name",tagline:"Tagline / short bio",services:"Services or highlights, one per line",
+en:{helpBtn:"Help / How to publish",needHelp:"Need help?",helpTitle:"About Pop & help",helpOk:"Got it",close:"Close",copyTok:"Copy",copiedTok:"✓ Copied!",copyEmpty:"There's no token to copy yet.",copyFail:"Your browser blocked copying. Try again, or open Pop in Safari or Chrome.",
+tag:"Your one-page website in under a minute",demo:"🎲 Fill Random Demo",secText:"Your page",title:"Site title / name",tagline:"Tagline / short bio",services:"Services or highlights, one per line",
 secContact:"Contact and links (all optional)",phone:"Phone / WhatsApp, with country code",isWa:"This number has WhatsApp",address:"Address",website:"Website / link",
 secStyle:"Theme and style",accent:"Accent colour",secPhotos:"Photos (up to 6, the first is the cover)",drop:"Drop images here, or tap to choose",query:"Search free photos (English words work best)",find:"✨ Fetch Free Photos",
 credit:"From Wikimedia Commons. Authors and licences are credited on your page.",secPublish:"Download or publish",zip:"Download ZIP",slug:"Page name (subdomain)",token:"Surge token",forget:"Forget",
@@ -142,7 +171,8 @@ freeNote:"Free plan: 1 site, up to 3 MB, with a Tiiny Host banner. Sign in at le
 full:"You already have 6 photos.",badPhoto:"Could not read that image.",searching:"Searching…",none:"No photos found. Try other words.",netPhoto:"Could not load photos. Check your connection or upload your own.",added:"Photo added.",
 cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
 preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
-es:{tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
+es:{helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Pop y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Pop en Safari o Chrome.",
+tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
 secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
 secStyle:"Tema y estilo",accent:"Color de acento",secPhotos:"Fotos (hasta 6, la primera es la portada)",drop:"Arrastra imágenes aquí o toca para elegir",query:"Buscar fotos gratis (mejor en inglés)",find:"✨ Buscar fotos gratis",
 credit:"De Wikimedia Commons. Tu página cita autores y licencias.",secPublish:"Descargar o publicar",zip:"Descargar ZIP",slug:"Nombre de la página (subdominio)",token:"Token de Surge",forget:"Olvidar",
@@ -156,6 +186,92 @@ freeNote:"Plan gratis: 1 web, hasta 3 MB, con un banner de Tiiny Host. Entra al 
 full:"Ya tienes 6 fotos.",badPhoto:"No se pudo leer esa imagen.",searching:"Buscando…",none:"No hay fotos. Prueba con otras palabras.",netPhoto:"No se pudieron cargar las fotos. Revisa la conexión o sube las tuyas.",added:"Foto añadida.",
 cover:"Portada",makeCover:"Usar de portada",remove:"Quitar",needTitle:"Escribe primero un título.",needToken:"Pega primero tu token de Surge.",needCode:"Escribe primero el código de acceso.",busy:"Publicando…",live:"Publicada:",copy:"Copiar enlace",copied:"Copiado",
 preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
+
+const HELP = {
+en:`<section><h3>🎈 What is Pop?</h3>
+Pop turns a short form into a real one-page website for your business, project or yourself. No code, no design skills, no terminal. It's made for shops, freelancers, workshops, studios and anyone who needs a link to share.</section>
+<section><h3>⚙️ How it works</h3><ol>
+<li><b>Write</b> your name, a short description and your services.</li>
+<li><b>Add your contact details</b> you want people to see. Empty fields don't appear.</li>
+<li><b>Pick a style</b> and an accent colour.</li>
+<li><b>Add photos</b>, yours or free ones.</li>
+<li><b>Check the preview</b>, which updates as you type.</li>
+<li><b>Download or publish</b> your page and share the link.</li></ol></section>
+<section><h3>✨ All features</h3><ul>
+<li>🎲 <b>Random demo</b>: fills in a sample business so you can try Pop in one tap.</li>
+<li>🎨 <b>3 styles</b>: Minimal Card, Bold Editorial and Warm Local Shop, with 5 preset colours or any colour you like.</li>
+<li>🖼️ <b>Up to 6 photos</b>: a cover plus a gallery, resized automatically.</li>
+<li>🔎 <b>Free photo search</b> on Wikimedia Commons, with author and licence credited on your page.</li>
+<li>💬 <b>Contact buttons</b>: WhatsApp, call, email, map, Instagram and your website.</li>
+<li>📱 <b>Live preview</b> in mobile or desktop view.</li>
+<li>🔍 <b>Search and sharing tags</b>: title and description for Google and link previews, plus your cover photo when published.</li>
+<li>📦 <b>ZIP download</b>: your page and photos, compressed if needed to try to fit Tiiny Host's free 3 MB limit.</li>
+<li>🚀 <b>Publishing</b>: to your own <code>.surge.sh</code> link, or to Tiiny Host if you have an access code.</li>
+<li>🔗 <b>Link + QR code</b> as soon as you publish.</li>
+<li>🔑 <b>Surge token tools</b>: get it, copy it, forget it, resend the verification email.</li>
+<li>💾 <b>Autosave</b>: your texts and style are remembered in this browser. Photos are not, so add them again after a reload.</li>
+<li>🌍 <b>English and Spanish</b>, for both Pop and the page it creates.</li></ul></section>
+<section><h3>🔑 Step 1: Get your free Surge token (zero terminal needed)</h3><ol>
+<li>Surge.sh has no classic web signup dashboard. The <b>Get Free Surge Token</b> box in Pop creates your free Surge account automatically.</li>
+<li>Enter your <b>email</b> (e.g. <code>you@gmail.com</code>) and choose a <b>new password for Surge</b>. <b>Do not use your Gmail or email password.</b></li>
+<li>Tap <b>Get Free Surge Token</b>. Your token is filled in and saved in this browser.</li></ol></section>
+<section class="hot"><h3>📬 Step 2: Verify your email (important!)</h3><ul>
+<li>Right away, look for an email from <code>surge.sh</code> in your inbox, <b>Spam</b> and <b>Promotions</b>, and click the verification link.</li>
+<li><b>Why:</b> until you verify, a new account's sites are visible for only <b>90 minutes</b>. Verifying unlocks <b>permanent free <code>.surge.sh</code> hosting</b> (Surge's normal limits apply). If the 90 minutes already passed, verify and your site comes back.</li>
+<li>No email? Tap <b>Resend Verification Email</b>, which appears below the token box after you get your token. Don't see it? Tap <b>Get Free Surge Token</b> again.</li></ul></section>
+<section><h3>🚀 Step 3: Publish and update anytime</h3><ul>
+<li>Type a page name (the slug), e.g. <code>my-shop</code>, and tap <b>Publish to Surge.sh</b>. Your site goes live at <code>https://my-shop.surge.sh</code>. If the name is taken, try another.</li>
+<li>To update it later, edit your fields and tap <b>Publish to Surge.sh</b> again with the <b>same slug</b> and the <b>same Surge account</b>.</li></ul></section>
+<section><h3>🛟 How to recover or replace a lost token</h3><ul>
+<li><b>New browser or device:</b> enter the same email + Surge password in <b>Get Free Surge Token</b> again to get a token for your existing account.</li>
+<li><b>Saved copy:</b> use the <b>Copy</b> button next to the token field and keep it in your password manager. Never share it: it gives access to your Surge account.</li>
+<li><b>Forgot your Surge password:</b> Pop can't reset it. Email <a href="mailto:support@surge.sh">support@surge.sh</a> from your registered email, or create a fresh account with another email (or a Gmail alias like <code>you+pop@gmail.com</code>) in 10 seconds. A new account <b>can't update sites published with the old one</b>, so you'd publish under a new slug.</li></ul>
+<details><summary>Optional terminal shortcuts (for developers)</summary><ul>
+<li>See your token: <code>npx surge token</code></li>
+<li>Switch accounts: <code>npx surge logout</code>, then <code>npx surge token</code>. Careful: logout <b>permanently expires</b> the token that terminal was using. If it's the one saved in Pop, you'll need a new one.</li>
+<li>Reset your password: run <code>npx surge login</code>. After three wrong passwords, Surge offers to email you reset instructions.</li></ul></details></section>`,
+es:`<section><h3>🎈 ¿Qué es Pop?</h3>
+Pop convierte un formulario corto en una web real de una página para tu negocio, tu proyecto o para ti. Sin código, sin saber diseño y sin terminal. Está pensado para tiendas, autónomos, talleres, estudios y cualquiera que necesite un enlace para compartir.</section>
+<section><h3>⚙️ Cómo funciona</h3><ol>
+<li><b>Escribe</b> tu nombre, una descripción corta y tus servicios.</li>
+<li><b>Añade los datos de contacto</b> que quieras mostrar. Los campos vacíos no aparecen.</li>
+<li><b>Elige un estilo</b> y un color de acento.</li>
+<li><b>Añade fotos</b>, tuyas o gratuitas.</li>
+<li><b>Revisa la vista previa</b>, que se actualiza mientras escribes.</li>
+<li><b>Descarga o publica</b> tu página y comparte el enlace.</li></ol></section>
+<section><h3>✨ Todas las funciones</h3><ul>
+<li>🎲 <b>Ejemplo aleatorio</b>: rellena un negocio de muestra para probar Pop con un toque.</li>
+<li>🎨 <b>3 estilos</b>: Minimal Card, Bold Editorial y Warm Local Shop, con 5 colores listos o el color que quieras.</li>
+<li>🖼️ <b>Hasta 6 fotos</b>: portada y galería, redimensionadas automáticamente.</li>
+<li>🔎 <b>Buscador de fotos gratis</b> en Wikimedia Commons, con autor y licencia citados en tu página.</li>
+<li>💬 <b>Botones de contacto</b>: WhatsApp, llamar, email, mapa, Instagram y tu web.</li>
+<li>📱 <b>Vista previa en vivo</b> en móvil o escritorio.</li>
+<li>🔍 <b>Etiquetas para buscar y compartir</b>: título y descripción para Google y vistas previas de enlaces, más tu foto de portada al publicar.</li>
+<li>📦 <b>Descarga en ZIP</b>: tu página y tus fotos, comprimidas si hace falta para intentar caber en los 3 MB gratis de Tiiny Host.</li>
+<li>🚀 <b>Publicación</b>: en tu propio enlace <code>.surge.sh</code>, o en Tiiny Host si tienes un código de acceso.</li>
+<li>🔗 <b>Enlace + código QR</b> nada más publicar.</li>
+<li>🔑 <b>Herramientas para el token de Surge</b>: conseguirlo, copiarlo, olvidarlo y reenviar el correo de verificación.</li>
+<li>💾 <b>Autoguardado</b>: tus textos y tu estilo se recuerdan en este navegador. Las fotos no, así que añádelas otra vez si recargas.</li>
+<li>🌍 <b>Inglés y español</b>, tanto Pop como la página que crea.</li></ul></section>
+<section><h3>🔑 Paso 1: Consigue tu token gratis de Surge (sin terminal)</h3><ol>
+<li>Surge.sh no tiene el típico panel web de registro. La casilla <b>Obtener token gratis de Surge</b> de Pop crea tu cuenta gratis automáticamente.</li>
+<li>Escribe tu <b>correo</b> (p. ej. <code>tu@gmail.com</code>) y elige una <b>contraseña nueva para Surge</b>. <b>No uses la contraseña de tu Gmail ni de tu correo.</b></li>
+<li>Toca <b>Obtener token gratis de Surge</b>. Tu token se rellena solo y se guarda en este navegador.</li></ol></section>
+<section class="hot"><h3>📬 Paso 2: Verifica tu correo (¡importante!)</h3><ul>
+<li>Nada más hacerlo, busca un correo de <code>surge.sh</code> en tu bandeja de entrada, en <b>Spam</b> y en <b>Promociones</b>, y haz clic en el enlace de verificación.</li>
+<li><b>Por qué:</b> hasta que verifiques, las webs de una cuenta nueva solo se ven <b>90 minutos</b>. Al verificar desbloqueas el <b>alojamiento gratis y permanente en <code>.surge.sh</code></b> (con los límites normales de Surge). Si ya pasaron los 90 minutos, verifica y tu web vuelve.</li>
+<li>¿No llegó? Toca <b>Reenviar correo de verificación</b>, que aparece debajo de la casilla del token después de conseguirlo. ¿No lo ves? Toca otra vez <b>Obtener token gratis de Surge</b>.</li></ul></section>
+<section><h3>🚀 Paso 3: Publica y actualiza cuando quieras</h3><ul>
+<li>Escribe un nombre de página (el subdominio), p. ej. <code>mi-tienda</code>, y toca <b>Publicar en Surge.sh</b>. Tu web estará en <code>https://mi-tienda.surge.sh</code>. Si el nombre está ocupado, prueba otro.</li>
+<li>Para actualizarla, edita tus campos y toca otra vez <b>Publicar en Surge.sh</b> con el <b>mismo nombre</b> y la <b>misma cuenta de Surge</b>.</li></ul></section>
+<section><h3>🛟 Cómo recuperar o sustituir un token perdido</h3><ul>
+<li><b>Otro navegador o dispositivo:</b> escribe el mismo correo + contraseña de Surge en <b>Obtener token gratis de Surge</b> para conseguir un token de tu cuenta actual.</li>
+<li><b>Copia guardada:</b> usa el botón <b>Copiar</b> junto al token y guárdalo en tu gestor de contraseñas. No lo compartas: da acceso a tu cuenta de Surge.</li>
+<li><b>Olvidaste tu contraseña de Surge:</b> Pop no puede restablecerla. Escribe a <a href="mailto:support@surge.sh">support@surge.sh</a> desde tu correo registrado, o crea una cuenta nueva con otro correo (o un alias de Gmail como <code>tu+pop@gmail.com</code>) en 10 segundos. Una cuenta nueva <b>no puede actualizar las webs publicadas con la antigua</b>, así que publicarías con otro nombre.</li></ul>
+<details><summary>Atajos opcionales de terminal (para desarrolladores)</summary><ul>
+<li>Ver tu token: <code>npx surge token</code></li>
+<li>Cambiar de cuenta: <code>npx surge logout</code> y luego <code>npx surge token</code>. Cuidado: logout <b>anula para siempre</b> el token que usaba esa terminal. Si es el que tienes en Pop, necesitarás otro.</li>
+<li>Restablecer tu contraseña: ejecuta <code>npx surge login</code>. Tras tres contraseñas erróneas, Surge te ofrece enviarte instrucciones por correo.</li></ul></details></section>`};
 
 /* Sample profiles. Contact data is deliberately fictional. */
 const DEMOS = [
@@ -262,6 +378,10 @@ function setLang(x) {
   lang = x; document.documentElement.lang = x;
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === x));
+  $("helpBody").innerHTML = HELP[x];
+  $("helpX").setAttribute("aria-label", t("close"));
+  $("helpBtn").title = t("helpBtn"); $("helpBtn").setAttribute("aria-label", t("helpBtn"));
+  resetCopy();
   drawThumbs(); refresh();
 }
 
@@ -434,6 +554,7 @@ $("surge").onclick = async () => {
     const events = (await r.text()).split("\n").flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } });
     const err = events.find(e => e.type === "error");
     if (err || !events.some(e => e.type === "info")) throw new Error(err?.error?.message || err?.message || "Surge did not confirm the publish");
+    slugEdited = true; saveDraft(); /* keep this address when the title changes later */
     showLive(box, url);
   } catch (e) { say(box, t("fail") + e.message); }
   $("surge").disabled = false;
@@ -483,6 +604,32 @@ $("tiiny").onclick = async () => {
     showLive(box, d.url, d.preview ? t("preview") : "");
   } catch (e) { say(box, t("fail") + e.message); }
   $("tiiny").disabled = false;
+};
+
+/* ---------- Help and Copy Token ---------- */
+let copyTimer;
+function resetCopy() { clearTimeout(copyTimer); $("copyToken").classList.remove("ok"); $("copyToken").textContent = t("copyTok"); $("copyMsg").textContent = ""; }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const a = document.createElement("textarea"); a.value = text; a.readOnly = true; a.style.cssText = "position:fixed;opacity:0";
+  document.body.append(a); a.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch {}
+  a.remove(); return ok;
+}
+$("copyToken").onclick = async () => {
+  resetCopy();
+  const token = $("token").value.trim();
+  if (!token) return $("copyMsg").textContent = t("copyEmpty");
+  if (!await copyText(token)) return $("copyMsg").textContent = t("copyFail");
+  $("copyToken").classList.add("ok"); $("copyToken").textContent = t("copiedTok");
+  copyTimer = setTimeout(resetCopy, 2000);
+};
+document.querySelectorAll("[data-help]").forEach(b => b.onclick = () => { $("help").showModal(); $("help").scrollTop = 0; });
+$("helpX").onclick = $("helpOk").onclick = () => $("help").close();
+$("help").onclick = e => { /* tap on the backdrop closes it */
+  if (e.target !== $("help")) return;
+  const r = $("help").getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("help").close();
 };
 
 /* ---------- Wiring ---------- */
