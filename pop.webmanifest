@@ -1,0 +1,17 @@
+{
+  "id": "/pop/",
+  "name": "Pop: your one-page website",
+  "short_name": "Pop",
+  "description": "Fill a short form, pick a style and publish a one-page website. English and Spanish.",
+  "start_url": "/pop/",
+  "scope": "/pop/",
+  "display": "standalone",
+  "background_color": "#8b3dff",
+  "theme_color": "#6d28d9",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
