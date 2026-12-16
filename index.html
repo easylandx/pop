@@ -62,6 +62,7 @@ button.main{background:#6d28d9;color:#fff}button:disabled{opacity:.55;cursor:wai
 .thumbs .cover{position:absolute;top:4px;left:4px;background:#ffd166;border-radius:99px;padding:0 7px;font-size:.72rem;font-weight:800}
 .results button{padding:0;border-radius:10px;overflow:hidden;line-height:0}.results img{width:100%;aspect-ratio:1;object-fit:cover}
 small{display:block;opacity:.75;margin-top:4px}
+.vlist{display:grid;gap:8px;margin-top:8px}.vlist:empty{display:none}.vlist h3{margin:0;font-size:.85rem}.vlist .v{display:flex;gap:8px;align-items:center}.vlist img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}.vlist span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.82rem}.vlist button{padding:2px 9px;font-size:.8rem}
 .msg{font-weight:700;margin:8px 0 0;overflow-wrap:anywhere}.msg:empty{display:none}
 .live{margin-top:10px;padding:12px;border-radius:12px;background:#fff1c7;overflow-wrap:anywhere}.live a{color:#2457d6;font-weight:700}
 .free{margin-top:10px;padding:12px;border-radius:12px;background:#ffe3ec}.free ol{margin:6px 0;padding-left:20px}.free a{color:#2457d6;font-weight:700}
@@ -162,8 +163,9 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
     <div id="drop" role="button" tabindex="0" data-t="drop"></div>
     <input type="file" id="files" accept="image/*" multiple hidden>
     <div class="thumbs" id="thumbs"></div>
+    <div class="vlist" id="vlist"></div>
     <label for="query" data-t="query"></label>
-    <div class="row"><input id="query" class="grow"><button type="button" id="find" data-t="find"></button></div>
+    <div class="row"><input id="query" class="grow"><button type="button" id="find" data-t="find"></button><button type="button" id="findVid" data-t="findVid"></button></div>
     <small data-t="credit"></small>
     <div class="thumbs results" id="results"></div>
     <p class="msg" id="photoMsg" role="status"></p>
@@ -214,13 +216,13 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
 "use strict";
 /* Pop Worker: npx wrangler deploy worker.js --name pop */
 const WORKER = "https://pop.paniaguai.workers.dev";
-const MAX_PHOTOS = 6, ACCENTS = ["#e4572e","#0f8b8d","#7b4fd6","#c2185b","#2e7d32"];
+const MAX_VIDEOS = 4, MAX_PHOTOS = 6, ACCENTS = ["#e4572e","#0f8b8d","#7b4fd6","#c2185b","#2e7d32"];
 const $ = id => document.getElementById(id);
 const FIELDS = ["title","tagline","services","phone","email","address","instagram","website","slug"];
 
 const UI = {
 en:{shareWa:"Share on WhatsApp",shareMail:"Share by email",shareSub:"Try Pop",shareMsg:"Create your one-page website in under a minute with Pop 🎈",helpBtn:"Help / How to publish",needHelp:"Need help?",helpTitle:"About Pop & help",helpOk:"Got it",close:"Close",copyTok:"Copy",copiedTok:"✓ Copied!",copyEmpty:"There's no token to copy yet.",copyFail:"Your browser blocked copying. Try again, or open Pop in Safari or Chrome.",
-tag:"Your one-page website in under a minute",demo:"🎲 Fill Random Demo",pickBiz:"Business or interest",rndBiz:"🎲 Random business only",rndTopic:"🎲 Random interest only (art, music, science…)",rndPhoto:"🎲 Random photo collection only",pickTheme:"Theme",anyBiz:"🎲 Anything (random)",anyTheme:"🎲 Random theme",secText:"Your page",title:"Site title / name",tagline:"Tagline / short bio",services:"Services or highlights, one per line",
+tag:"Your one-page website in under a minute",demo:"🎲 Fill Random Demo",pickBiz:"Business or interest",rndBiz:"🎲 Random business only",rndTopic:"🎲 Random interest only (art, music, science…)",rndPhoto:"🎲 Random photo collection only",rndVideo:"🎲 Random video collection only",findVid:"🎬 Videos",vidHead:"Videos on your page (from Wikimedia Commons)",vidNote:"They play from Wikimedia Commons and are not copied into your ZIP.",netVideo:"Could not load videos from Wikimedia Commons. Check your connection and try again.",vidCredits:"Video credits",vidAdded:"Video added.",vidMax:"Maximum 4 videos.",pickTheme:"Theme",anyBiz:"🎲 Anything (random)",anyTheme:"🎲 Random theme",secText:"Your page",title:"Site title / name",tagline:"Tagline / short bio",services:"Services or highlights, one per line",
 secContact:"Contact and links (all optional)",phone:"Phone / WhatsApp, with country code",isWa:"This number has WhatsApp",address:"Address",website:"Website / link",
 secStyle:"Theme and style",accent:"Accent colour",secPhotos:"Photos (up to 6, the first is the cover)",drop:"Drop images here, or tap to choose",query:"Search free photos (English words work best)",find:"✨ Fetch Free Photos",
 credit:"From Wikimedia Commons. Authors and licences are credited on your page.",secPublish:"Download or publish",zip:"Download ZIP",slug:"Page name (subdomain)",token:"Surge token",forget:"Forget",
@@ -235,7 +237,7 @@ full:"You already have 6 photos.",badPhoto:"Could not read that image.",searchin
 cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
 preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
 es:{shareWa:"Compartir por WhatsApp",shareMail:"Compartir por email",shareSub:"Prueba Pop",shareMsg:"Crea tu web de una página en menos de un minuto con Pop 🎈",helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Pop y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Pop en Safari o Chrome.",
-tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",pickBiz:"Negocio o interés",rndBiz:"🎲 Solo negocios al azar",rndTopic:"🎲 Solo intereses al azar (arte, música, ciencia…)",rndPhoto:"🎲 Solo colecciones de fotos al azar",pickTheme:"Tema",anyBiz:"🎲 Cualquier cosa (al azar)",anyTheme:"🎲 Tema al azar",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
+tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",pickBiz:"Negocio o interés",rndBiz:"🎲 Solo negocios al azar",rndTopic:"🎲 Solo intereses al azar (arte, música, ciencia…)",rndPhoto:"🎲 Solo colecciones de fotos al azar",rndVideo:"🎲 Solo colecciones de vídeos al azar",findVid:"🎬 Vídeos",vidHead:"Vídeos en tu página (de Wikimedia Commons)",vidNote:"Se reproducen desde Wikimedia Commons y no se copian en tu ZIP.",netVideo:"No se pudieron cargar los vídeos de Wikimedia Commons. Revisa tu conexión e inténtalo de nuevo.",vidCredits:"Créditos de los vídeos",vidAdded:"Vídeo añadido.",vidMax:"Máximo 4 vídeos.",pickTheme:"Tema",anyBiz:"🎲 Cualquier cosa (al azar)",anyTheme:"🎲 Tema al azar",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
 secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
 secStyle:"Tema y estilo",accent:"Color de acento",secPhotos:"Fotos (hasta 6, la primera es la portada)",drop:"Arrastra imágenes aquí o toca para elegir",query:"Buscar fotos gratis (mejor en inglés)",find:"✨ Buscar fotos gratis",
 credit:"De Wikimedia Commons. Tu página cita autores y licencias.",secPublish:"Descargar o publicar",zip:"Descargar ZIP",slug:"Nombre de la página (subdominio)",token:"Token de Surge",forget:"Olvidar",
@@ -265,6 +267,7 @@ Pop turns a short form into a real one-page website for your business, project o
 <li>🎨 <b>8 styles</b>: Minimal Card, Bold Editorial, Warm Local Shop, Sunny Pop, Soft Pastel, Retro Diner, Fresh Tiles and Party Confetti, with 5 preset colours or any colour you like.</li>
 <li>🖼️ <b>Up to 6 photos</b>: a cover plus a gallery, resized automatically.</li>
 <li>🔎 <b>Free photo search</b> on Wikimedia Commons, with author and licence credited on your page.</li>
+<li>🎬 <b>Video collections</b>: pick a video topic (science, arts, places, society, tech, format…) or <b>Random video collection only</b>. The videos come from Wikimedia Commons and are embedded on your page, playing from there. Author and licence are credited in the footer.</li>
 <li>💬 <b>Contact buttons</b>: WhatsApp, call, email, map, Instagram and your website.</li>
 <li>📱 <b>Live preview</b> in mobile or desktop view.</li>
 <li>🔍 <b>Search and sharing tags</b>: title and description for Google and link previews, plus your cover photo when published.</li>
@@ -307,6 +310,7 @@ Pop convierte un formulario corto en una web real de una página para tu negocio
 <li>🎨 <b>8 estilos</b>: Minimal Card, Bold Editorial, Warm Local Shop, Sunny Pop, Soft Pastel, Retro Diner, Fresh Tiles y Party Confetti, con 5 colores listos o el color que quieras.</li>
 <li>🖼️ <b>Hasta 6 fotos</b>: portada y galería, redimensionadas automáticamente.</li>
 <li>🔎 <b>Buscador de fotos gratis</b> en Wikimedia Commons, con autor y licencia citados en tu página.</li>
+<li>🎬 <b>Colecciones de vídeos</b>: elige un tema de vídeo (ciencia, artes, lugares, sociedad, tecnología, formato…) o <b>Solo colecciones de vídeos al azar</b>. Los vídeos vienen de Wikimedia Commons y se incrustan en tu página, que los reproduce desde allí. Autor y licencia aparecen en el pie.</li>
 <li>💬 <b>Botones de contacto</b>: WhatsApp, llamar, email, mapa, Instagram y tu web.</li>
 <li>📱 <b>Vista previa en vivo</b> en móvil o escritorio.</li>
 <li>🔍 <b>Etiquetas para buscar y compartir</b>: título y descripción para Google y vistas previas de enlaces, más tu foto de portada al publicar.</li>
@@ -495,9 +499,15 @@ const DEMOS = [
  {"q": "oil painting museum", "cat": "photo", "topic": true, "kind": {"en": "Paintings and posters", "es": "Pinturas y carteles"}, "en": ["Brush & Print", "Paintings, prints and posters, with notes on the artists.", "Painting gallery\nPoster archive\nArtist notes\nPrint shop"], "es": ["Pincel e Imprenta", "Pinturas, grabados y carteles, con notas sobre los artistas.", "Galería de pinturas\nArchivo de carteles\nNotas de artistas\nTienda de grabados"]}
 ];
 
+/* Video collections: pages that embed Wikimedia Commons videos (cat = v...) */
+const VIDEO_TOPICS = [["vsci", "science experiment laboratory", "Science videos", "Vídeos de ciencia", "Lab Notes TV", "Cuaderno de Laboratorio TV", "Experiments, demos and explanations from real labs.", "Experimentos, demostraciones y explicaciones de laboratorios reales."], ["vsci", "animals wildlife", "Animal videos", "Vídeos de animales", "Wild Moves", "Movimientos Salvajes", "Animals in motion, filmed in the wild and at home.", "Animales en movimiento, grabados en libertad y en casa."], ["vsci", "nature landscape", "Nature videos", "Vídeos de naturaleza", "Quiet Wild", "Naturaleza en Calma", "Rivers, forests and weather, in no hurry.", "Ríos, bosques y clima, sin prisas."], ["vsci", "lightning storm aurora", "Natural phenomena videos", "Vídeos de fenómenos naturales", "Sky Shows", "Espectáculos del Cielo", "Storms, auroras and other things worth stopping for.", "Tormentas, auroras y otros momentos que merece la pena parar a ver."], ["vsci", "Sun solar dynamics observatory", "Videos from the Sun", "Vídeos del Sol", "Sun Watch", "Vigía del Sol", "Flares, loops and sunspots, seen by solar observatories.", "Erupciones, bucles y manchas solares vistos por observatorios solares."], ["vsci", "NASA", "NASA videos", "Vídeos de la NASA", "Mission Reel", "Carrete de Misiones", "Launches, landings and life in orbit, from NASA footage.", "Lanzamientos, aterrizajes y vida en órbita, con imágenes de la NASA."], ["vsci", "astronomy telescope", "Astronomy videos", "Vídeos de astronomía", "Night Sky Cinema", "Cine del Cielo Nocturno", "Planets, stars and galaxies in motion.", "Planetas, estrellas y galaxias en movimiento."], ["vsci", "fractal zoom mandelbrot", "Fractal videos", "Vídeos de fractales", "Infinite Zoom", "Zoom Infinito", "Mathematics you can fall into: endless fractal zooms.", "Matemáticas en las que perderse: zooms fractales sin fin."], ["vsci", "3D rotation model", "3D videos", "Vídeos en 3D", "Third Dimension", "Tercera Dimensión", "Spinning models, 3D animations and stereoscopic clips.", "Modelos giratorios, animaciones 3D y clips estereoscópicos."], ["vsci", "time-lapse", "Time-lapse videos", "Vídeos time-lapse", "Fast Forward", "Avance Rápido", "Hours squeezed into seconds: clouds, cities and flowers.", "Horas comprimidas en segundos: nubes, ciudades y flores."], ["vart", "art painting drawing", "Art videos", "Vídeos de arte", "Studio Reel", "Carrete de Estudio", "Artists at work, from first sketch to finished piece.", "Artistas trabajando, del primer boceto a la obra terminada."], ["vart", "culture traditional festival", "Culture videos", "Vídeos de cultura", "Living Traditions", "Tradiciones Vivas", "Festivals, crafts and customs from around the world.", "Fiestas, oficios y costumbres de todo el mundo."], ["vart", "music performance concert", "Music videos", "Vídeos de música", "Live Notes", "Notas en Directo", "Concerts, rehearsals and instruments up close.", "Conciertos, ensayos e instrumentos de cerca."], ["vart", "audio sound recording", "Audio videos", "Vídeos de audio", "Sound Room", "Sala de Sonido", "Sound recordings and audiovisual experiments.", "Grabaciones sonoras y experimentos audiovisuales."], ["vart", "comics cartoon", "Comics videos", "Vídeos de cómics", "Panel by Panel", "Viñeta a Viñeta", "Comics in motion: motion comics and artist demos.", "Cómics en movimiento: cómics animados y demos de dibujantes."], ["vart", "fictional character", "Fictional character videos", "Vídeos de personajes ficticios", "Imaginary Friends", "Amigos Imaginarios", "Characters from stories, shows and legends.", "Personajes de cuentos, series y leyendas."], ["vart", "SCP Foundation", "SCP Foundation videos", "Vídeos de la Fundación SCP", "Containment Reel", "Carrete de Contención", "Fan films and readings from the SCP Foundation universe.", "Cortos de fans y lecturas del universo de la Fundación SCP."], ["vart", "animated film animation", "Animated videos", "Vídeos animados", "Frame Factory", "Fábrica de Fotogramas", "Short animations of every style, openly licensed.", "Animaciones cortas de todos los estilos, con licencia abierta."], ["vart", "fiction short film", "Fiction videos", "Vídeos de ficción", "Short Stories on Screen", "Cuentos en Pantalla", "Short fiction films you can watch in one sitting.", "Cortos de ficción para ver de una sentada."], ["vart", "documentary", "Documentary videos", "Vídeos documentales", "True Frames", "Fotogramas Reales", "Documentaries and archive footage with the story behind them.", "Documentales e imágenes de archivo con su historia."], ["vgeo", "place landmark", "Place videos", "Vídeos de lugares", "Somewhere Else", "En Otro Lugar", "Landmarks and hidden corners, filmed on location.", "Monumentos y rincones escondidos, grabados in situ."], ["vgeo", "city street", "City videos", "Vídeos de ciudades", "Urban Reel", "Carrete Urbano", "Streets, skylines and daily life in cities worldwide.", "Calles, siluetas y vida diaria en ciudades de todo el mundo."], ["vgeo", "country", "Country videos", "Vídeos de países", "Border to Border", "De Frontera a Frontera", "A short film for every country on the map.", "Un corto para cada país del mapa."], ["vgeo", "map animation", "Map videos", "Vídeos de mapas", "Moving Maps", "Mapas en Movimiento", "Borders, routes and data brought to life on animated maps.", "Fronteras, rutas y datos que cobran vida en mapas animados."], ["vgeo", "hillfort", "Hillfort videos", "Vídeos de castros y fuertes", "Hilltop Stories", "Historias de la Colina", "Ancient hillforts and the landscapes that surround them.", "Antiguos castros y los paisajes que los rodean."], ["vgeo", "drone footage aerial", "Drone footage", "Vídeos con dron", "Bird's-Eye View", "Vista de Pájaro", "The world from above, filmed by drone.", "El mundo desde arriba, grabado con dron."], ["vsoc", "society community", "Society videos", "Vídeos de sociedad", "Common Ground", "Terreno Común", "People, communities and the way we live together.", "Personas, comunidades y nuestra forma de vivir juntos."], ["vsoc", "history archive", "History videos", "Vídeos de historia", "Past in Motion", "El Pasado en Movimiento", "Archive footage and reconstructions that bring history to life.", "Imágenes de archivo y recreaciones que dan vida a la historia."], ["vsoc", "mental health awareness", "Mental health videos", "Vídeos de salud mental", "Open Minds", "Mentes Abiertas", "Clear, kind videos about mental health and wellbeing.", "Vídeos claros y amables sobre salud mental y bienestar."], ["vsoc", "abortion reproductive rights", "Abortion and reproductive rights videos", "Vídeos sobre aborto y derechos reproductivos", "Choice & Care", "Decidir y Cuidar", "Public videos and talks on reproductive rights and health.", "Vídeos y charlas públicas sobre derechos y salud reproductiva."], ["vsoc", "prison", "Prison videos", "Vídeos sobre prisiones", "Inside Out", "Por Dentro y Por Fuera", "Documentary footage on prisons, justice and rehabilitation.", "Imágenes documentales sobre prisiones, justicia y reinserción."], ["vsoc", "freedom of speech censorship", "Free speech and censorship videos", "Vídeos sobre libertad de expresión y censura", "Say It Freely", "Dilo Sin Miedo", "Talks and footage on free speech and censorship.", "Charlas e imágenes sobre libertad de expresión y censura."], ["vsoc", "sex education sexuality", "Sex and sexuality videos", "Vídeos sobre sexo y sexualidad", "Straight Talk", "Hablemos Claro", "Educational videos on sex, sexuality and health.", "Vídeos educativos sobre sexo, sexualidad y salud."], ["vsoc", "protest demonstration news", "Current events videos", "Vídeos de actualidad", "On the Ground", "A Pie de Calle", "Events as they happen, filmed by people who were there.", "Acontecimientos tal como ocurren, grabados por quien estaba allí."], ["vsoc", "sport match", "Sports videos", "Vídeos de deportes", "Full Time", "Tiempo Cumplido", "Matches, training and sports moments, all openly licensed.", "Partidos, entrenamientos y momentos deportivos, todos con licencia abierta."], ["vsoc", "educational lecture tutorial", "Educational videos", "Vídeos educativos", "Class Reel", "Carrete de Clase", "Lectures, lessons and explainers for curious learners.", "Clases, lecciones y explicaciones para mentes curiosas."], ["vtech", "artificial intelligence", "AI videos", "Vídeos de inteligencia artificial", "Machine Minds", "Mentes de Máquina", "Artificial intelligence explained, demoed and debated.", "Inteligencia artificial explicada, probada y debatida."], ["vtech", "food cooking drink", "Food and beverage videos", "Vídeos de comida y bebida", "Kitchen Frames", "Fotogramas de Cocina", "Cooking, tasting and the stories behind what we eat and drink.", "Cocinar, probar y las historias detrás de lo que comemos y bebemos."], ["vtech", "materials metal glass", "Materials videos", "Vídeos de materiales", "Made Of", "Hecho De", "Metal, glass, wood and plastic: how materials behave.", "Metal, vidrio, madera y plástico: cómo se comportan los materiales."], ["vtech", "carpentry woodworking", "Carpentry videos", "Vídeos de carpintería", "Sawdust Club", "Club del Serrín", "Woodworking techniques, joints and finished pieces.", "Técnicas de carpintería, ensambles y piezas terminadas."], ["vtech", "clock watch horology", "Clock and horology videos", "Vídeos de relojería", "Tick Tock Bench", "Banco Tic Tac", "Clocks, watches and the mechanisms that keep time.", "Relojes y los mecanismos que miden el tiempo."], ["vtech", "hobby activity", "Activity videos", "Vídeos de actividades", "Weekend Projects", "Proyectos de Fin de Semana", "Hobbies and everyday activities, one video at a time.", "Aficiones y actividades cotidianas, un vídeo cada vez."], ["vtech", "technology machine", "Technology videos", "Vídeos de tecnología", "Gear Lab", "Laboratorio de Cacharros", "Machines, gadgets and how they work.", "Máquinas, aparatos y cómo funcionan."], ["vfmt", "camera test footage", "Camera type videos", "Vídeos por tipo de cámara", "Sensor Check", "Prueba de Sensor", "Sample footage sorted by camera type and manufacturer.", "Imágenes de muestra por tipo de cámara y fabricante."], ["vfmt", "video camera", "Video camera videos", "Vídeos de videocámaras", "Rolling", "Grabando", "Footage shot on all kinds of video cameras.", "Imágenes grabadas con todo tipo de videocámaras."], ["vfmt", "videographer", "Videographer videos", "Vídeos por videógrafo", "Behind the Lens", "Tras el Objetivo", "Collections organised by the videographer who shot them.", "Colecciones organizadas por el videógrafo que las grabó."], ["vfmt", "stop motion", "Production technique videos", "Vídeos por técnica de producción", "Made This Way", "Hecho Así", "Stop motion, screencasts, slow motion and other techniques.", "Stop motion, screencasts, cámara lenta y otras técnicas."], ["vfmt", "subtitled language", "Language and subtitles videos", "Vídeos por idioma y subtítulos", "Many Tongues", "Muchas Lenguas", "Videos sorted by spoken language and available subtitles.", "Vídeos ordenados por idioma hablado y subtítulos disponibles."], ["vfmt", "filmed in", "Location videos", "Vídeos por ubicación", "Shot Here", "Grabado Aquí", "Videos browsed by the place where they were filmed.", "Vídeos explorados por el lugar donde se grabaron."], ["vfmt", "video 2019", "Videos by year", "Vídeos por año", "Year Reel", "Carrete del Año", "A timeline of videos, year by year.", "Una línea de tiempo de vídeos, año a año."], ["vfmt", "own work video", "Videos by creator", "Vídeos por creador", "Made By", "Hecho Por", "Videos grouped by the people who created them.", "Vídeos agrupados por quienes los crearon."], ["vfmt", "institute foundation video", "Videos by organization", "Vídeos por organización", "Institutional Reel", "Carrete Institucional", "Videos published by museums, agencies and institutions.", "Vídeos publicados por museos, agencias e instituciones."], ["vfmt", "public domain archive video", "Videos by source", "Vídeos por fuente", "Source Files", "Archivo de Origen", "Where each video comes from, and under what licence.", "De dónde viene cada vídeo y con qué licencia."], ["vfmt", "tutorial how to", "Videos by function", "Vídeos por función", "Does What", "Para Qué Sirve", "Tutorials, demos and explainers sorted by purpose.", "Tutoriales, demos y explicaciones ordenados por finalidad."]];
+VIDEO_TOPICS.forEach(([cat,q,kEn,kEs,nEn,nEs,tEn,tEs]) => DEMOS.push({ q, cat, topic:true, video:true, kind:{en:kEn,es:kEs},
+  en:[nEn,tEn,`Best of ${kEn.toLowerCase()}\nPlaylists by theme\nVideo of the week\nLicences and credits`],
+  es:[nEs,tEs,`Lo mejor de ${kEs.toLowerCase()}\nListas por tema\nVídeo de la semana\nLicencias y créditos`] }));
+
 const THEMES = [["card","Minimal Card"],["editorial","Bold Editorial"],["shop","Warm Local Shop"],["sunny","Sunny Pop"],["pastel","Soft Pastel"],["retro","Retro Diner"],["tiles","Fresh Tiles"],["confetti","Party Confetti"]];
 const PALETTE = ["#e4572e","#0f8b8d","#7b4fd6","#c2185b","#2e7d32","#1565c0","#b45309","#e91e63","#ff6f00","#00897b","#3949ab","#d81b60","#43a047","#f4511e","#8e24aa","#039be5"];
-const CATS = [["food","🍽️ Food & drink","🍽️ Comida y bebida"],["beauty","💅 Beauty & wellness","💅 Belleza y bienestar"],["sport","🏋️ Sport & outdoors","🏋️ Deporte y aire libre"],["home","🔧 Home & trades","🔧 Hogar y oficios"],["creative","🎉 Creative & events","🎉 Creatividad y eventos"],["learn","🧒 Classes & kids","🧒 Clases y niños"],["retail","🛍️ Shops","🛍️ Tiendas"],["pro","💼 Professional services","💼 Servicios profesionales"],["pets","🐾 Pets","🐾 Mascotas"],["culture","🎭 Culture","🎭 Cultura"],["art","🎨 Art","🎨 Arte"],["music","🎵 Music","🎵 Música"],["lit","📚 Literature","📚 Literatura"],["film","🎬 Film & photography","🎬 Cine y fotografía"],["science","🔬 Science","🔬 Ciencia"],["space","🚀 Space","🚀 Espacio"],["edu","🎓 Education","🎓 Educación"],["sports","⚽ Sports","⚽ Deportes"],["nature","🌿 Nature","🌿 Naturaleza"],["hobby","🧩 Hobbies","🧩 Aficiones"],["ai","🤖 AI & internet","🤖 IA e internet"],["tech","💻 Tech","💻 Tecnología"],["history","🏛️ History","🏛️ Historia"],["geo","🌍 Geography","🌍 Geografía"],["math","➗ Math","➗ Matemáticas"],["fin","💶 Finance","💶 Finanzas"],["photo","📷 Photo collections","📷 Colecciones de fotos"]];
+const CATS = [["food","🍽️ Food & drink","🍽️ Comida y bebida"],["beauty","💅 Beauty & wellness","💅 Belleza y bienestar"],["sport","🏋️ Sport & outdoors","🏋️ Deporte y aire libre"],["home","🔧 Home & trades","🔧 Hogar y oficios"],["creative","🎉 Creative & events","🎉 Creatividad y eventos"],["learn","🧒 Classes & kids","🧒 Clases y niños"],["retail","🛍️ Shops","🛍️ Tiendas"],["pro","💼 Professional services","💼 Servicios profesionales"],["pets","🐾 Pets","🐾 Mascotas"],["culture","🎭 Culture","🎭 Cultura"],["art","🎨 Art","🎨 Arte"],["music","🎵 Music","🎵 Música"],["lit","📚 Literature","📚 Literatura"],["film","🎬 Film & photography","🎬 Cine y fotografía"],["science","🔬 Science","🔬 Ciencia"],["space","🚀 Space","🚀 Espacio"],["edu","🎓 Education","🎓 Educación"],["sports","⚽ Sports","⚽ Deportes"],["nature","🌿 Nature","🌿 Naturaleza"],["hobby","🧩 Hobbies","🧩 Aficiones"],["ai","🤖 AI & internet","🤖 IA e internet"],["tech","💻 Tech","💻 Tecnología"],["history","🏛️ History","🏛️ Historia"],["geo","🌍 Geography","🌍 Geografía"],["math","➗ Math","➗ Matemáticas"],["fin","💶 Finance","💶 Finanzas"],["photo","📷 Photo collections","📷 Colecciones de fotos"],["vsci","🎥 Videos: Science, nature & space","🎥 Vídeos: Ciencia, naturaleza y espacio"],["vart","🎥 Videos: Arts, culture & media","🎥 Vídeos: Artes, cultura y medios"],["vgeo","🎥 Videos: Places & geography","🎥 Vídeos: Lugares y geografía"],["vsoc","🎥 Videos: Society, health & law","🎥 Vídeos: Sociedad, salud y derecho"],["vtech","🎥 Videos: Tech & everyday life","🎥 Vídeos: Tecnología y vida cotidiana"],["vfmt","🎥 Videos: Format, technique & metadata","🎥 Vídeos: Formato, técnica y metadatos"]];
 document.getElementById("tpls").innerHTML = THEMES.map(([k,n]) => `<button type="button" data-tpl="${k}">${n}</button>`).join("") + `<button type="button" class="rnd" id="rndTheme" data-t="anyTheme" aria-pressed="true"></button>`;
 let themeRandom = true;
 
@@ -520,6 +530,7 @@ const TAGS = {
 };
 TAGS.topic = {en:["Curious minds welcome. Come in and explore.","Made by people who love it, shared with everyone.","Small, independent and proudly nerdy."],es:["Mentes curiosas bienvenidas. Pasa y explora.","Hecho por gente que lo ama, compartido con todos.","Pequeño, independiente y orgullosamente friki."]};
 const EXTRA = {
+ video:{en:["Video of the week","Free to watch and share","Submit your video","Video licences explained","Subscribe by email","Follow us on Instagram"],es:["Vídeo de la semana","Gratis para ver y compartir","Envía tu vídeo","Licencias de vídeo explicadas","Suscríbete por email","Síguenos en Instagram"]},
  photo:{en:["Photo of the week","Free to download","Prints available","Submit your photo","Photo licences explained","Follow us on Instagram"],es:["Foto de la semana","Descarga gratuita","Impresiones disponibles","Envía tu foto","Licencias de fotos explicadas","Síguenos en Instagram"]},
  topic:{en:["Weekly newsletter","Free resources","Join the community","Events and meetups","Suggest a topic","Follow us on Instagram"],es:["Boletín semanal","Recursos gratuitos","Únete a la comunidad","Eventos y quedadas","Propón un tema","Síguenos en Instagram"]},
  food:{en:["Takeaway","Gift cards","Catering for events","Vegetarian options","Seasonal specials","Order by WhatsApp"],es:["Para llevar","Tarjetas regalo","Catering para eventos","Opciones vegetarianas","Especiales de temporada","Pedidos por WhatsApp"]},
@@ -535,7 +546,7 @@ const EXTRA = {
 const pickOne = list => list[Math.floor(Math.random()*list.length)];
 const digits = n => Array.from({length:n}, () => Math.floor(Math.random()*10)).join("");
 function makeDemo(d) {
-  const L = lang, topic = !!d.topic, cat = topic ? (d.cat === "photo" ? "photo" : "topic") : (d.cat || "pro"), kind = d.kind[L], [baseName, baseTag, baseSvc] = d[L];
+  const L = lang, topic = !!d.topic, cat = d.video ? "video" : topic ? (d.cat === "photo" ? "photo" : "topic") : (d.cat || "pro"), kind = d.kind[L], [baseName, baseTag, baseSvc] = d[L];
   const classic = Math.random() < .3;
   const city = pickOne(CITIES), B = pickOne(BRANDS), B2 = pickOne(BRANDS.filter(x => x !== B)), N = pickOne(FIRST);
   const K = L === "es" ? kind : kind.replace(/\b[a-z]/g, c => c.toUpperCase());
@@ -557,7 +568,7 @@ function makeDemo(d) {
 }
 
 let lang = /^es/i.test(navigator.language) ? "es" : "en";
-let tpl = "card", device = "mobile", photos = [], slugEdited = false, lastDemo = -1, photoRun = 0, qrNo = 0;
+let tpl = "card", device = "mobile", photos = [], videos = [], slugEdited = false, lastDemo = -1, photoRun = 0, qrNo = 0;
 const t = k => UI[lang][k];
 const store = (k,v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k,v); } catch {} return null; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -652,22 +663,27 @@ function buildSite(src, baseUrl = "") {
   const credits = photos.map((p,i) => p.credit ? `<li><a href="${esc(p.credit.page)}" target="_blank" rel="noopener">${es ? "Foto" : "Photo"} ${i+1}</a>: ${esc(p.credit.author)}, ${p.credit.licenseUrl ? `<a href="${esc(p.credit.licenseUrl)}" target="_blank" rel="noopener">${esc(p.credit.license)}</a>` : esc(p.credit.license)}</li>` : "").join("");
   const desc = (tagline || services.join(", ") || title).replace(/\s+/g," ").slice(0,160);
   const og = `<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:locale" content="${es ? "es_ES" : "en_US"}">`
-    + (baseUrl ? `<meta property="og:url" content="${esc(baseUrl)}/">${photos.length ? `<meta property="og:image" content="${esc(baseUrl)}/img-1.jpg"><meta name="twitter:card" content="summary_large_image">` : ""}` : "");
-  const hero = photos.length ? `<img class="hero" src="${src(0)}" alt="${esc(title)}">` : "";
+    + (baseUrl ? `<meta property="og:url" content="${esc(baseUrl)}/">${photos.length ? `<meta property="og:image" content="${esc(baseUrl)}/img-1.jpg"><meta name="twitter:card" content="summary_large_image">` : videos.length ? `<meta property="og:image" content="${esc(videos[0].poster)}"><meta name="twitter:card" content="summary_large_image">` : ""}` : "");
+  const vtag = (v, cls = "") => `<video${cls ? ` class="${cls}"` : ""} controls playsinline preload="none" poster="${esc(v.poster)}" aria-label="${esc(v.title)}">${v.sources.map(s => `<source src="${esc(s.src)}" type="${esc(s.type)}">`).join("")}<a href="${esc(v.credit.page)}" target="_blank" rel="noopener">${esc(v.title)}</a></video>`;
+  const heroVideo = !photos.length && videos.length, restVideos = videos.slice(heroVideo ? 1 : 0);
+  const hero = photos.length ? `<img class="hero" src="${src(0)}" alt="${esc(title)}">` : heroVideo ? vtag(videos[0], "hero") : "";
+  const vgallery = restVideos.length ? `<section class="photos videos"><h2>${es ? "Vídeos" : "Videos"}</h2><div class="vgrid">${restVideos.map(v => `<figure>${vtag(v)}<figcaption><a href="${esc(v.credit.page)}" target="_blank" rel="noopener">${esc(v.title)}</a></figcaption></figure>`).join("")}</div></section>` : "";
+  const vcredits = videos.map((v,i) => `<li><a href="${esc(v.credit.page)}" target="_blank" rel="noopener">${es ? "Vídeo" : "Video"} ${i+1}</a>: ${esc(v.credit.author)}, ${v.credit.licenseUrl ? `<a href="${esc(v.credit.licenseUrl)}" target="_blank" rel="noopener">${esc(v.credit.license)}</a>` : esc(v.credit.license)}</li>`).join("");
   const gallery = photos.length > 1 ? `<section class="photos"><h2>${es ? "Galería" : "Gallery"}</h2><div class="gallery">${photos.slice(1).map((p,i) => `<img src="${src(i+1)}" alt="${esc(title)} ${i+2}" loading="lazy">`).join("")}</div></section>` : "";
   const body = `<header><div><h1>${esc(title)}</h1>${tagline ? `<p class="lead">${esc(tagline)}</p>` : ""}</div></header>${hero}
 ${actions ? `<nav class="actions">${actions}</nav>` : ""}
 ${services.length ? `<section class="services"><h2>${es ? "Servicios" : "What we offer"}</h2><ul>${services.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>` : ""}
-${gallery}${address ? `<p class="where">📍 ${esc(address)}</p>` : ""}`;
+${gallery}${vgallery}${address ? `<p class="where">📍 ${esc(address)}</p>` : ""}`;
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="${a}">${og}
 <style>*{box-sizing:border-box}body{margin:0;color:#241a29;font-size:17px;line-height:1.55}img{display:block;width:100%;object-fit:cover}ul{list-style:none;padding:0}a{color:inherit}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.btn{flex:1 1 140px;padding:13px;font-weight:700;text-align:center;text-decoration:none}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gallery img{aspect-ratio:1;border-radius:12px}
+video{display:block;width:100%;background:#000;object-fit:contain}video.hero{object-fit:contain}.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.vgrid figure{margin:0}.vgrid video{aspect-ratio:16/9;border-radius:12px}.vgrid figcaption{font-size:.85rem;padding-top:6px;overflow-wrap:anywhere}
 .foot{text-align:center;font-size:.8rem;padding:24px 16px;opacity:.8}.foot details ul{margin:6px 0}
 ${themeCss(a, fg)}</style></head><body><main>${body}
-<footer class="foot">© 2026 ${esc(title)}${credits ? `<details><summary>${es ? "Créditos de las fotos (redimensionadas)" : "Photo credits (resized)"}</summary><ul>${credits}</ul></details>` : ""}</footer></main></body></html>`;
+<footer class="foot">© 2026 ${esc(title)}${vcredits ? `<details><summary>${es ? "Créditos de los vídeos (de Wikimedia Commons)" : "Video credits (from Wikimedia Commons)"}</summary><ul>${vcredits}</ul></details>` : ""}${credits ? `<details><summary>${es ? "Créditos de las fotos (redimensionadas)" : "Photo credits (resized)"}</summary><ul>${credits}</ul></details>` : ""}</footer></main></body></html>`;
 }
 
 /* ---------- Preview ---------- */
@@ -683,7 +699,7 @@ function refresh() { $("count").textContent = $("tagline").value.length + " / 20
 function setTpl(x) { tpl = x; document.querySelectorAll("[data-tpl]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tpl === x)); }
 function fillDemoMenus() {
   const biz = $("demoBiz"), bv = biz.value;
-  biz.innerHTML = `<option value="">${esc(t("anyBiz"))}</option><option value="biz">${esc(t("rndBiz"))}</option><option value="topic">${esc(t("rndTopic"))}</option><option value="photo">${esc(t("rndPhoto"))}</option>` + CATS.map(([c,en,es]) => {
+  biz.innerHTML = `<option value="">${esc(t("anyBiz"))}</option><option value="biz">${esc(t("rndBiz"))}</option><option value="topic">${esc(t("rndTopic"))}</option><option value="photo">${esc(t("rndPhoto"))}</option><option value="video">${esc(t("rndVideo"))}</option>` + CATS.map(([c,en,es]) => {
     const items = DEMOS.map((d,i) => [d,i]).filter(([d]) => d.cat === c).sort((a,b) => a[0].kind[lang].localeCompare(b[0].kind[lang], lang));
     return items.length ? `<optgroup label="${esc(lang === "es" ? es : en)}">` + items.map(([d,i]) => `<option value="${i}">${esc(d.kind[lang])} · ${esc(d[lang][0])}</option>`).join("") + "</optgroup>" : "";
   }).join("");
@@ -718,6 +734,20 @@ function drawThumbs() {
     b[b.length-1].onclick = () => { photos.splice(i,1); drawThumbs(); preview(); };
     return f;
   }));
+  drawVideos();
+}
+function drawVideos() {
+  const box = $("vlist"); if (!videos.length) return box.replaceChildren();
+  const h = document.createElement("h3"); h.textContent = t("vidHead");
+  const rows = videos.map((v,i) => {
+    const d = document.createElement("div"); d.className = "v";
+    const im = new Image(); im.src = v.poster; im.alt = ""; const sp = document.createElement("span"); sp.textContent = v.title;
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "✕"; b.title = b.ariaLabel = t("remove");
+    b.onclick = () => { videos.splice(i,1); drawVideos(); preview(); };
+    d.append(im, sp, b); return d;
+  });
+  const n = document.createElement("small"); n.textContent = t("vidNote");
+  box.replaceChildren(h, ...rows, n);
 }
 async function addFiles(list) {
   $("photoMsg").textContent = "";
@@ -739,6 +769,28 @@ async function searchCommons(q) {
     credit: { page: i.descriptionurl, author: text(i.extmetadata?.Artist?.value) || "Wikimedia Commons", license: text(i.extmetadata?.LicenseShortName?.value) || "see source",
       licenseUrl: httpUrl(i.extmetadata?.LicenseUrl?.value || "") }
   }));
+}
+/* Videos are not downloaded: the page embeds them straight from Wikimedia Commons (small transcodes when available) */
+function vidSources(i) {
+  const d = (i.derivatives || []).filter(x => x.src && x.type).map(x => ({ src:x.src, type:x.type, h:x.height || 0 }));
+  const pick = rx => { const l = d.filter(x => rx.test(x.type)).sort((a,b) => a.h - b.h); return l.filter(x => x.h <= 480).pop() || l[0]; };
+  const out = [pick(/mp4/), pick(/webm/)].filter(Boolean).map(x => ({ src:x.src, type:x.type }));
+  if (!out.length && /^video\/(webm|mp4|ogg)/.test(i.mime) && i.size <= 40e6) out.push({ src:i.url, type:i.mime });
+  return out;
+}
+async function searchVideos(q) {
+  const p = new URLSearchParams({ action:"query", format:"json", origin:"*", generator:"search", gsrnamespace:"6", gsrlimit:"30", gsrsearch:q + " filetype:video",
+    prop:"imageinfo", iiprop:"url|mime|mediatype|size|extmetadata|derivatives", iiurlwidth:"640" });
+  const r = await fetch("https://commons.wikimedia.org/w/api.php?" + p);
+  if (!r.ok) throw new Error();
+  const pages = Object.values((await r.json()).query?.pages || {}).sort((a,b) => a.index - b.index);
+  const text = html => new DOMParser().parseFromString(html || "", "text/html").body.textContent.trim().slice(0,80);
+  return pages.map(x => ({ x, i:x.imageinfo?.[0] })).filter(({ i }) => i && i.mediatype === "VIDEO" && i.thumburl).map(({ x, i }) => ({
+    poster: i.thumburl, sources: vidSources(i),
+    title: x.title.replace(/^File:/, "").replace(/\.[^.]+$/, "").replace(/_/g, " ").slice(0,90),
+    credit: { page: i.descriptionurl, author: text(i.extmetadata?.Artist?.value) || "Wikimedia Commons", license: text(i.extmetadata?.LicenseShortName?.value) || "see source",
+      licenseUrl: httpUrl(i.extmetadata?.LicenseUrl?.value || "") }
+  })).filter(v => v.sources.length);
 }
 async function downloadPhoto(url) {
   let r = await fetch(url).catch(() => null);
@@ -773,6 +825,24 @@ $("find").onclick = async () => {
   } catch { $("photoMsg").textContent = t("netPhoto"); }
   $("find").disabled = false;
 };
+$("findVid").onclick = async () => {
+  const q = $("query").value.trim() || guessQuery(); if (!q) return $("photoMsg").textContent = t("needTitle");
+  $("query").value = q; $("findVid").disabled = true; $("photoMsg").textContent = t("searching"); $("results").replaceChildren();
+  try {
+    const found = (await searchVideos(q)).slice(0,12);
+    $("photoMsg").textContent = found.length ? "" : t("none");
+    $("results").replaceChildren(...found.map(v => {
+      const b = document.createElement("button"), img = new Image(); b.type = "button"; b.title = v.title + " · " + v.credit.author + " · " + v.credit.license;
+      img.src = v.poster; img.alt = b.title; img.loading = "lazy"; b.append(img);
+      b.onclick = () => {
+        if (videos.length >= MAX_VIDEOS) return $("photoMsg").textContent = t("vidMax");
+        videos.push(v); drawVideos(); preview(); $("photoMsg").textContent = t("vidAdded"); b.remove();
+      };
+      return b;
+    }));
+  } catch { $("photoMsg").textContent = t("netVideo"); }
+  $("findVid").disabled = false;
+};
 /* Shuffle bag: every example appears once before any of them repeats, even across reloads */
 function nextDemo() {
   let bag = []; try { bag = JSON.parse(store("poppage_demo_bag") || "[]").filter(i => Number.isInteger(i) && DEMOS[i]); } catch {}
@@ -788,8 +858,8 @@ async function runDemo() {
   const mine = photos.some(p => !p.demo) || (lastDemo < 0 && $("title").value.trim());
   if (mine && !confirm(t("replace"))) return;
   const pickB = $("demoBiz").value;
-  const kindOf = x => x.cat === "photo" ? "photo" : x.topic ? "topic" : "biz";
-  const only = ["biz","topic","photo"].includes(pickB) ? DEMOS.map((x,i) => i).filter(i => kindOf(DEMOS[i]) === pickB && i !== lastDemo) : null;
+  const kindOf = x => x.video ? "video" : x.cat === "photo" ? "photo" : x.topic ? "topic" : "biz";
+  const only = ["biz","topic","photo","video"].includes(pickB) ? DEMOS.map((x,i) => i).filter(i => kindOf(DEMOS[i]) === pickB && i !== lastDemo) : null;
   const n = only ? only[Math.floor(Math.random()*only.length)] : pickB !== "" && DEMOS[+pickB] ? +pickB : nextDemo();
   const rnd = list => list[Math.floor(Math.random()*list.length)];
   const th = themeRandom ? rnd(THEMES.map(x => x[0]).filter(x => x !== tpl)) : tpl;
@@ -797,7 +867,15 @@ async function runDemo() {
   lastDemo = n; const d = DEMOS[n], run = ++photoRun, g = makeDemo(d);
   Object.entries({ title:g.title, tagline:g.tagline, services:g.services, phone:g.phone, email:g.email, address:g.address, instagram:g.ig, website:g.web }).forEach(([k,v]) => $(k).value = v);
   $("accent").value = accent; setTpl(th); $("query").value = d.q; slugEdited = false; $("slug").value = newSlug(g.title);
-  photos = []; drawThumbs(); refresh(); $("photoMsg").textContent = t("searching"); $("results").replaceChildren();
+  photos = []; videos = []; drawThumbs(); refresh(); $("photoMsg").textContent = t("searching"); $("results").replaceChildren();
+  if (d.video) {
+    try {
+      const vs = shuffled(await searchVideos(d.q)).slice(0, 3);
+      if (run !== photoRun) return;
+      videos = vs; $("photoMsg").textContent = vs.length ? "" : t("netVideo");
+    } catch { if (run !== photoRun) return; $("photoMsg").textContent = t("netVideo"); }
+    drawThumbs(); preview(); return;
+  }
   try {
     const got = await Promise.allSettled(shuffled(await searchCommons(d.q)).slice(0, d.cat === "photo" ? 6 : 4).map(async i => ({ data: await downloadPhoto(i.url), credit: i.credit, demo: true })));
     if (run !== photoRun) return;
