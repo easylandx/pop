@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pop: your one-page website in a minute</title>
+<meta name="description" content="Fill a short form, pick a style and publish a one-page website. English and Spanish.">
+<meta name="theme-color" content="#6d28d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d28d9'/%3E%3Cpath d='M16 5c4 6 7 9 7 13a7 7 0 1 1-14 0c0-4 3-7 7-13z' fill='%23ffe08a'/%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdfbe6;color:#2b2130;font:15px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:linear-gradient(110deg,#fff07a,#8ee8e0 55%,#d9b8ff)}
+header h1{margin:0;font-size:1.5rem}header p{margin:0;font-weight:600}
+.app{display:grid;grid-template-columns:minmax(320px,460px) 1fr;align-items:start}
+.editor{padding:18px 20px 40px;background:#f1e9ff;min-height:100vh}
+.stage{position:sticky;top:0;height:100vh;padding:14px;background:#dcf7f4;display:flex;flex-direction:column;gap:10px}
+fieldset{border:0;border-radius:16px;background:#fff;margin:14px 0 0;padding:14px;min-width:0}
+legend{float:left;width:100%;font-weight:800;padding:0;margin-bottom:4px}legend+*{clear:both}
+label{display:block;font-weight:600;margin:10px 0 3px}
+input,textarea,select{width:100%;font:inherit;padding:10px;border:1px solid #cbbfd4;border-radius:10px;background:#fff;color:inherit}
+input[type=checkbox]{width:auto;margin-right:6px}
+input[type=color]{width:54px;height:36px;padding:3px}
+button{font:inherit;font-weight:700;border:2px solid #6d28d9;border-radius:99px;padding:9px 16px;background:#fff;color:#6d28d9;cursor:pointer}
+button.main{background:#6d28d9;color:#fff}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #2457d6;outline-offset:2px}
+.wide{width:100%;margin-top:10px}
+#demo{font-size:1.05rem;padding:13px;background:#ffe94d;color:#2b2130}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:0}
+.sw{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0004}
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tpls button{border-radius:12px;padding:10px 4px;font-size:.85rem}.tpls button[aria-pressed=true],.seg button[aria-pressed=true]{background:#6d28d9;color:#fff}
+#drop{border:2px dashed #6d28d9;border-radius:12px;padding:16px;text-align:center;background:#fff8ee;cursor:pointer}
+#drop.over{background:#ffe9b8}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.thumbs figure{margin:0;position:relative}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.thumbs figcaption{display:flex;gap:4px;justify-content:center;margin-top:4px}.thumbs figcaption button{padding:2px 9px;font-size:.8rem}
+.thumbs .cover{position:absolute;top:4px;left:4px;background:#ffd166;border-radius:99px;padding:0 7px;font-size:.72rem;font-weight:800}
+.results button{padding:0;border-radius:10px;overflow:hidden;line-height:0}.results img{width:100%;aspect-ratio:1;object-fit:cover}
+small{display:block;opacity:.75;margin-top:4px}
+.msg{font-weight:700;margin:8px 0 0;overflow-wrap:anywhere}.msg:empty{display:none}
+.live{margin-top:10px;padding:12px;border-radius:12px;background:#fff1c7;overflow-wrap:anywhere}.live a{color:#2457d6;font-weight:700}
+.free{margin-top:10px;padding:12px;border-radius:12px;background:#ffe3ec}.free ol{margin:6px 0;padding-left:20px}.free a{color:#2457d6;font-weight:700}
+.gen{margin-top:14px;padding:12px;border-radius:12px;background:#dcf7f4}.gen .err{color:#a3142f}
+.qr{margin-top:10px;padding:10px;background:#fff;width:max-content;border-radius:8px}
+.seg{display:flex;gap:6px;justify-content:center}
+.frame{flex:1;min-height:0;position:relative;overflow:hidden}
+.frame iframe{position:absolute;top:0;left:50%;border:0;background:#fff;box-shadow:0 8px 30px #0002;transform-origin:top center}
+footer{text-align:center;padding:14px;background:#fff6b8;font-size:.9rem}footer a{color:#6d28d9;font-weight:700}
+@media(max-width:860px){.app{grid-template-columns:1fr}.stage{position:static;height:82vh}}
+</style>
+</head>
+<body>
+<header><div><h1>🎈 Pop</h1><p data-t="tag"></p></div><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></header>
+<main class="app">
+<form class="editor" id="form" autocomplete="off">
+  <button type="button" class="wide main" id="demo" data-t="demo"></button>
+  <fieldset><legend data-t="secText"></legend>
+    <label for="title" data-t="title"></label><input id="title" maxlength="60">
+    <label for="tagline" data-t="tagline"></label><textarea id="tagline" rows="3" maxlength="200"></textarea><small id="count"></small>
+    <label for="services" data-t="services"></label><textarea id="services" rows="4"></textarea>
+  </fieldset>
+  <fieldset><legend data-t="secContact"></legend>
+    <label for="phone" data-t="phone"></label><input id="phone" type="tel" placeholder="+34 600 000 000">
+    <label><input type="checkbox" id="isWa" checked><span data-t="isWa"></span></label>
+    <label for="email">Email</label><input id="email" type="email">
+    <label for="address" data-t="address"></label><input id="address">
+    <label for="instagram">Instagram</label><input id="instagram" placeholder="@yourname">
+    <label for="website" data-t="website"></label><input id="website" inputmode="url" placeholder="https://">
+  </fieldset>
+  <fieldset><legend data-t="secStyle"></legend>
+    <div class="tpls" id="tpls"><button type="button" data-tpl="card">Minimal Card</button><button type="button" data-tpl="editorial">Bold Editorial</button><button type="button" data-tpl="shop">Warm Local Shop</button></div>
+    <label for="accent" data-t="accent"></label>
+    <div class="row" id="swatches"><input type="color" id="accent" value="#e4572e"></div>
+  </fieldset>
+  <fieldset><legend data-t="secPhotos"></legend>
+    <div id="drop" role="button" tabindex="0" data-t="drop"></div>
+    <input type="file" id="files" accept="image/*" multiple hidden>
+    <div class="thumbs" id="thumbs"></div>
+    <label for="query" data-t="query"></label>
+    <div class="row"><input id="query" class="grow"><button type="button" id="find" data-t="find"></button></div>
+    <small data-t="credit"></small>
+    <div class="thumbs results" id="results"></div>
+    <p class="msg" id="photoMsg" role="status"></p>
+  </fieldset>
+  <fieldset><legend data-t="secPublish"></legend>
+    <button type="button" class="wide" id="zip" data-t="zip"></button>
+    <p class="msg" id="zipMsg" role="status"></p>
+    <div class="free"><strong data-t="freeTitle"></strong>
+      <ol><li data-t="free1"></li><li><span data-t="free2"></span> <a href="https://tiiny.host/" target="_blank" rel="noopener">tiiny.host</a></li><li data-t="free3"></li></ol>
+      <small data-t="freeNote"></small>
+    </div>
+    <label for="slug" data-t="slug"></label><input id="slug" maxlength="40" autocapitalize="none" spellcheck="false">
+    <div class="gen">
+      <strong data-t="genTitle"></strong>
+      <label for="surgeEmail">Email</label><input id="surgeEmail" type="email" placeholder="you@gmail.com" autocomplete="email">
+      <label for="surgePass" data-t="genPass"></label><input id="surgePass" type="password" autocomplete="new-password">
+      <small data-t="genNote"></small>
+      <button type="button" class="wide main" id="getToken" data-t="genBtn"></button>
+      <div id="genOut" role="status"></div>
+    </div>
+    <label for="token" data-t="token"></label>
+    <div class="row"><input id="token" type="password" class="grow" autocomplete="off"><button type="button" id="forget" data-t="forget"></button></div>
+    <small data-t="tokenHelp"></small>
+    <button type="button" class="wide main" id="surge" data-t="pubSurge"></button>
+    <div id="surgeOut"></div>
+    <label for="code" data-t="code"></label><input id="code" type="password" autocomplete="off">
+    <button type="button" class="wide main" id="tiiny" data-t="pubTiiny"></button>
+    <div id="tiinyOut"></div>
+  </fieldset>
+</form>
+<section class="stage" aria-label="Preview">
+  <div class="seg" id="devices"><button type="button" data-dev="mobile" data-t="mobile"></button><button type="button" data-dev="desktop" data-t="desktop"></button></div>
+  <div class="frame" id="frame"><iframe id="view" title="Preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+</section>
+</main>
+<footer>© 2026 <a href="https://easylandx.github.io/" target="_blank" rel="noopener">EasyLandX</a> · Pop</footer>
+
+<script>
+"use strict";
+/* Pop Worker: npx wrangler deploy worker.js --name pop */
+const WORKER = "https://pop.paniaguai.workers.dev";
+const MAX_PHOTOS = 6, ACCENTS = ["#e4572e","#0f8b8d","#7b4fd6","#c2185b","#2e7d32"];
+const $ = id => document.getElementById(id);
+const FIELDS = ["title","tagline","services","phone","email","address","instagram","website","slug"];
+
+const UI = {
+en:{tag:"Your one-page website in under a minute",demo:"🎲 Fill Random Demo",secText:"Your page",title:"Site title / name",tagline:"Tagline / short bio",services:"Services or highlights, one per line",
+secContact:"Contact and links (all optional)",phone:"Phone / WhatsApp, with country code",isWa:"This number has WhatsApp",address:"Address",website:"Website / link",
+secStyle:"Theme and style",accent:"Accent colour",secPhotos:"Photos (up to 6, the first is the cover)",drop:"Drop images here, or tap to choose",query:"Search free photos (English words work best)",find:"✨ Fetch Free Photos",
+credit:"From Wikimedia Commons. Authors and licences are credited on your page.",secPublish:"Download or publish",zip:"Download ZIP",slug:"Page name (subdomain)",token:"Surge token",forget:"Forget",
+tokenHelp:"Run “npx surge token” in a terminal (it signs you up if needed). The token is saved in this browser and passes through the Pop server only when you publish or resend the verification email.",
+pubSurge:"Publish to Surge.sh",
+genTitle:"Don't have a Surge token? Get one in 1 click",genPass:"New Surge Password",genNote:"Choose a new password for Surge—do not use your Gmail password. Already have a Surge account? Use its password. Your email and password go through the Pop server to Surge and are not saved.",genBtn:"Get Free Surge Token",
+genMissing:"Type your email and a Surge password first.",genBusy:"Getting your token…",genOk:"Token generated and saved! Check your email inbox (including Spam) and click Surge's verification link so your site stays online permanently.",genNoSave:"Token generated, but this browser blocked saving it. Copy it before you close the page.",
+genWarn:"Until you verify, a new account's sites stop working after 90 minutes.",resend:"Resend Verification Email",sent:"Verification email sent.",verified:"Your email is already verified.",wait:"An email was sent in the last 5 minutes. Check your inbox and Spam.",code:"Tiiny Host access code (only if you were given one)",pubTiiny:"Publish to Tiiny Host with a code",
+freeTitle:"Free on Tiiny Host, no API key",free1:"Tap Download ZIP above.",free2:"Sign in or create a free account, then drop the ZIP onto",free3:"Pick your link name and publish.",
+freeNote:"Free plan: 1 site, up to 3 MB, with a Tiiny Host banner. Sign in at least once every 3 months to keep it online.",zipSize:"ZIP ready",tooBig:"Over Tiiny Host's free 3 MB limit: remove a photo and download again.",mobile:"📱 Mobile",desktop:"🖥️ Desktop",
+full:"You already have 6 photos.",badPhoto:"Could not read that image.",searching:"Searching…",none:"No photos found. Try other words.",netPhoto:"Could not load photos. Check your connection or upload your own.",added:"Photo added.",
+cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
+preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
+es:{tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
+secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
+secStyle:"Tema y estilo",accent:"Color de acento",secPhotos:"Fotos (hasta 6, la primera es la portada)",drop:"Arrastra imágenes aquí o toca para elegir",query:"Buscar fotos gratis (mejor en inglés)",find:"✨ Buscar fotos gratis",
+credit:"De Wikimedia Commons. Tu página cita autores y licencias.",secPublish:"Descargar o publicar",zip:"Descargar ZIP",slug:"Nombre de la página (subdominio)",token:"Token de Surge",forget:"Olvidar",
+tokenHelp:"Ejecuta «npx surge token» en una terminal (te registra si hace falta). El token se guarda en este navegador y solo pasa por el servidor de Pop al publicar o reenviar la verificación.",
+pubSurge:"Publicar en Surge.sh",
+genTitle:"¿No tienes token de Surge? Consíguelo con 1 clic",genPass:"Nueva contraseña de Surge",genNote:"Elige una contraseña nueva para Surge; no uses la de tu Gmail. ¿Ya tienes cuenta en Surge? Usa su contraseña. Tu correo y contraseña pasan por el servidor de Pop hasta Surge y no se guardan.",genBtn:"Obtener token gratis de Surge",
+genMissing:"Escribe primero tu correo y una contraseña para Surge.",genBusy:"Obteniendo tu token…",genOk:"¡Token generado y guardado! Revisa tu correo (incluido Spam) y haz clic en el enlace de verificación de Surge para que tu web siga en línea de forma permanente.",genNoSave:"Token generado, pero este navegador no permitió guardarlo. Cópialo antes de cerrar la página.",
+genWarn:"Hasta que verifiques, las webs de una cuenta nueva dejan de funcionar a los 90 minutos.",resend:"Reenviar correo de verificación",sent:"Correo de verificación enviado.",verified:"Tu correo ya está verificado.",wait:"Se envió un correo en los últimos 5 minutos. Revisa tu bandeja y Spam.",code:"Código de acceso de Tiiny Host (solo si te han dado uno)",pubTiiny:"Publicar en Tiiny Host con código",
+freeTitle:"Gratis en Tiiny Host, sin clave API",free1:"Toca Descargar ZIP, aquí arriba.",free2:"Entra o crea una cuenta gratis y arrastra el ZIP a",free3:"Elige el nombre del enlace y publica.",
+freeNote:"Plan gratis: 1 web, hasta 3 MB, con un banner de Tiiny Host. Entra al menos una vez cada 3 meses para mantenerla en línea.",zipSize:"ZIP listo",tooBig:"Supera el límite gratis de 3 MB de Tiiny Host: quita una foto y descarga de nuevo.",mobile:"📱 Móvil",desktop:"🖥️ Escritorio",
+full:"Ya tienes 6 fotos.",badPhoto:"No se pudo leer esa imagen.",searching:"Buscando…",none:"No hay fotos. Prueba con otras palabras.",netPhoto:"No se pudieron cargar las fotos. Revisa la conexión o sube las tuyas.",added:"Foto añadida.",
+cover:"Portada",makeCover:"Usar de portada",remove:"Quitar",needTitle:"Escribe primero un título.",needToken:"Pega primero tu token de Surge.",needCode:"Escribe primero el código de acceso.",busy:"Publicando…",live:"Publicada:",copy:"Copiar enlace",copied:"Copiado",
+preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
+
+/* Sample profiles. Contact data is deliberately fictional. */
+const DEMOS = [
+ {q:"artisan bread bakery",tpl:"shop",accent:"#e4572e",address:"Calle del Ejemplo 12, Madrid",
+  en:["Luna Bakery","Slow-fermented sourdough and pastries, baked every morning in the heart of Madrid.","Sourdough loaves - 4.50 €\nButter croissants - 2 €\nSeasonal cakes to order\nCoffee to take away"],
+  es:["Panadería Luna","Masa madre de fermentación lenta y bollería, horneadas cada mañana en el centro de Madrid.","Hogazas de masa madre - 4,50 €\nCruasanes de mantequilla - 2 €\nTartas de temporada por encargo\nCafé para llevar"]},
+ {q:"photographer camera portrait",tpl:"editorial",accent:"#7b4fd6",address:"Valencia",
+  en:["Alex Rivera Photo","Freelance photographer for weddings, portraits and small brands. Natural light, honest moments.","Weddings\nFamily portraits\nProduct photography\nEvents"],
+  es:["Alex Rivera Foto","Fotografía independiente para bodas, retratos y pequeñas marcas. Luz natural y momentos reales.","Bodas\nRetratos de familia\nFotografía de producto\nEventos"]},
+ {q:"bicycle repair workshop",tpl:"card",accent:"#0f8b8d",address:"Calle de Muestra 8, Sevilla",
+  en:["Pedal Fix","Your neighbourhood bike workshop. Most repairs ready the same day.","Full tune-up - 35 €\nPuncture repair - 8 €\nBrake and gear adjustment\nE-bike diagnostics"],
+  es:["Taller Pedal Fix","El taller de bicis de tu barrio. La mayoría de arreglos, en el mismo día.","Puesta a punto - 35 €\nPinchazos - 8 €\nAjuste de frenos y cambios\nDiagnóstico de e-bikes"]},
+ {q:"yoga class studio",tpl:"card",accent:"#2e7d32",address:"Barcelona",
+  en:["Calm Root Yoga","Small-group yoga for every level. Breathe, stretch and leave lighter.","Vinyasa flow\nGentle yoga\nPrenatal classes\nFirst class free"],
+  es:["Yoga Raíz Serena","Yoga en grupos pequeños para todos los niveles. Respira, estírate y sal más ligero.","Vinyasa flow\nYoga suave\nClases prenatales\nPrimera clase gratis"]}
+];
+
+let lang = /^es/i.test(navigator.language) ? "es" : "en";
+let tpl = "card", device = "mobile", photos = [], slugEdited = false, lastDemo = -1, photoRun = 0, qrNo = 0;
+const t = k => UI[lang][k];
+const store = (k,v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k,v); } catch {} return null; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const cleanSlug = s => plain(s).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40).replace(/-+$/,"");
+const newSlug = name => (cleanSlug(name).slice(0,34).replace(/-+$/,"") || "my-page") + "-" + (100 + Math.floor(Math.random()*900));
+const httpUrl = s => { s = s.trim(); if (!s) return ""; if (!/^https?:\/\//i.test(s)) s = "https://" + s; try { const u = new URL(s); return u.hostname.includes(".") ? u.href : ""; } catch { return ""; } };
+const instaUrl = s => { const h = s.trim().replace(/^.*instagram\.com\//i,"").replace(/^@/,"").split(/[\/?#]/)[0]; return /^[\w.]{1,30}$/.test(h) ? "https://instagram.com/" + h : ""; };
+const lum = hex => { const f = i => { const v = parseInt(hex.slice(i,i+2),16)/255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4; }; return .2126*f(1) + .7152*f(3) + .0722*f(5); };
+
+/* ---------- Generated site ---------- */
+function themeCss(a, fg) {
+  const ink = `color-mix(in srgb,${a} 65%,#1d1020)`, tint = p => `color-mix(in srgb,${a} ${p}%,#fff)`;
+  if (tpl === "editorial") return `body{background:#fff3c4;font-family:Georgia,"Times New Roman",serif}
+header{background:${a};color:${fg};padding:48px 24px;text-align:left}header>div,section,.actions{max-width:900px;margin:auto}
+h1{font-size:clamp(2.8rem,11vw,6rem);line-height:.95;text-transform:uppercase;margin:0 0 16px;overflow-wrap:anywhere}.lead{font-size:1.3rem;font-style:italic;max-width:30ch;margin:0}
+.hero{aspect-ratio:16/9;border-radius:0}.actions{padding:20px 24px}.btn{border-radius:0;background:#fff;border:3px solid ${ink};color:${ink}}
+.services{background:#ffd9cc;padding:32px 24px;max-width:none}.services>*{max-width:900px;margin-left:auto;margin-right:auto}
+h2{font-size:2rem;text-transform:uppercase;color:${ink}}li{border-top:2px solid ${ink};padding:14px 0;font-size:1.2rem}
+.photos{background:#d9efff;max-width:none;padding:32px 24px}.photos>*{max-width:900px;margin-left:auto;margin-right:auto}.where{padding:24px}`;
+  if (tpl === "shop") return `body{background:#ffe8cf;font-family:"Trebuchet MS",system-ui,sans-serif;text-align:center}
+body::before{content:"";display:block;height:34px;background:repeating-linear-gradient(90deg,${a} 0 34px,#fffaf0 34px 68px);border-radius:0 0 18px 18px}
+header{padding:28px 20px 16px}h1{font:italic 700 2.6rem/1.1 Georgia,serif;color:${ink};margin:0 0 10px;overflow-wrap:anywhere}.lead{max-width:36ch;margin:auto}
+.hero{max-width:640px;width:calc(100% - 32px);margin:auto;aspect-ratio:4/3;border-radius:200px 200px 18px 18px;border:6px solid #fffaf0}
+.actions,section{max-width:640px;margin:18px auto;padding:16px}.btn{background:${a};color:${fg};border-radius:12px}
+section{background:#fffaf0;border-radius:18px;width:calc(100% - 32px);box-shadow:0 6px 0 ${tint(30)}}
+h2{font:italic 700 1.6rem Georgia,serif;color:${ink};margin-top:0}li{padding:10px 0;border-bottom:2px dotted ${a}}`;
+  return `body{background:linear-gradient(160deg,${tint(22)},#fff5df 60%,#e9f4ff);font-family:system-ui,sans-serif;text-align:center;padding:24px 14px}
+main{max-width:600px;margin:auto;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px #0001}
+header{padding:26px 22px 8px}h1{font-size:2.1rem;margin:0 0 8px;color:${ink};overflow-wrap:anywhere}.lead{margin:0;color:#554b59}
+.hero{aspect-ratio:3/2}.actions{padding:14px 22px}.btn{background:${a};color:${fg};border-radius:99px}
+section{padding:6px 22px}h2{font-size:1.1rem;color:${ink}}li{padding:12px;margin:8px 0;border-radius:14px;background:${tint(10)}}.where{padding:6px 22px}`;
+}
+
+/* src(i) returns the image address; baseUrl is known only when publishing */
+function buildSite(src, baseUrl = "") {
+  const val = id => $(id).value.trim(), es = lang === "es";
+  const title = val("title") || (es ? "Tu nombre" : "Your name"), tagline = val("tagline");
+  const services = val("services").split("\n").map(s => s.trim()).filter(Boolean);
+  const tel = val("phone").replace(/[^\d+]/g,""), digits = tel.replace(/\D/g,"").replace(/^00/,"");
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email")) ? val("email") : "", address = val("address");
+  const ig = instaUrl(val("instagram")), web = httpUrl(val("website"));
+  const a = $("accent").value, fg = lum(a) > .3 ? "#1d1020" : "#fff";
+  const btn = (href, label, ext = true) => `<a class="btn" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
+  const actions = [
+    digits && $("isWa").checked && btn("https://wa.me/" + digits, "💬 WhatsApp"),
+    tel && btn("tel:" + tel, es ? "📞 Llamar" : "📞 Call", false),
+    email && btn("mailto:" + email, "✉️ Email", false),
+    address && btn("https://www.openstreetmap.org/search?query=" + encodeURIComponent(address), es ? "📍 Cómo llegar" : "📍 Find us"),
+    ig && btn(ig, "📷 Instagram"), web && btn(web, es ? "🔗 Web" : "🔗 Website")
+  ].filter(Boolean).join("");
+  const credits = photos.map((p,i) => p.credit ? `<li><a href="${esc(p.credit.page)}" target="_blank" rel="noopener">${es ? "Foto" : "Photo"} ${i+1}</a>: ${esc(p.credit.author)}, ${p.credit.licenseUrl ? `<a href="${esc(p.credit.licenseUrl)}" target="_blank" rel="noopener">${esc(p.credit.license)}</a>` : esc(p.credit.license)}</li>` : "").join("");
+  const desc = (tagline || services.join(", ") || title).replace(/\s+/g," ").slice(0,160);
+  const og = `<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:locale" content="${es ? "es_ES" : "en_US"}">`
+    + (baseUrl ? `<meta property="og:url" content="${esc(baseUrl)}/">${photos.length ? `<meta property="og:image" content="${esc(baseUrl)}/img-1.jpg"><meta name="twitter:card" content="summary_large_image">` : ""}` : "");
+  const hero = photos.length ? `<img class="hero" src="${src(0)}" alt="${esc(title)}">` : "";
+  const gallery = photos.length > 1 ? `<section class="photos"><h2>${es ? "Galería" : "Gallery"}</h2><div class="gallery">${photos.slice(1).map((p,i) => `<img src="${src(i+1)}" alt="${esc(title)} ${i+2}" loading="lazy">`).join("")}</div></section>` : "";
+  const body = `<header><div><h1>${esc(title)}</h1>${tagline ? `<p class="lead">${esc(tagline)}</p>` : ""}</div></header>${hero}
+${actions ? `<nav class="actions">${actions}</nav>` : ""}
+${services.length ? `<section class="services"><h2>${es ? "Servicios" : "What we offer"}</h2><ul>${services.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>` : ""}
+${gallery}${address ? `<p class="where">📍 ${esc(address)}</p>` : ""}`;
+  return `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="${a}">${og}
+<style>*{box-sizing:border-box}body{margin:0;color:#241a29;font-size:17px;line-height:1.55}img{display:block;width:100%;object-fit:cover}ul{list-style:none;padding:0}a{color:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.btn{flex:1 1 140px;padding:13px;font-weight:700;text-align:center;text-decoration:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gallery img{aspect-ratio:1;border-radius:12px}
+.foot{text-align:center;font-size:.8rem;padding:24px 16px;opacity:.8}.foot details ul{margin:6px 0}
+${themeCss(a, fg)}</style></head><body><main>${body}
+<footer class="foot">© 2026 ${esc(title)}${credits ? `<details><summary>${es ? "Créditos de las fotos (redimensionadas)" : "Photo credits (resized)"}</summary><ul>${credits}</ul></details>` : ""}</footer></main></body></html>`;
+}
+
+/* ---------- Preview ---------- */
+function fit() {
+  const f = $("frame"), v = $("view"), w = device === "mobile" ? 390 : 1100;
+  const k = Math.min(1, f.clientWidth / w);
+  v.style.width = w + "px"; v.style.height = f.clientHeight / k + "px"; v.style.transform = `translateX(-50%) scale(${k})`;
+}
+let timer;
+function preview() { clearTimeout(timer); timer = setTimeout(() => $("view").srcdoc = buildSite(i => photos[i].data), 150); }
+function saveDraft() { store("poppage_draft", JSON.stringify({ v: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), tpl, accent: $("accent").value, isWa: $("isWa").checked, lang, slugEdited })); }
+function refresh() { $("count").textContent = $("tagline").value.length + " / 200"; preview(); saveDraft(); }
+function setTpl(x) { tpl = x; document.querySelectorAll("[data-tpl]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tpl === x)); }
+function setLang(x) {
+  lang = x; document.documentElement.lang = x;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === x));
+  drawThumbs(); refresh();
+}
+
+/* ---------- Photos ---------- */
+async function toJpeg(blob) {
+  const img = await createImageBitmap(blob), k = Math.min(1, 1200 / img.width, 1600 / img.height);
+  const cv = document.createElement("canvas"); cv.width = Math.round(img.width*k); cv.height = Math.round(img.height*k);
+  const x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0,0,cv.width,cv.height); x.drawImage(img,0,0,cv.width,cv.height);
+  return cv.toDataURL("image/jpeg", .8);
+}
+function drawThumbs() {
+  $("thumbs").replaceChildren(...photos.map((p,i) => {
+    const f = document.createElement("figure");
+    f.innerHTML = `<img src="${p.data}" alt="">${i === 0 ? `<span class="cover">${t("cover")}</span>` : ""}<figcaption>${i ? `<button type="button" title="${t("makeCover")}" aria-label="${t("makeCover")}">★</button>` : ""}<button type="button" title="${t("remove")}" aria-label="${t("remove")}">✕</button></figcaption>`;
+    const b = f.querySelectorAll("button");
+    if (i) b[0].onclick = () => { photos.unshift(...photos.splice(i,1)); drawThumbs(); preview(); };
+    b[b.length-1].onclick = () => { photos.splice(i,1); drawThumbs(); preview(); };
+    return f;
+  }));
+}
+async function addFiles(list) {
+  $("photoMsg").textContent = "";
+  for (const file of list) {
+    if (photos.length >= MAX_PHOTOS) { $("photoMsg").textContent = t("full"); break; }
+    try { const data = await toJpeg(file); if (photos.length < MAX_PHOTOS) photos.push({ data }); } catch { $("photoMsg").textContent = t("badPhoto"); }
+  }
+  drawThumbs(); preview();
+}
+async function searchCommons(q) {
+  const p = new URLSearchParams({ action:"query", format:"json", origin:"*", generator:"search", gsrnamespace:"6", gsrlimit:"24", gsrsearch:q + " filetype:bitmap",
+    prop:"imageinfo", iiprop:"url|mime|extmetadata", iiurlwidth:"960" });
+  const r = await fetch("https://commons.wikimedia.org/w/api.php?" + p);
+  if (!r.ok) throw new Error();
+  const pages = Object.values((await r.json()).query?.pages || {}).sort((a,b) => a.index - b.index);
+  const text = html => new DOMParser().parseFromString(html || "", "text/html").body.textContent.trim().slice(0,80);
+  return pages.map(x => x.imageinfo?.[0]).filter(i => i && /^image\/(jpeg|png)$/.test(i.mime) && i.thumburl).map(i => ({
+    url: i.thumburl,
+    credit: { page: i.descriptionurl, author: text(i.extmetadata?.Artist?.value) || "Wikimedia Commons", license: text(i.extmetadata?.LicenseShortName?.value) || "see source",
+      licenseUrl: httpUrl(i.extmetadata?.LicenseUrl?.value || "") }
+  }));
+}
+async function downloadPhoto(url) {
+  let r = await fetch(url).catch(() => null);
+  if (!r || !r.ok) r = await fetch(WORKER + "/api/image?url=" + encodeURIComponent(url)); /* fallback if the direct request is blocked */
+  if (!r.ok) throw new Error();
+  return toJpeg(await r.blob());
+}
+function guessQuery() {
+  const s = plain($("title").value + " " + $("services").value + " " + $("tagline").value);
+  const map = [[/bak|bread|panad|pasteler|sourdough|masa madre/,"artisan bread bakery"],[/photo|foto/,"photographer camera"],[/bike|bici|cycl/,"bicycle repair workshop"],[/yoga|pilates/,"yoga class"],
+    [/caf|coffee/,"coffee shop"],[/flor|flower/,"flower shop"],[/hair|peluqu|barber/,"hair salon"],[/restaur|tapas|food|comida/,"restaurant dish"]];
+  return (map.find(m => m[0].test(s)) || [0, $("title").value.trim()])[1];
+}
+$("find").onclick = async () => {
+  const q = $("query").value.trim() || guessQuery(); if (!q) return $("photoMsg").textContent = t("needTitle");
+  $("query").value = q; $("find").disabled = true; $("photoMsg").textContent = t("searching"); $("results").replaceChildren();
+  try {
+    const found = (await searchCommons(q)).slice(0,12);
+    $("photoMsg").textContent = found.length ? "" : t("none");
+    $("results").replaceChildren(...found.map(item => {
+      const b = document.createElement("button"), img = new Image(); b.type = "button"; b.title = item.credit.author + " · " + item.credit.license;
+      img.src = item.url; img.alt = b.title; img.loading = "lazy"; b.append(img);
+      b.onclick = async () => {
+        if (photos.length >= MAX_PHOTOS) return $("photoMsg").textContent = t("full");
+        b.disabled = true;
+        try { const data = await downloadPhoto(item.url); if (photos.length >= MAX_PHOTOS) return $("photoMsg").textContent = t("full");
+          photos.push({ data, credit: item.credit }); drawThumbs(); preview(); $("photoMsg").textContent = t("added"); b.remove(); }
+        catch { b.disabled = false; $("photoMsg").textContent = t("netPhoto"); }
+      };
+      return b;
+    }));
+  } catch { $("photoMsg").textContent = t("netPhoto"); }
+  $("find").disabled = false;
+};
+$("demo").onclick = async () => {
+  const mine = photos.some(p => !p.demo) || (lastDemo < 0 && $("title").value.trim());
+  if (mine && !confirm(t("replace"))) return;
+  let n; do n = Math.floor(Math.random()*DEMOS.length); while (n === lastDemo);
+  lastDemo = n; const d = DEMOS[n], run = ++photoRun, [title, tagline, services] = d[lang];
+  Object.entries({ title, tagline, services, phone:"+34 600 000 000", email:"hello@example.com", address:d.address, instagram:"", website:"https://example.com" }).forEach(([k,v]) => $(k).value = v);
+  $("accent").value = d.accent; setTpl(d.tpl); $("query").value = d.q; slugEdited = false; $("slug").value = newSlug(title);
+  photos = []; drawThumbs(); refresh(); $("photoMsg").textContent = t("searching"); $("results").replaceChildren();
+  try {
+    const got = await Promise.allSettled((await searchCommons(d.q)).slice(0,4).map(async i => ({ data: await downloadPhoto(i.url), credit: i.credit, demo: true })));
+    if (run !== photoRun) return;
+    photos = [...photos, ...got.filter(g => g.status === "fulfilled").map(g => g.value)].slice(0, MAX_PHOTOS);
+    $("photoMsg").textContent = photos.length ? "" : t("netPhoto");
+  } catch { if (run !== photoRun) return; $("photoMsg").textContent = t("netPhoto"); }
+  drawThumbs(); preview();
+};
+
+/* ---------- Bundle, ZIP and tar.gz ---------- */
+const b64bytes = d => Uint8Array.from(atob(d.split(",")[1]), c => c.charCodeAt(0));
+function bundle(baseUrl) {
+  const files = [["index.html", new TextEncoder().encode(buildSite(i => `./img-${i+1}.jpg`, baseUrl))]];
+  photos.forEach((p,i) => files.push([`img-${i+1}.jpg`, b64bytes(p.data)]));
+  return files;
+}
+const zipOf = files => { const z = new JSZip(); files.forEach(([n,d]) => z.file(n,d)); return z.generateAsync({ type:"blob", compression:"DEFLATE" }); };
+/* Minimal USTAR writer. Surge strips the first path segment, hence "project/". */
+function tarOf(files) {
+  const enc = new TextEncoder(), parts = [];
+  for (const [name, data] of files) {
+    const h = new Uint8Array(512), put = (off, s) => h.set(enc.encode(s), off), oct = (off, n, len) => put(off, n.toString(8).padStart(len-1,"0") + "\0");
+    put(0, "project/" + name); oct(100, 0o644, 8); oct(108, 0, 8); oct(116, 0, 8); oct(124, data.length, 12); oct(136, Math.floor(Date.now()/1000), 12);
+    put(148, "        "); h[156] = 48; put(257, "ustar\0" + "00");
+    put(148, h.reduce((s,b) => s+b, 0).toString(8).padStart(6,"0") + "\0 ");
+    parts.push(h, data, new Uint8Array((512 - data.length % 512) % 512));
+  }
+  parts.push(new Uint8Array(1024));
+  const out = new Uint8Array(parts.reduce((n,p) => n + p.length, 0)); let at = 0;
+  for (const p of parts) { out.set(p, at); at += p.length; }
+  return out;
+}
+const FREE_LIMIT = 3000000; /* Tiiny Host free plan: 3 MB */
+async function shrink(data, max, quality) {
+  const img = await createImageBitmap(new Blob([b64bytes(data)])), k = Math.min(1, max / Math.max(img.width, img.height));
+  const cv = document.createElement("canvas"); cv.width = Math.round(img.width*k); cv.height = Math.round(img.height*k);
+  cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+  return b64bytes(cv.toDataURL("image/jpeg", quality));
+}
+$("zip").onclick = async () => {
+  if (!window.JSZip) return alert(t("libs"));
+  $("zip").disabled = true;
+  try {
+    const files = bundle(""), originals = photos.map(p => p.data);
+    let blob = await zipOf(files);
+    /* only if too big for the free plan: compress the copies in the ZIP, not the photos in the editor */
+    for (const [max, quality] of [[1100,.72],[900,.68]]) {
+      if (blob.size <= FREE_LIMIT) break;
+      for (let i = 0; i < originals.length; i++) files[i+1][1] = await shrink(originals[i], max, quality);
+      blob = await zipOf(files);
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (cleanSlug($("slug").value) || "my-page") + ".zip"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    $("zipMsg").textContent = `${t("zipSize")}: ${(blob.size/1e6).toFixed(1)} MB` + (blob.size > FREE_LIMIT ? ". " + t("tooBig") : "");
+  } catch { $("zipMsg").textContent = t("badPhoto"); }
+  $("zip").disabled = false;
+};
+
+/* ---------- Publishing ---------- */
+function say(box, text) { const p = document.createElement("p"); p.className = "msg"; p.setAttribute("role","status"); p.textContent = text; box.replaceChildren(p); }
+function showLive(box, url, note) {
+  const d = document.createElement("div"); d.className = "live";
+  d.innerHTML = `<strong>${t("live")}</strong><br><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a><br><button type="button">${t("copy")}</button>${note ? `<p>${esc(note)}</p>` : ""}<div class="qr" id="qr${++qrNo}"></div>`;
+  box.replaceChildren(d);
+  d.querySelector("button").onclick = e => navigator.clipboard.writeText(url).then(() => e.target.textContent = t("copied")).catch(() => {});
+  if (window.QRCode) new QRCode("qr" + qrNo, { text:url, width:140, height:140 }); else d.querySelector(".qr").remove();
+}
+function ready(box) {
+  if (!$("title").value.trim()) { say(box, t("needTitle")); $("title").focus(); return ""; }
+  if (!window.JSZip || !window.pako) { say(box, t("libs")); return ""; }
+  const slug = cleanSlug($("slug").value) || newSlug($("title").value); $("slug").value = slug; saveDraft(); return slug;
+}
+async function call(path, opt) { try { return await fetch(WORKER + path, opt); } catch { throw new Error(t("net")); } }
+async function failure(r) { const d = await r.json().catch(() => ({})); return new Error(d.error || "HTTP " + r.status); }
+
+$("surge").onclick = async () => {
+  const box = $("surgeOut"), slug = ready(box); if (!slug) return;
+  const token = $("token").value.trim(); if (!token) return say(box, t("needToken"));
+  store("poppage_surge_token", token);
+  $("surge").disabled = true; say(box, t("busy"));
+  try {
+    const url = `https://${slug}.surge.sh`, files = bundle(url);
+    const fd = new FormData();
+    fd.set("slug", slug); fd.set("token", token); fd.set("fileCount", files.length); fd.set("projectSize", files.reduce((n,f) => n + f[1].length, 0));
+    fd.set("archive", new Blob([pako.gzip(tarOf(files))], { type:"application/gzip" }), "site.tar.gz");
+    const r = await call("/api/publish-surge", { method:"POST", body:fd });
+    if (!r.ok) throw await failure(r);
+    const events = (await r.text()).split("\n").flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } });
+    const err = events.find(e => e.type === "error");
+    if (err || !events.some(e => e.type === "info")) throw new Error(err?.error?.message || err?.message || "Surge did not confirm the publish");
+    showLive(box, url);
+  } catch (e) { say(box, t("fail") + e.message); }
+  $("surge").disabled = false;
+};
+
+const postJson = (path, body) => call(path, { method:"POST", headers:{ "content-type":"application/json" }, body:JSON.stringify(body) });
+async function reply(r) { const d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.error || "HTTP " + r.status); return d; }
+const mailStatus = d => d.verified ? t("verified") : d.sent ? t("sent") : t("wait");
+function genError(box, text) { say(box, text); box.firstChild.classList.add("err"); }
+function tokenDone(box, token, mail) {
+  const saved = store("poppage_surge_token") === token;
+  box.innerHTML = `<div class="live"><strong>${esc(t(saved ? "genOk" : "genNoSave"))}</strong><p></p><button type="button">${esc(t("resend"))}</button></div>`;
+  const note = box.querySelector("p"), again = box.querySelector("button");
+  note.textContent = mail.verified ? t("verified") : t("genWarn");
+  again.onclick = async () => {
+    again.disabled = true;
+    try { note.textContent = mailStatus(await reply(await postJson("/api/surge-verify", { token }))); note.className = ""; }
+    catch (e) { note.textContent = e.message; note.className = "err"; }
+    again.disabled = false;
+  };
+}
+$("getToken").onclick = async () => {
+  const box = $("genOut"), email = $("surgeEmail").value.trim(), password = $("surgePass").value;
+  if (!email || !password || !$("surgeEmail").checkValidity()) return genError(box, t("genMissing"));
+  $("getToken").disabled = true; say(box, t("genBusy"));
+  try {
+    const d = await reply(await postJson("/api/surge-token", { email, password }));
+    $("token").value = d.token; store("poppage_surge_token", d.token); $("surgePass").value = "";
+    tokenDone(box, d.token, d);
+  } catch (e) { genError(box, e.message); }
+  $("getToken").disabled = false;
+};
+["surgeEmail","surgePass"].forEach(id => $(id).onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("getToken").click(); } });
+
+$("tiiny").onclick = async () => {
+  const box = $("tiinyOut"), slug = ready(box); if (!slug) return;
+  $("tiiny").disabled = true; say(box, t("busy"));
+  try {
+    let tokens = {}; try { tokens = JSON.parse(store("poppage_tiiny") || "{}"); } catch {}
+    const fd = new FormData();
+    fd.set("slug", slug); fd.set("code", $("code").value); if (tokens[slug]) fd.set("editToken", tokens[slug]);
+    fd.set("file", await zipOf(bundle(`https://${slug}.tiiny.site`)), slug + ".zip");
+    const r = await call("/api/publish-tiiny", { method:"POST", body:fd });
+    if (!r.ok) throw await failure(r);
+    const d = await r.json();
+    tokens[slug] = d.editToken; store("poppage_tiiny", JSON.stringify(tokens));
+    showLive(box, d.url, d.preview ? t("preview") : "");
+  } catch (e) { say(box, t("fail") + e.message); }
+  $("tiiny").disabled = false;
+};
+
+/* ---------- Wiring ---------- */
+$("form").addEventListener("submit", e => e.preventDefault());
+$("form").addEventListener("input", e => {
+  if (["files","token","code","query","surgeEmail","surgePass"].includes(e.target.id)) return;
+  if (e.target.id === "slug") { slugEdited = true; e.target.value = plain(e.target.value).replace(/[^a-z0-9-]/g,""); }
+  if (e.target.id === "title" && !slugEdited) $("slug").value = newSlug(e.target.value);
+  refresh();
+});
+$("tpls").onclick = e => { const b = e.target.closest("[data-tpl]"); if (b) { setTpl(b.dataset.tpl); refresh(); } };
+ACCENTS.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.className = "sw"; b.style.background = c; b.setAttribute("aria-label", c); b.onclick = () => { $("accent").value = c; refresh(); }; $("swatches").append(b); });
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+function setDevice(d) { device = d; document.querySelectorAll("[data-dev]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dev === d)); fit(); }
+$("devices").onclick = e => { const b = e.target.closest("[data-dev]"); if (b) setDevice(b.dataset.dev); };
+new ResizeObserver(fit).observe($("frame"));
+$("drop").onclick = () => $("files").click();
+$("drop").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("files").click(); } };
+$("files").onchange = e => { addFiles([...e.target.files]); e.target.value = ""; };
+["dragover","dragleave","drop"].forEach(n => $("drop").addEventListener(n, e => { e.preventDefault(); $("drop").classList.toggle("over", n === "dragover"); if (n === "drop") addFiles([...e.dataTransfer.files]); }));
+["dragover","drop"].forEach(n => addEventListener(n, e => e.preventDefault())); /* a missed drop must not open the image */
+$("forget").onclick = () => { store("poppage_surge_token", null); $("token").value = ""; };
+
+$("token").value = store("poppage_surge_token") || "";
+let draftTpl = "card";
+try {
+  const d = JSON.parse(store("poppage_draft"));
+  FIELDS.forEach(f => $(f).value = d.v[f] || ""); draftTpl = d.tpl; $("accent").value = d.accent; $("isWa").checked = d.isWa; lang = d.lang === "es" ? "es" : "en"; slugEdited = d.slugEdited;
+} catch {}
+setTpl(draftTpl); setDevice("mobile"); setLang(lang);
+</script>
+</body>
+</html>
