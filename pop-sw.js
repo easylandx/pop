@@ -1,5 +1,5 @@
 /* Pop service worker. Bump VERSION if you change icons or other cached files. */
-const VERSION = "pop-v4";
+const VERSION = "pop-v7";
 const LOCAL = ["./", "pop.webmanifest", "favicon.svg", "favicon-32.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 const CDN = [
   "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
