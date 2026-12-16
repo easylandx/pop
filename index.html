@@ -52,7 +52,7 @@ button.main{background:#6d28d9;color:#fff}button:disabled{opacity:.55;cursor:wai
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:0}
 .sw{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0004}
 .tpls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}.pick label{margin:0 0 3px;font-size:.78rem;font-weight:800;color:#6d28d9}.pick select{font-weight:600;text-overflow:ellipsis}
+.pick{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}.tpls .rnd{grid-column:1/-1}.pick label{margin:0 0 3px;font-size:.78rem;font-weight:800;color:#6d28d9}.pick select{font-weight:600;text-overflow:ellipsis}
 .tpls button{border-radius:12px;padding:10px 4px;font-size:.85rem}.tpls button[aria-pressed=true],.seg button[aria-pressed=true]{background:#6d28d9;color:#fff}
 #drop{border:2px dashed #6d28d9;border-radius:12px;padding:16px;text-align:center;background:#fff8ee;cursor:pointer}
 #drop.over{background:#ffe9b8}
@@ -139,7 +139,7 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
 <main class="app">
 <form class="editor" id="form" autocomplete="off">
   <button type="button" class="wide main" id="demo" data-t="demo"></button>
-  <div class="pick"><div><label for="demoBiz" data-t="pickBiz"></label><select id="demoBiz"></select></div><div><label for="demoTheme" data-t="pickTheme"></label><select id="demoTheme"></select></div></div>
+  <div class="pick"><div><label for="demoBiz" data-t="pickBiz"></label><select id="demoBiz"></select></div></div>
   <fieldset><legend data-t="secText"></legend>
     <label for="title" data-t="title"></label><input id="title" maxlength="60">
     <label for="tagline" data-t="tagline"></label><textarea id="tagline" rows="3" maxlength="200"></textarea><small id="count"></small>
@@ -220,7 +220,7 @@ const FIELDS = ["title","tagline","services","phone","email","address","instagra
 
 const UI = {
 en:{shareWa:"Share on WhatsApp",shareMail:"Share by email",shareSub:"Try Pop",shareMsg:"Create your one-page website in under a minute with Pop 🎈",helpBtn:"Help / How to publish",needHelp:"Need help?",helpTitle:"About Pop & help",helpOk:"Got it",close:"Close",copyTok:"Copy",copiedTok:"✓ Copied!",copyEmpty:"There's no token to copy yet.",copyFail:"Your browser blocked copying. Try again, or open Pop in Safari or Chrome.",
-tag:"Your one-page website in under a minute",demo:"🎲 Fill Random Demo",pickBiz:"Business",pickTheme:"Theme",anyBiz:"🎲 Any business (random)",anyTheme:"🎲 Any theme (random)",secText:"Your page",title:"Site title / name",tagline:"Tagline / short bio",services:"Services or highlights, one per line",
+tag:"Your one-page website in under a minute",demo:"🎲 Fill Random Demo",pickBiz:"Business",pickTheme:"Theme",anyBiz:"🎲 Any business (random)",anyTheme:"🎲 Random theme",secText:"Your page",title:"Site title / name",tagline:"Tagline / short bio",services:"Services or highlights, one per line",
 secContact:"Contact and links (all optional)",phone:"Phone / WhatsApp, with country code",isWa:"This number has WhatsApp",address:"Address",website:"Website / link",
 secStyle:"Theme and style",accent:"Accent colour",secPhotos:"Photos (up to 6, the first is the cover)",drop:"Drop images here, or tap to choose",query:"Search free photos (English words work best)",find:"✨ Fetch Free Photos",
 credit:"From Wikimedia Commons. Authors and licences are credited on your page.",secPublish:"Download or publish",zip:"Download ZIP",slug:"Page name (subdomain)",token:"Surge token",forget:"Forget",
@@ -235,7 +235,7 @@ full:"You already have 6 photos.",badPhoto:"Could not read that image.",searchin
 cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
 preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
 es:{shareWa:"Compartir por WhatsApp",shareMail:"Compartir por email",shareSub:"Prueba Pop",shareMsg:"Crea tu web de una página en menos de un minuto con Pop 🎈",helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Pop y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Pop en Safari o Chrome.",
-tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",pickBiz:"Negocio",pickTheme:"Tema",anyBiz:"🎲 Cualquier negocio (al azar)",anyTheme:"🎲 Cualquier tema (al azar)",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
+tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",pickBiz:"Negocio",pickTheme:"Tema",anyBiz:"🎲 Cualquier negocio (al azar)",anyTheme:"🎲 Tema al azar",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
 secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
 secStyle:"Tema y estilo",accent:"Color de acento",secPhotos:"Fotos (hasta 6, la primera es la portada)",drop:"Arrastra imágenes aquí o toca para elegir",query:"Buscar fotos gratis (mejor en inglés)",find:"✨ Buscar fotos gratis",
 credit:"De Wikimedia Commons. Tu página cita autores y licencias.",secPublish:"Descargar o publicar",zip:"Descargar ZIP",slug:"Nombre de la página (subdominio)",token:"Token de Surge",forget:"Olvidar",
@@ -261,7 +261,7 @@ Pop turns a short form into a real one-page website for your business, project o
 <li><b>Check the preview</b>, which updates as you type.</li>
 <li><b>Download or publish</b> your page and share the link.</li></ol></section>
 <section><h3>✨ All features</h3><ul>
-<li>🎲 <b>Random demo</b>: fills in a sample business so you can try Pop in one tap. Pick a business and a theme from the menus under the button, or leave them on random.</li>
+<li>🎲 <b>Random demo</b>: fills in a sample business so you can try Pop in one tap. Pick a business from the menu under the button, or leave it on random. The theme is random too, unless you choose one below.</li>
 <li>🎨 <b>8 styles</b>: Minimal Card, Bold Editorial, Warm Local Shop, Sunny Pop, Soft Pastel, Retro Diner, Fresh Tiles and Party Confetti, with 5 preset colours or any colour you like.</li>
 <li>🖼️ <b>Up to 6 photos</b>: a cover plus a gallery, resized automatically.</li>
 <li>🔎 <b>Free photo search</b> on Wikimedia Commons, with author and licence credited on your page.</li>
@@ -303,7 +303,7 @@ Pop convierte un formulario corto en una web real de una página para tu negocio
 <li><b>Revisa la vista previa</b>, que se actualiza mientras escribes.</li>
 <li><b>Descarga o publica</b> tu página y comparte el enlace.</li></ol></section>
 <section><h3>✨ Todas las funciones</h3><ul>
-<li>🎲 <b>Ejemplo aleatorio</b>: rellena un negocio de muestra para probar Pop con un toque. Elige un negocio y un tema en los menús bajo el botón, o déjalos en aleatorio.</li>
+<li>🎲 <b>Ejemplo aleatorio</b>: rellena un negocio de muestra para probar Pop con un toque. Elige un negocio en el menú bajo el botón, o déjalo en aleatorio. El tema también es aleatorio, salvo que elijas uno abajo.</li>
 <li>🎨 <b>8 estilos</b>: Minimal Card, Bold Editorial, Warm Local Shop, Sunny Pop, Soft Pastel, Retro Diner, Fresh Tiles y Party Confetti, con 5 colores listos o el color que quieras.</li>
 <li>🖼️ <b>Hasta 6 fotos</b>: portada y galería, redimensionadas automáticamente.</li>
 <li>🔎 <b>Buscador de fotos gratis</b> en Wikimedia Commons, con autor y licencia citados en tu página.</li>
@@ -430,7 +430,59 @@ const DEMOS = [
 const THEMES = [["card","Minimal Card"],["editorial","Bold Editorial"],["shop","Warm Local Shop"],["sunny","Sunny Pop"],["pastel","Soft Pastel"],["retro","Retro Diner"],["tiles","Fresh Tiles"],["confetti","Party Confetti"]];
 const PALETTE = ["#e4572e","#0f8b8d","#7b4fd6","#c2185b","#2e7d32","#1565c0","#b45309","#e91e63","#ff6f00","#00897b","#3949ab","#d81b60","#43a047","#f4511e","#8e24aa","#039be5"];
 const CATS = [["food","Food & drink","Comida y bebida"],["beauty","Beauty & wellness","Belleza y bienestar"],["sport","Sport & outdoors","Deporte y aire libre"],["home","Home & trades","Hogar y oficios"],["creative","Creative & events","Creatividad y eventos"],["learn","Classes & kids","Clases y niños"],["retail","Shops","Tiendas"],["pro","Professional services","Servicios profesionales"],["pets","Pets","Mascotas"]];
-document.getElementById("tpls").innerHTML = THEMES.map(([k,n]) => `<button type="button" data-tpl="${k}">${n}</button>`).join("");
+document.getElementById("tpls").innerHTML = THEMES.map(([k,n]) => `<button type="button" data-tpl="${k}">${n}</button>`).join("") + `<button type="button" class="rnd" id="rndTheme" data-t="anyTheme" aria-pressed="true"></button>`;
+let themeRandom = true;
+
+/* ---------- Demo generator: every press remixes name, tagline, services and contact data ---------- */
+const BRANDS = ["Luna","Sol","Olivo","Nube","Brisa","Roble","Mar","Coral","Aurora","Faro","Nogal","Pimienta","Atlas","Mirlo","Bruma","Alba","Cedro","Ámbar","Lirio","Trébol","Delta","Ola","Nido","Plata","Cometa"];
+const FIRST = ["Marta","Hugo","Lucía","Pablo","Elena","Diego","Carla","Iván","Nuria","Bruno","Sara","Álvaro"];
+const CITIES = ["Madrid","Barcelona","Valencia","Sevilla","Málaga","Bilbao","Zaragoza","Granada","Alicante","Murcia","Palma de Mallorca","Valladolid","Córdoba","Vigo","Gijón","Santander","Salamanca","Toledo","Cádiz","San Sebastián","Pamplona","Logroño","Oviedo","Girona","Almería"];
+const STREETS = {en:["Calle Mayor","Calle del Sol","Avenida de la Paz","Plaza Nueva","Calle Real","Paseo del Mar","Calle de la Luna","Calle Ancha","Avenida del Parque","Calle del Olivo"],es:["Calle Mayor","Calle del Sol","Avenida de la Paz","Plaza Nueva","Calle Real","Paseo del Mar","Calle de la Luna","Calle Ancha","Avenida del Parque","Calle del Olivo"]};
+const TAGS = {
+ common:{en:["Your friendly {kind} in {city}. Say hello!","Your trusted {kind} in {city}."],es:["Tu {kind} de confianza en {city}. ¡Escríbenos!","Tu {kind} de barrio en {city}."]},
+ food:{en:["Made fresh every day in {city}. Come hungry.","Good food, friendly faces and a table with your name on it.","Local ingredients, honest prices and flavours you will remember."],es:["Hecho cada día en {city}. Ven con hambre.","Buena comida, caras amables y una mesa con tu nombre.","Ingredientes locales, precios honestos y sabores que no olvidarás."]},
+ beauty:{en:["Take a little time for yourself. We will take care of the rest.","Relaxed, personal care in {city}.","Feel good, look great, leave lighter."],es:["Date un momento para ti. Nosotros nos ocupamos del resto.","Cuidado personal y sin prisas en {city}.","Siéntete bien, luce genial y sal más ligero."]},
+ sport:{en:["Move more, feel better. Beginners always welcome.","Small groups, real coaches and zero judgement.","Come as you are, leave stronger."],es:["Muévete más, siéntete mejor. Principiantes siempre bienvenidos.","Grupos pequeños, entrenadores de verdad y cero juicios.","Ven como eres, sal más fuerte."]},
+ home:{en:["Done right the first time, with a clear price upfront.","Reliable local pros who show up on time.","Fast, tidy work for homes and small businesses in {city}."],es:["Bien hecho a la primera, con precio claro de antemano.","Profesionales locales de confianza que llegan puntuales.","Trabajo rápido y limpio para casas y pequeños negocios en {city}."]},
+ creative:{en:["Ideas that look good and feel like you.","Made with care, delivered on time, loved by clients.","Let's make something memorable together."],es:["Ideas que se ven bien y se sienten tuyas.","Hecho con cariño, entregado a tiempo y querido por los clientes.","Hagamos algo memorable juntos."]},
+ learn:{en:["Learn at your own pace with teachers who care.","Friendly classes where everyone starts somewhere.","Small groups, big progress."],es:["Aprende a tu ritmo con profesores que se preocupan.","Clases cercanas donde todos empezamos por algún sitio.","Grupos pequeños, grandes avances."]},
+ retail:{en:["Carefully chosen things you will not find everywhere.","Small shop, big personality, right here in {city}.","Come in for a look and leave with a smile."],es:["Cosas elegidas con mimo que no encontrarás en cualquier sitio.","Tienda pequeña, gran personalidad, aquí en {city}.","Entra a echar un vistazo y sal con una sonrisa."]},
+ pro:{en:["Clear advice in plain language, no jargon and no surprises.","Professional, friendly and always one message away.","Helping people and small businesses in {city} since day one."],es:["Consejo claro y en lenguaje sencillo, sin jerga ni sorpresas.","Profesionales, cercanos y siempre a un mensaje de distancia.","Ayudando a personas y pequeños negocios de {city} desde el primer día."]},
+ pets:{en:["Because they are family too.","Gentle care for every tail, paw and whisker.","Happy pets, happy people, right here in {city}."],es:["Porque también son familia.","Cuidado con mimo para cada cola, pata y bigote.","Mascotas felices, personas felices, aquí en {city}."]}
+};
+const EXTRA = {
+ food:{en:["Takeaway","Gift cards","Catering for events","Vegetarian options","Seasonal specials","Order by WhatsApp"],es:["Para llevar","Tarjetas regalo","Catering para eventos","Opciones vegetarianas","Especiales de temporada","Pedidos por WhatsApp"]},
+ beauty:{en:["Gift vouchers","Book online","Loyalty card","Eco-friendly products","Walk-ins welcome","Student discount"],es:["Bonos regalo","Reserva online","Tarjeta de fidelidad","Productos ecológicos","Sin cita también","Descuento para estudiantes"]},
+ sport:{en:["Free trial class","Monthly passes","Private coaching","Group discounts","Beginners welcome","Gear rental"],es:["Clase de prueba gratis","Bonos mensuales","Entrenamiento privado","Descuentos para grupos","Principiantes bienvenidos","Alquiler de material"]},
+ home:{en:["Free quote","Same-week visits","Written guarantee","Emergency callout","Clear price upfront","Weekend appointments"],es:["Presupuesto gratis","Visitas en la misma semana","Garantía por escrito","Servicio de urgencias","Precio claro de antemano","Citas en fin de semana"]},
+ creative:{en:["Free first call","Custom packages","Portfolio on request","Rush orders","Workshops","Gift vouchers"],es:["Primera llamada gratis","Paquetes a medida","Portfolio a petición","Entregas urgentes","Talleres","Bonos regalo"]},
+ learn:{en:["Free trial lesson","Small groups","Online or in person","Family discounts","Holiday courses","Gift vouchers"],es:["Clase de prueba gratis","Grupos reducidos","Online o presencial","Descuentos para familias","Cursos de vacaciones","Bonos regalo"]},
+ retail:{en:["Gift wrapping","Click and collect","Special orders","Local delivery","Loyalty card","Gift cards"],es:["Envoltorio de regalo","Recogida en tienda","Encargos especiales","Entrega local","Tarjeta de fidelidad","Tarjetas regalo"]},
+ pro:{en:["Free first consultation","Online appointments","Clear fixed prices","Weekend appointments","Fast reply","English spoken"],es:["Primera consulta gratis","Citas online","Precios fijos y claros","Citas en fin de semana","Respuesta rápida","Atendemos en inglés"]},
+ pets:{en:["Home visits","First visit discount","Emergency line","Puppy and kitten packs","Gift vouchers","Gentle handling"],es:["Visitas a domicilio","Descuento primera visita","Línea de urgencias","Packs cachorro y gatito","Bonos regalo","Trato con mimo"]}
+};
+const pickOne = list => list[Math.floor(Math.random()*list.length)];
+const digits = n => Array.from({length:n}, () => Math.floor(Math.random()*10)).join("");
+function makeDemo(d) {
+  const L = lang, cat = d.cat || "pro", kind = d.kind[L], [baseName, baseTag, baseSvc] = d[L];
+  const classic = Math.random() < .3;
+  const city = pickOne(CITIES), B = pickOne(BRANDS), B2 = pickOne(BRANDS.filter(x => x !== B)), N = pickOne(FIRST);
+  const names = L === "es" ? [`${kind} ${B}`, `${kind} ${B} y ${B2}`, `${kind} ${N}`, `${kind} El ${B}`] : [`${B} ${kind}`, `The ${B} ${kind}`, `${B} & ${B2} ${kind}`, `${B} ${kind} Co.`];
+  const title = (classic ? baseName : pickOne(names)).slice(0, 60);
+  const fill = x => x.replace("{kind}", kind.toLowerCase()).replace("{city}", city);
+  const tagline = classic ? baseTag : fill(pickOne([...TAGS[cat][L], ...TAGS.common[L], ...TAGS[cat][L]]));
+  const bump = x => x.replace(/(^|[^\d,.])(\d+) €/g, (m, pre, n) => pre + Math.max(1, +n + pickOne([-2,-1,0,1,2,3])) + " €");
+  const mine = shuffled(baseSvc.split("\n")).slice(0, 3 + Math.floor(Math.random()*2)).map(bump);
+  const extra = shuffled(EXTRA[cat][L]).filter(x => !mine.some(m => m.toLowerCase().includes(x.toLowerCase().split(" ")[0]))).slice(0, 2);
+  const services = shuffled([...mine, ...extra]).join("\n");
+  const address = classic ? d.address : `${pickOne(STREETS[L])} ${1 + Math.floor(Math.random()*98)}, ${city}`;
+  const slug = cleanSlug(title).replace(/-/g,"").slice(0,22) || "negocio";
+  return { title, tagline: tagline.slice(0, 200), services, address,
+    phone: `+34 6${digits(2)} ${digits(3)} ${digits(3)}`,
+    email: `${L === "es" ? "hola" : "hello"}@${slug}.example.com`,
+    web: `https://www.${slug}.example.com`,
+    ig: "@" + slug };
+}
 
 let lang = /^es/i.test(navigator.language) ? "es" : "en";
 let tpl = "card", device = "mobile", photos = [], slugEdited = false, lastDemo = -1, photoRun = 0, qrNo = 0;
@@ -558,13 +610,12 @@ function saveDraft() { store("poppage_draft", JSON.stringify({ v: Object.fromEnt
 function refresh() { $("count").textContent = $("tagline").value.length + " / 200"; preview(); saveDraft(); }
 function setTpl(x) { tpl = x; document.querySelectorAll("[data-tpl]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tpl === x)); }
 function fillDemoMenus() {
-  const biz = $("demoBiz"), th = $("demoTheme"), bv = biz.value, tv = th.value;
+  const biz = $("demoBiz"), bv = biz.value;
   biz.innerHTML = `<option value="">${esc(t("anyBiz"))}</option>` + CATS.map(([c,en,es]) => {
     const items = DEMOS.map((d,i) => [d,i]).filter(([d]) => d.cat === c).sort((a,b) => a[0].kind[lang].localeCompare(b[0].kind[lang], lang));
     return items.length ? `<optgroup label="${esc(lang === "es" ? es : en)}">` + items.map(([d,i]) => `<option value="${i}">${esc(d.kind[lang])} · ${esc(d[lang][0])}</option>`).join("") + "</optgroup>" : "";
   }).join("");
-  th.innerHTML = `<option value="">${esc(t("anyTheme"))}</option>` + THEMES.map(([k,n]) => `<option value="${k}">${n}</option>`).join("");
-  biz.value = bv; th.value = tv;
+  biz.value = bv;
 }
 function setLang(x) {
   lang = x; document.documentElement.lang = x;
@@ -664,15 +715,14 @@ function shuffled(list) {
 async function runDemo() {
   const mine = photos.some(p => !p.demo) || (lastDemo < 0 && $("title").value.trim());
   if (mine && !confirm(t("replace"))) return;
-  const pickB = $("demoBiz").value, pickT = $("demoTheme").value;
+  const pickB = $("demoBiz").value;
   const n = pickB !== "" && DEMOS[+pickB] ? +pickB : nextDemo();
   const rnd = list => list[Math.floor(Math.random()*list.length)];
-  const th = THEMES.some(x => x[0] === pickT) ? pickT : rnd(THEMES.map(x => x[0]).filter(x => x !== tpl));
+  const th = themeRandom ? rnd(THEMES.map(x => x[0]).filter(x => x !== tpl)) : tpl;
   const accent = rnd(PALETTE.filter(c => c !== $("accent").value.toLowerCase()));
-  lastDemo = n; const d = DEMOS[n], run = ++photoRun, [title, tagline, services] = d[lang];
-  const ig = Math.random() < .5 ? "@" + cleanSlug(title).replace(/-/g,"").slice(0,24) : "";
-  Object.entries({ title, tagline, services, phone:"+34 600 000 000", email:"hello@example.com", address:d.address, instagram:ig, website:"https://example.com" }).forEach(([k,v]) => $(k).value = v);
-  $("accent").value = accent; setTpl(th); $("query").value = d.q; slugEdited = false; $("slug").value = newSlug(title);
+  lastDemo = n; const d = DEMOS[n], run = ++photoRun, g = makeDemo(d);
+  Object.entries({ title:g.title, tagline:g.tagline, services:g.services, phone:g.phone, email:g.email, address:g.address, instagram:g.ig, website:g.web }).forEach(([k,v]) => $(k).value = v);
+  $("accent").value = accent; setTpl(th); $("query").value = d.q; slugEdited = false; $("slug").value = newSlug(g.title);
   photos = []; drawThumbs(); refresh(); $("photoMsg").textContent = t("searching"); $("results").replaceChildren();
   try {
     const got = await Promise.allSettled(shuffled(await searchCommons(d.q)).slice(0,4).map(async i => ({ data: await downloadPhoto(i.url), credit: i.credit, demo: true })));
@@ -682,7 +732,7 @@ async function runDemo() {
   } catch { if (run !== photoRun) return; $("photoMsg").textContent = t("netPhoto"); }
   drawThumbs(); preview();
 }
-$("demo").onclick = $("demoBiz").onchange = $("demoTheme").onchange = runDemo;
+$("demo").onclick = $("demoBiz").onchange = runDemo;
 
 /* ---------- Bundle, ZIP and tar.gz ---------- */
 const b64bytes = d => Uint8Array.from(atob(d.split(",")[1]), c => c.charCodeAt(0));
@@ -863,7 +913,10 @@ $("form").addEventListener("input", e => {
   if (e.target.id === "title" && !slugEdited) $("slug").value = newSlug(e.target.value);
   refresh();
 });
-$("tpls").onclick = e => { const b = e.target.closest("[data-tpl]"); if (b) { setTpl(b.dataset.tpl); refresh(); } };
+$("tpls").onclick = e => {
+  if (e.target.closest("#rndTheme")) { themeRandom = !themeRandom; $("rndTheme").setAttribute("aria-pressed", themeRandom); return; }
+  const b = e.target.closest("[data-tpl]"); if (b) { themeRandom = false; $("rndTheme").setAttribute("aria-pressed", "false"); setTpl(b.dataset.tpl); refresh(); }
+};
 ACCENTS.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.className = "sw"; b.style.background = c; b.setAttribute("aria-label", c); b.onclick = () => { $("accent").value = c; refresh(); }; $("swatches").append(b); });
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
 function setDevice(d) { device = d; document.querySelectorAll("[data-dev]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dev === d)); fit(); }
