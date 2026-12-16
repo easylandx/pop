@@ -122,6 +122,9 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
 .help-head{background:var(--p);color:var(--y);border-bottom:3px solid var(--y)}
 #helpBody section.hot{background:var(--y)}#helpBody code{background:var(--pl)}
 #helpBody h3{color:var(--pd)}
+.quick{display:flex;gap:6px;align-items:center}
+.share{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--y);color:var(--p)}
+.share svg{width:23px;height:23px}
 </style>
 </head>
 <body>
@@ -131,7 +134,7 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
 <g transform="translate(256 256) scale(0.98) translate(-256 -256)" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M256 96C176 96 126 156 126 226c0 78 66 134 130 144 64-10 130-66 130-144 0-70-50-130-130-130z" stroke="#eeff00" stroke-width="26"/>
 <path d="M256 382l-22 34h44z" fill="#eeff00" stroke="#eeff00" stroke-width="10"/>
-</g></svg><h1>Pop</h1></a><p data-t="tag"></p></div><div class="head-actions"><button type="button" id="helpBtn" data-help aria-haspopup="dialog">i</button><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></div></header>
+</g></svg><h1>Pop</h1></a><p data-t="tag"></p></div><div class="head-actions"><div class="quick"><a class="share" id="shareWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path fill="currentColor" stroke="none" d="M9 7.2c.3 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.2.7l-.5.6c.8 1.5 2 2.6 3.500 3.3l.6-.7c.2-.2.4-.3.700-.2l1.800.9c.1 1.2-.9 2.200-2 2.200-3.200-.4-6.300-3.500-6.600-6.500 0-1.3.8-2.7 1.2-2.7z"/></svg></a><a class="share" id="shareMail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.500l8 6 8-6"/></svg></a><button type="button" id="helpBtn" data-help aria-haspopup="dialog">i</button></div><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></div></header>
 <main class="app">
 <form class="editor" id="form" autocomplete="off">
   <button type="button" class="wide main" id="demo" data-t="demo"></button>
@@ -214,7 +217,7 @@ const $ = id => document.getElementById(id);
 const FIELDS = ["title","tagline","services","phone","email","address","instagram","website","slug"];
 
 const UI = {
-en:{helpBtn:"Help / How to publish",needHelp:"Need help?",helpTitle:"About Pop & help",helpOk:"Got it",close:"Close",copyTok:"Copy",copiedTok:"✓ Copied!",copyEmpty:"There's no token to copy yet.",copyFail:"Your browser blocked copying. Try again, or open Pop in Safari or Chrome.",
+en:{shareWa:"Share on WhatsApp",shareMail:"Share by email",shareSub:"Try Pop",shareMsg:"Create your one-page website in under a minute with Pop 🎈",helpBtn:"Help / How to publish",needHelp:"Need help?",helpTitle:"About Pop & help",helpOk:"Got it",close:"Close",copyTok:"Copy",copiedTok:"✓ Copied!",copyEmpty:"There's no token to copy yet.",copyFail:"Your browser blocked copying. Try again, or open Pop in Safari or Chrome.",
 tag:"Your one-page website in under a minute",demo:"🎲 Fill Random Demo",secText:"Your page",title:"Site title / name",tagline:"Tagline / short bio",services:"Services or highlights, one per line",
 secContact:"Contact and links (all optional)",phone:"Phone / WhatsApp, with country code",isWa:"This number has WhatsApp",address:"Address",website:"Website / link",
 secStyle:"Theme and style",accent:"Accent colour",secPhotos:"Photos (up to 6, the first is the cover)",drop:"Drop images here, or tap to choose",query:"Search free photos (English words work best)",find:"✨ Fetch Free Photos",
@@ -229,7 +232,7 @@ freeNote:"Free plan: 1 site, up to 3 MB, with a Tiiny Host banner. Sign in at le
 full:"You already have 6 photos.",badPhoto:"Could not read that image.",searching:"Searching…",none:"No photos found. Try other words.",netPhoto:"Could not load photos. Check your connection or upload your own.",added:"Photo added.",
 cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
 preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
-es:{helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Pop y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Pop en Safari o Chrome.",
+es:{shareWa:"Compartir por WhatsApp",shareMail:"Compartir por email",shareSub:"Prueba Pop",shareMsg:"Crea tu web de una página en menos de un minuto con Pop 🎈",helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Pop y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Pop en Safari o Chrome.",
 tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
 secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
 secStyle:"Tema y estilo",accent:"Color de acento",secPhotos:"Fotos (hasta 6, la primera es la portada)",drop:"Arrastra imágenes aquí o toca para elegir",query:"Buscar fotos gratis (mejor en inglés)",find:"✨ Buscar fotos gratis",
@@ -437,6 +440,7 @@ function setLang(x) {
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === x));
   $("helpBody").innerHTML = HELP[x];
+  setShare();
   $("helpX").setAttribute("aria-label", t("close"));
   $("helpBtn").title = t("helpBtn"); $("helpBtn").setAttribute("aria-label", t("helpBtn"));
   resetCopy();
@@ -663,6 +667,18 @@ $("tiiny").onclick = async () => {
   } catch (e) { say(box, t("fail") + e.message); }
   $("tiiny").disabled = false;
 };
+
+/* ---------- Share the app ---------- */
+function setShare() {
+  const text = encodeURIComponent(t("shareMsg") + "\nhttps://easylandx.github.io/pop/");
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  const wa = $("shareWa");
+  /* phones open the app itself, desktops open WhatsApp Web: both skip the wa.me landing page */
+  wa.href = (mobile ? "whatsapp://send?text=" : "https://web.whatsapp.com/send?text=") + text;
+  if (mobile) wa.removeAttribute("target");
+  $("shareMail").href = "mailto:?subject=" + encodeURIComponent(t("shareSub")) + "&body=" + text;
+  for (const id of ["shareWa","shareMail"]) { $(id).title = t(id); $(id).setAttribute("aria-label", t(id)); }
+}
 
 /* ---------- Help and Copy Token ---------- */
 let copyTimer;
