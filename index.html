@@ -538,7 +538,228 @@ let themeRandom = true;
 const BRANDS = ["Luna", "Sol", "Olivo", "Nube", "Brisa", "Roble", "Mar", "Coral", "Aurora", "Faro", "Nogal", "Pimienta", "Atlas", "Mirlo", "Bruma", "Alba", "Cedro", "Ámbar", "Lirio", "Trébol", "Delta", "Ola", "Nido", "Plata", "Cometa", "Maple", "Harbor", "Juniper", "Saffron", "Willow", "Copper", "Ember", "Meadow", "Pebble", "Clover", "Sparrow", "Indigo", "Marigold", "Basil", "Fig", "Quince", "Tulip", "Wren", "Bloom", "Orchid", "Laurel", "Amapola", "Girasol", "Lavanda", "Azahar", "Canela", "Jazmín", "Estrella", "Colibrí", "Gaviota", "Pino", "Hiedra", "Arce", "Mimosa", "Duna", "Marea", "Cumbre", "Río", "Brújula", "Farol", "Tinta", "Violeta", "Zafiro", "Perla", "Malva", "Naranjo", "Almendro", "Higuera", "Cielo", "Rocío", "Tramontana", "Poniente", "Levante", "Sirocco", "Piedra", "Cobre"];
 const FIRST = ["Marta", "Hugo", "Lucía", "Pablo", "Elena", "Diego", "Carla", "Iván", "Nuria", "Bruno", "Sara", "Álvaro", "Irene", "Mateo", "Laura", "Adrián", "Paula", "Sergio", "Claudia", "Daniel", "Alba", "Javier", "Noa", "Raúl", "Inés", "Víctor", "Teresa", "Óscar", "Julia", "Rubén", "Aitana", "Gael", "Mireia", "Unai", "Carmen", "Leo", "Ana", "Jorge", "Silvia", "Marcos"];
 const SURNAMES = ["García", "Romero", "Navarro", "Molina", "Ortega", "Vidal", "Serrano", "Castro", "Iglesias", "Ramos", "Delgado", "Prieto", "Soler", "Crespo", "Márquez", "Vega", "Campos", "Ibáñez", "Fuentes", "Montero"];
-const CITIES = ["Madrid", "Barcelona", "Valencia", "Sevilla", "Málaga", "Bilbao", "Zaragoza", "Granada", "Alicante", "Murcia", "Palma de Mallorca", "Valladolid", "Córdoba", "Vigo", "Gijón", "Santander", "Salamanca", "Toledo", "Cádiz", "San Sebastián", "Pamplona", "Logroño", "Oviedo", "Girona", "Almería", "Burgos", "León", "Tarragona", "Castellón", "Albacete", "Badajoz", "Cáceres", "Huelva", "Jaén", "Lugo", "Ourense", "Pontevedra", "A Coruña", "Segovia", "Ávila", "Cuenca", "Teruel", "Huesca", "Lleida", "Mérida", "Ronda", "Jerez de la Frontera", "Marbella", "Ibiza", "Menorca", "Santa Cruz de Tenerife", "Las Palmas", "Vitoria-Gasteiz", "Alcalá de Henares", "Sitges", "Cartagena", "Elche", "Benidorm"];
+/* Cities: name | country (en) | country (es) | phone dial code. Spain keeps its own street/postcode/phone style; the rest get international ones. */
+const CITY_DATA = `
+Madrid|Spain|España|34
+Barcelona|Spain|España|34
+Valencia|Spain|España|34
+Sevilla|Spain|España|34
+Málaga|Spain|España|34
+Bilbao|Spain|España|34
+Zaragoza|Spain|España|34
+Granada|Spain|España|34
+Palma de Mallorca|Spain|España|34
+Valladolid|Spain|España|34
+Córdoba|Spain|España|34
+Vigo|Spain|España|34
+Santander|Spain|España|34
+Salamanca|Spain|España|34
+Toledo|Spain|España|34
+San Sebastián|Spain|España|34
+Pamplona|Spain|España|34
+Oviedo|Spain|España|34
+Girona|Spain|España|34
+Jaén|Spain|España|34
+Cádiz|Spain|España|34
+A Coruña|Spain|España|34
+Alicante|Spain|España|34
+Ibiza|Spain|España|34
+Las Palmas|Spain|España|34
+Santa Cruz de Tenerife|Spain|España|34
+Paris|France|Francia|33
+Lyon|France|Francia|33
+Marseille|France|Francia|33
+Bordeaux|France|Francia|33
+London|United Kingdom|Reino Unido|44
+Manchester|United Kingdom|Reino Unido|44
+Edinburgh|United Kingdom|Reino Unido|44
+Bristol|United Kingdom|Reino Unido|44
+Dublin|Ireland|Irlanda|353
+Lisboa|Portugal|Portugal|351
+Porto|Portugal|Portugal|351
+Roma|Italy|Italia|39
+Milano|Italy|Italia|39
+Firenze|Italy|Italia|39
+Napoli|Italy|Italia|39
+Venezia|Italy|Italia|39
+Bologna|Italy|Italia|39
+Berlin|Germany|Alemania|49
+München|Germany|Alemania|49
+Hamburg|Germany|Alemania|49
+Köln|Germany|Alemania|49
+Wien|Austria|Austria|43
+Zürich|Switzerland|Suiza|41
+Genève|Switzerland|Suiza|41
+Amsterdam|Netherlands|Países Bajos|31
+Rotterdam|Netherlands|Países Bajos|31
+Bruxelles|Belgium|Bélgica|32
+Antwerp|Belgium|Bélgica|32
+København|Denmark|Dinamarca|45
+Stockholm|Sweden|Suecia|46
+Göteborg|Sweden|Suecia|46
+Oslo|Norway|Noruega|47
+Bergen|Norway|Noruega|47
+Helsinki|Finland|Finlandia|358
+Reykjavik|Iceland|Islandia|354
+Praha|Czechia|Chequia|420
+Warszawa|Poland|Polonia|48
+Kraków|Poland|Polonia|48
+Budapest|Hungary|Hungría|36
+Athens|Greece|Grecia|30
+Thessaloniki|Greece|Grecia|30
+Istanbul|Türkiye|Turquía|90
+İzmir|Türkiye|Turquía|90
+București|Romania|Rumanía|40
+Sofia|Bulgaria|Bulgaria|359
+Zagreb|Croatia|Croacia|385
+Split|Croatia|Croacia|385
+Ljubljana|Slovenia|Eslovenia|386
+Belgrade|Serbia|Serbia|381
+Tallinn|Estonia|Estonia|372
+Riga|Latvia|Letonia|371
+Vilnius|Lithuania|Lituania|370
+Valletta|Malta|Malta|356
+Kyiv|Ukraine|Ucrania|380
+New York|United States|Estados Unidos|1
+Los Angeles|United States|Estados Unidos|1
+Chicago|United States|Estados Unidos|1
+Miami|United States|Estados Unidos|1
+Austin|United States|Estados Unidos|1
+Seattle|United States|Estados Unidos|1
+San Francisco|United States|Estados Unidos|1
+Boston|United States|Estados Unidos|1
+Denver|United States|Estados Unidos|1
+New Orleans|United States|Estados Unidos|1
+Honolulu|United States|Estados Unidos|1
+San Juan|Puerto Rico|Puerto Rico|1
+Toronto|Canada|Canadá|1
+Vancouver|Canada|Canadá|1
+Montréal|Canada|Canadá|1
+Ciudad de México|Mexico|México|52
+Guadalajara|Mexico|México|52
+Monterrey|Mexico|México|52
+Oaxaca|Mexico|México|52
+Puebla|Mexico|México|52
+Cancún|Mexico|México|52
+La Habana|Cuba|Cuba|53
+Santo Domingo|Dominican Republic|República Dominicana|1
+Panamá|Panama|Panamá|507
+San José|Costa Rica|Costa Rica|506
+Guatemala|Guatemala|Guatemala|502
+San Salvador|El Salvador|El Salvador|503
+Tegucigalpa|Honduras|Honduras|504
+Managua|Nicaragua|Nicaragua|505
+Kingston|Jamaica|Jamaica|1
+Nassau|Bahamas|Bahamas|1
+Bogotá|Colombia|Colombia|57
+Medellín|Colombia|Colombia|57
+Cali|Colombia|Colombia|57
+Cartagena de Indias|Colombia|Colombia|57
+Lima|Peru|Perú|51
+Cusco|Peru|Perú|51
+Quito|Ecuador|Ecuador|593
+Guayaquil|Ecuador|Ecuador|593
+Caracas|Venezuela|Venezuela|58
+Buenos Aires|Argentina|Argentina|54
+Rosario|Argentina|Argentina|54
+Mendoza|Argentina|Argentina|54
+Santiago de Chile|Chile|Chile|56
+Valparaíso|Chile|Chile|56
+Montevideo|Uruguay|Uruguay|598
+Asunción|Paraguay|Paraguay|595
+La Paz|Bolivia|Bolivia|591
+Santa Cruz de la Sierra|Bolivia|Bolivia|591
+São Paulo|Brazil|Brasil|55
+Rio de Janeiro|Brazil|Brasil|55
+Salvador|Brazil|Brasil|55
+Belo Horizonte|Brazil|Brasil|55
+Curitiba|Brazil|Brasil|55
+Cairo|Egypt|Egipto|20
+Alexandria|Egypt|Egipto|20
+Marrakech|Morocco|Marruecos|212
+Casablanca|Morocco|Marruecos|212
+Tangier|Morocco|Marruecos|212
+Tunis|Tunisia|Túnez|216
+Algiers|Algeria|Argelia|213
+Lagos|Nigeria|Nigeria|234
+Accra|Ghana|Ghana|233
+Dakar|Senegal|Senegal|221
+Abidjan|Côte d'Ivoire|Costa de Marfil|225
+Nairobi|Kenya|Kenia|254
+Addis Ababa|Ethiopia|Etiopía|251
+Kigali|Rwanda|Ruanda|250
+Dar es Salaam|Tanzania|Tanzania|255
+Zanzibar|Tanzania|Tanzania|255
+Kinshasa|DR Congo|R. D. del Congo|243
+Luanda|Angola|Angola|244
+Maputo|Mozambique|Mozambique|258
+Windhoek|Namibia|Namibia|264
+Cape Town|South Africa|Sudáfrica|27
+Johannesburg|South Africa|Sudáfrica|27
+Durban|South Africa|Sudáfrica|27
+Port Louis|Mauritius|Mauricio|230
+Tokyo|Japan|Japón|81
+Kyoto|Japan|Japón|81
+Osaka|Japan|Japón|81
+Sapporo|Japan|Japón|81
+Seoul|South Korea|Corea del Sur|82
+Busan|South Korea|Corea del Sur|82
+Beijing|China|China|86
+Shanghai|China|China|86
+Shenzhen|China|China|86
+Chengdu|China|China|86
+Hong Kong|Hong Kong|Hong Kong|852
+Taipei|Taiwan|Taiwán|886
+Singapore|Singapore|Singapur|65
+Bangkok|Thailand|Tailandia|66
+Chiang Mai|Thailand|Tailandia|66
+Hà Nội|Vietnam|Vietnam|84
+Ho Chi Minh City|Vietnam|Vietnam|84
+Manila|Philippines|Filipinas|63
+Cebu|Philippines|Filipinas|63
+Jakarta|Indonesia|Indonesia|62
+Ubud|Indonesia|Indonesia|62
+Kuala Lumpur|Malaysia|Malasia|60
+Phnom Penh|Cambodia|Camboya|855
+Siem Reap|Cambodia|Camboya|855
+Kathmandu|Nepal|Nepal|977
+Mumbai|India|India|91
+Delhi|India|India|91
+Bengaluru|India|India|91
+Jaipur|India|India|91
+Colombo|Sri Lanka|Sri Lanka|94
+Dhaka|Bangladesh|Bangladés|880
+Karachi|Pakistan|Pakistán|92
+Dubai|United Arab Emirates|Emiratos Árabes Unidos|971
+Abu Dhabi|United Arab Emirates|Emiratos Árabes Unidos|971
+Doha|Qatar|Catar|974
+Riyadh|Saudi Arabia|Arabia Saudí|966
+Muscat|Oman|Omán|968
+Amman|Jordan|Jordania|962
+Beirut|Lebanon|Líbano|961
+Tel Aviv|Israel|Israel|972
+Tbilisi|Georgia|Georgia|995
+Yerevan|Armenia|Armenia|374
+Baku|Azerbaijan|Azerbaiyán|994
+Almaty|Kazakhstan|Kazajistán|7
+Tashkent|Uzbekistan|Uzbekistán|998
+Ulaanbaatar|Mongolia|Mongolia|976
+Sydney|Australia|Australia|61
+Melbourne|Australia|Australia|61
+Brisbane|Australia|Australia|61
+Perth|Australia|Australia|61
+Auckland|New Zealand|Nueva Zelanda|64
+Wellington|New Zealand|Nueva Zelanda|64
+Queenstown|New Zealand|Nueva Zelanda|64
+Suva|Fiji|Fiyi|679
+Papeete|French Polynesia|Polinesia Francesa|689
+`.trim().split("\n").map(l => l.split("|"));
+const CITIES = CITY_DATA.map(c => c[0]);
+const CITY_META = Object.fromEntries(CITY_DATA.map(c => [c[0], { en: c[1], es: c[2], dial: c[3] }]));
+const INTL_STREETS = {en:["Main Street","Market Street","Park Avenue","Station Road","Harbour Road","Garden Street","Central Avenue","Riverside Drive","Old Town Square","Maple Street","King Street","Church Lane"], es:["Calle Principal","Avenida Central","Calle del Mercado","Paseo del Parque","Calle de la Estación","Avenida del Puerto","Calle de los Jardines","Plaza Mayor","Avenida del Río","Calle Real"]};
+const nz = n => (1 + Math.floor(Math.random()*9)) + digits(n - 1);
+const cityPhone = city => { const m = CITY_META[city]; return !m || m.dial === "34" ? null : m.dial === "1" ? `+1 ${nz(3)} ${nz(3)} ${digits(4)}` : `+${m.dial} ${nz(2)} ${digits(4)} ${digits(4)}`; };
+const cityAddr = (city, L, num, flat = "") => { const m = CITY_META[city]; if (!m || m.dial === "34") return null; const s = pickOne(INTL_STREETS[L]); return `${L === "es" ? `${s} ${num}` : `${num} ${s}`}${flat}, ${city}${[m.en, m.es].includes(city) || city === "Singapore" ? "" : ", " + m[L]}`; };
 const STREETS = {en:["Calle Mayor", "Calle del Sol", "Avenida de la Paz", "Plaza Nueva", "Calle Real", "Paseo del Mar", "Calle de la Luna", "Calle Ancha", "Avenida del Parque", "Calle del Olivo", "Gran Vía", "Calle Cervantes", "Paseo de la Alameda", "Calle del Carmen", "Calle San Miguel", "Avenida de América", "Calle de la Rosa", "Plaza del Ayuntamiento", "Travesía del Río", "Ronda de la Estación", "Calle de los Naranjos", "Avenida de la Constitución", "Calle del Pozo", "Camino Viejo", "Plaza de España", "Calle Santa Ana", "Calle de las Flores", "Avenida del Mediterráneo", "Calle Larga", "Calle del Pilar", "Paseo de los Tilos", "Calle de la Fuente", "Calle Nueva", "Avenida de Andalucía", "Calle del Mercado"],es:["Calle Mayor", "Calle del Sol", "Avenida de la Paz", "Plaza Nueva", "Calle Real", "Paseo del Mar", "Calle de la Luna", "Calle Ancha", "Avenida del Parque", "Calle del Olivo", "Gran Vía", "Calle Cervantes", "Paseo de la Alameda", "Calle del Carmen", "Calle San Miguel", "Avenida de América", "Calle de la Rosa", "Plaza del Ayuntamiento", "Travesía del Río", "Ronda de la Estación", "Calle de los Naranjos", "Avenida de la Constitución", "Calle del Pozo", "Camino Viejo", "Plaza de España", "Calle Santa Ana", "Calle de las Flores", "Avenida del Mediterráneo", "Calle Larga", "Calle del Pilar", "Paseo de los Tilos", "Calle de la Fuente", "Calle Nueva", "Avenida de Andalucía", "Calle del Mercado"]};
 const TAGS = {
  common:{en:["Your friendly {kind} in {city}. Say hello!","Your trusted {kind} in {city}."],es:["Tu {kind} de confianza en {city}. ¡Escríbenos!","Tu {kind} de barrio en {city}."]},
@@ -596,12 +817,13 @@ function makeDemo(d) {
   const street = pickOne(STREETS[L]), num = 1 + Math.floor(Math.random()*98);
   const flat = pickOne(["", "", "", es ? ", 1º A" : ", 1st floor", es ? ", 2º B" : ", Unit 2", es ? ", Bajo" : ", Ground floor", es ? ", Local 3" : ", Shop 3", es ? ", Entreplanta" : ", Mezzanine"]);
   const cp = pickOne(["28","08","46","41","29","48","50","18","03","30","07","47","14","36","33","39","37","45","11","20","31","26","17","04","15","27","24","10","35","38"]) + digits(3);
-  const addrs = [`${street} ${num}, ${city}`, `${street} ${num}${flat}, ${cp} ${city}`, `${street} ${num}${flat}, ${city}`];
-  const address = topic ? (Math.random() < .5 ? pickOne(addrs) : "") : classic && Math.random() < .5 ? d.address : pickOne(addrs);
+  const intl = CITY_META[city].dial !== "34";
+  const addrs = intl ? [cityAddr(city, L, num), cityAddr(city, L, num, flat)] : [`${street} ${num}, ${city}`, `${street} ${num}${flat}, ${cp} ${city}`, `${street} ${num}${flat}, ${city}`];
+  const address = topic ? (Math.random() < .5 ? pickOne(addrs) : "") : classic && !intl && Math.random() < .5 ? d.address : pickOne(addrs);
   const slug = cleanSlug(title).replace(/-/g,"").slice(0,28) || "negocio";
   const tld = pickOne(["com","com","org","net"]), cityTag = cleanSlug(city).replace(/-/g,"").slice(0,8);
   const local = pickOne(es ? ["hola","hola","info","contacto","reservas","hola","citas","estudio"] : ["hello","hello","info","contact","team","book","studio","hi"]);
-  const phone = topic ? "" : Math.random() < .65 ? `+34 ${pickOne(["6","7"])}${digits(2)} ${digits(3)} ${digits(3)}` : `+34 9${digits(2)} ${digits(3)} ${digits(3)}`;
+  const phone = topic ? "" : intl ? cityPhone(city) : Math.random() < .65 ? `+34 ${pickOne(["6","7"])}${digits(2)} ${digits(3)} ${digits(3)}` : `+34 9${digits(2)} ${digits(3)} ${digits(3)}`;
   const ig = "@" + pickOne([slug, slug, slug, `${slug}.${cityTag}`, `${slug}_${es ? "oficial" : "official"}`, `${slug}.${es ? "es" : "co"}`].filter(x => x.length <= 30));
   return { title, tagline: tagline.slice(0, 200), services, address, phone,
     email: `${local}@${slug}.example.${tld}`,
@@ -1091,9 +1313,9 @@ async function runTopic() {
     const slug = cleanSlug(title).replace(/-/g, "").slice(0, 28) || "tema", tld = pickOne(["com", "org", "net"]);
     const street = pickOne(STREETS[L]), num = 1 + Math.floor(Math.random() * 98), cp = pickOne(["28","08","46","41","29","48","50","18"]) + digits(3);
     Object.entries({ title, tagline, services,
-      phone: `+34 ${pickOne(["6","7"])}${digits(2)} ${digits(3)} ${digits(3)}`,
+      phone: cityPhone(city) || `+34 ${pickOne(["6","7"])}${digits(2)} ${digits(3)} ${digits(3)}`,
       email: `${pickOne(es ? ["hola","info","contacto"] : ["hello","info","contact"])}@${slug}.example.${tld}`,
-      address: `${street} ${num}, ${cp} ${city}`,
+      address: cityAddr(city, L, num) || `${street} ${num}, ${cp} ${city}`,
       instagram: "@" + slug, website: `https://www.${slug}.example.${tld}` }).forEach(([k, v]) => $(k).value = v);
     const th = themeRandom ? pickOne(THEMES.map(x => x[0]).filter(x => x !== tpl)) : tpl;
     $("accent").value = pickOne(PALETTE.filter(c => c !== $("accent").value.toLowerCase()));
