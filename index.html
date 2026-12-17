@@ -192,6 +192,11 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
   <fieldset><legend data-t="secPublish"></legend>
     <label><input type="checkbox" id="pwa" checked><span data-t="pwa"></span></label>
     <small data-t="pwaNote"></small>
+    <label for="logoBtn" data-t="logoLabel"></label>
+    <div class="row"><button type="button" id="logoBtn" data-t="logoBtn"></button><img id="logoThumb" alt="" hidden width="44" height="44" style="border-radius:10px;border:1px solid #cbbfd4;object-fit:contain;background:#fff"><button type="button" id="logoX" data-t="remove" hidden></button></div>
+    <input type="file" id="logoFile" accept="image/*" hidden>
+    <small data-t="logoNote"></small>
+    <p class="msg" id="logoMsg" role="status"></p>
     <button type="button" class="wide" id="zip" data-t="zip"></button>
     <p class="msg" id="zipMsg" role="status"></p>
     <div class="free"><strong data-t="freeTitle"></strong>
@@ -256,7 +261,7 @@ freeTitle:"Free on Tiiny Host, no API key",free1:"Tap Download ZIP above.",free2
 freeNote:"Free plan: 1 site, up to 3 MB, with a Tiiny Host banner. Sign in at least once every 3 months to keep it online.",zipSize:"ZIP ready",tooBig:"Over Tiiny Host's free 3 MB limit: remove a photo and download again.",mobile:"📱 Mobile",desktop:"🖥️ Desktop",
 full:"You already have 6 photos.",badPhoto:"Could not read that image.",searching:"Searching…",none:"No photos found. Try other words.",netPhoto:"Could not load photos. Check your connection or upload your own.",added:"Photo added.",
 cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
-pwa:"Installable app (PWA)",pwaNote:"Visitors can add your page to their home screen and open it offline.",preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
+pwa:"Installable app (PWA)",pwaNote:"Visitors can add your page to their home screen and open it offline.",logoLabel:"Logo for the app icon (optional)",logoBtn:"Upload logo",logoNote:"Used as the home-screen icon of your installable app. Without a logo, Pop uses the first letter of your title on a soft gradient of your accent colour.",preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
 es:{topicHead:"Crea una web sobre lo que quieras",topicLabel:"Escribe cualquier tema (gatos, jazz, volcanes…)",topicBtn:"✨ Crear",topicNote:"Pop busca en Wikimedia desde muchos ángulos y rellena todos los campos, con fotos y vídeos.",topicPh:"gatos",topicNeed:"Escribe primero un tema.",topicBusy:"Buscando en Wikimedia desde muchos ángulos…",topicNone:"No se encontró nada en Wikimedia sobre ese tema. Prueba con otras palabras.",shareWa:"Compartir por WhatsApp",shareMail:"Compartir por email",shareSub:"Prueba Pop",shareMsg:"Crea tu web de una página en menos de un minuto con Pop 🎈",helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Pop y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Pop en Safari o Chrome.",
 tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",pickBiz:"Negocio o interés",rndBiz:"🎲 Solo negocios al azar",rndTopic:"🎲 Solo intereses al azar (arte, música, ciencia…)",rndPhoto:"🎲 Solo colecciones de fotos al azar",demoPrev:"↩ Anterior",demoNext:"Siguiente ↪",rndVideo:"🎲 Solo colecciones de vídeos al azar",findVid:"🎬 Vídeos",vidHead:"Vídeos en tu página (de Wikimedia Commons)",vidNote:"Se reproducen desde Wikimedia Commons y no se copian en tu ZIP.",netVideo:"No se pudieron cargar los vídeos de Wikimedia Commons. Revisa tu conexión e inténtalo de nuevo.",vidCredits:"Créditos de los vídeos",vidAdded:"Vídeo añadido.",vidMax:"Máximo 4 vídeos.",pickTheme:"Tema",anyBiz:"🎲 Cualquier cosa (al azar)",anyTheme:"🎲 Tema al azar",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
 secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
@@ -271,7 +276,7 @@ freeTitle:"Gratis en Tiiny Host, sin clave API",free1:"Toca Descargar ZIP, aquí
 freeNote:"Plan gratis: 1 web, hasta 3 MB, con un banner de Tiiny Host. Entra al menos una vez cada 3 meses para mantenerla en línea.",zipSize:"ZIP listo",tooBig:"Supera el límite gratis de 3 MB de Tiiny Host: quita una foto y descarga de nuevo.",mobile:"📱 Móvil",desktop:"🖥️ Escritorio",
 full:"Ya tienes 6 fotos.",badPhoto:"No se pudo leer esa imagen.",searching:"Buscando…",none:"No hay fotos. Prueba con otras palabras.",netPhoto:"No se pudieron cargar las fotos. Revisa la conexión o sube las tuyas.",added:"Foto añadida.",
 cover:"Portada",makeCover:"Usar de portada",remove:"Quitar",needTitle:"Escribe primero un título.",needToken:"Pega primero tu token de Surge.",needCode:"Escribe primero el código de acceso.",busy:"Publicando…",live:"Publicada:",copy:"Copiar enlace",copied:"Copiado",
-pwa:"App instalable (PWA)",pwaNote:"Tus visitantes pueden añadir la web a su pantalla de inicio y abrirla sin conexión.",preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
+pwa:"App instalable (PWA)",pwaNote:"Tus visitantes pueden añadir la web a su pantalla de inicio y abrirla sin conexión.",logoLabel:"Logo para el icono de la app (opcional)",logoBtn:"Subir logo",logoNote:"Se usa como icono en la pantalla de inicio. Sin logo, Pop usa la inicial de tu título sobre un degradado suave de tu color.",preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
 
 const HELP = {
 en:`<section><h3>🎈 What is Pop?</h3>
@@ -1115,13 +1120,23 @@ let timer;
 function preview() { clearTimeout(timer); timer = setTimeout(() => { $("view").srcdoc = buildSite(i => photos[i].data); saveMedia(); }, 150); }
 /* Photos are too big for localStorage, so photos and videos live in IndexedDB */
 let mediaReady = false, savedMedia = "";
+let logo = "", logoImg = null; /* optional own logo for the app icon (256px PNG data URL) */
+function setLogo(data) { logo = data || ""; logoImg = null; if (!logo) return; const im = new Image(); im.onload = () => { if (logo === data) logoImg = im; }; im.src = logo; }
+function drawLogo() { $("logoThumb").hidden = $("logoX").hidden = !logo; if (logo) $("logoThumb").src = logo; else $("logoThumb").removeAttribute("src"); preview(); }
+async function toPng(blob) {
+  const img = await createImageBitmap(blob), k = 256 / Math.max(img.width, img.height);
+  const w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+  cv.getContext("2d").drawImage(img, (256 - w) / 2, (256 - h) / 2, w, h);
+  return cv.toDataURL("image/png");
+}
 const mediaDb = () => new Promise((ok, no) => { const r = indexedDB.open("poppage", 1); r.onupgradeneeded = () => r.result.createObjectStore("media"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
-const mediaKey = () => JSON.stringify([photos.map(p => [p.data.length, p.data.slice(-40)]), videos.map(v => v.poster)]);
+const mediaKey = () => JSON.stringify([photos.map(p => [p.data.length, p.data.slice(-40)]), videos.map(v => v.poster), logo.length, logo.slice(-40)]);
 async function saveMedia() {
   if (!mediaReady) return;
   const key = mediaKey(); if (key === savedMedia) return;
   savedMedia = key;
-  try { const db = await mediaDb(), tx = db.transaction("media", "readwrite"); tx.objectStore("media").put({ photos:[...photos], videos:[...videos] }, "draft"); tx.oncomplete = tx.onabort = () => db.close(); }
+  try { const db = await mediaDb(), tx = db.transaction("media", "readwrite"); tx.objectStore("media").put({ photos:[...photos], videos:[...videos], logo }, "draft"); tx.oncomplete = tx.onabort = () => db.close(); }
   catch { savedMedia = ""; }
 }
 async function loadMedia() {
@@ -1132,6 +1147,7 @@ async function loadMedia() {
     db.close();
     /* skip if the person already added something while this was loading */
     if (m && run === photoRun && !photos.length && !videos.length) { photos = m.photos || []; videos = m.videos || []; savedMedia = mediaKey(); drawThumbs(); }
+    if (m && m.logo && !logo) { setLogo(m.logo); drawLogo(); }
   } catch {}
   mediaReady = true; preview();
 }
@@ -1492,11 +1508,37 @@ self.addEventListener("fetch", e => {
 `;
 }
 /* Icon: the initial of the name on the accent colour, inside the safe area of round masks */
-function iconPng(size, letter, bg, fg) {
-  const cv = document.createElement("canvas"); cv.width = cv.height = size;
-  const x = cv.getContext("2d"); x.fillStyle = bg; x.fillRect(0, 0, size, size);
-  x.fillStyle = fg; x.font = `800 ${Math.round(size * .52)}px "Pop Inter",system-ui,sans-serif`; x.textAlign = "center";
-  const m = x.measureText(letter); x.fillText(letter, size / 2, size / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+const hex2rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const mix = (h, to, k) => "#" + hex2rgb(h).map((v,i) => Math.round(v + (to[i]-v)*k).toString(16).padStart(2,"0")).join("");
+/* kind: "any" = rounded icon, "maskable" = full-bleed with a wide safe margin, "apple" = full-bleed (iOS rounds it itself) */
+function iconPng(size, letter, a, fg, kind = "any") {
+  const S = size, cv = document.createElement("canvas"); cv.width = cv.height = S;
+  const x = cv.getContext("2d");
+  const rr = (px, py, w, h, r) => { x.beginPath(); x.moveTo(px+r,py); x.arcTo(px+w,py,px+w,py+h,r); x.arcTo(px+w,py+h,px,py+h,r); x.arcTo(px,py+h,px,py,r); x.arcTo(px,py,px+w,py,r); x.closePath(); };
+  const safe = kind === "maskable";
+  x.save();
+  if (kind === "any") { rr(0, 0, S, S, S * .22); x.clip(); }
+  const g = x.createLinearGradient(0, 0, S, S);
+  g.addColorStop(0, mix(a, [255,255,255], .3)); g.addColorStop(1, mix(a, [0,0,0], .14));
+  x.fillStyle = g; x.fillRect(0, 0, S, S);
+  const glow = x.createRadialGradient(S * .3, S * .2, 0, S * .3, S * .2, S * .75);
+  glow.addColorStop(0, "rgba(255,255,255,.38)"); glow.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = glow; x.fillRect(0, 0, S, S);
+  if (kind === "any") { rr(S * .02, S * .02, S * .96, S * .96, S * .2); x.strokeStyle = "rgba(255,255,255,.3)"; x.lineWidth = S * .012; x.stroke(); }
+  x.restore();
+  if (logoImg) {
+    const T = S * (safe ? .5 : .62), o = (S - T) / 2;
+    x.save(); x.shadowColor = "rgba(0,0,0,.22)"; x.shadowBlur = S * .04; x.shadowOffsetY = S * .015;
+    rr(o, o, T, T, T * .22); x.fillStyle = "rgba(255,255,255,.97)"; x.fill(); x.restore();
+    const pad = T * .12; x.drawImage(logoImg, o + pad, o + pad, T - pad * 2, T - pad * 2);
+  } else {
+    x.save();
+    x.font = `800 ${Math.round(S * (safe ? .4 : .52))}px "Pop Inter",system-ui,sans-serif`; x.textAlign = "center";
+    x.shadowColor = "rgba(0,0,0,.2)"; x.shadowBlur = S * .03; x.shadowOffsetY = S * .012;
+    x.fillStyle = fg;
+    const m = x.measureText(letter); x.fillText(letter, S / 2, S / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    x.restore();
+  }
   return b64bytes(cv.toDataURL("image/png"));
 }
 function pwaFiles(photoNames) {
@@ -1505,9 +1547,9 @@ function pwaFiles(photoNames) {
   const letter = (title.match(/[\p{L}\p{N}]/u) || ["P"])[0].toUpperCase();
   const icon = (n, purpose) => ({ src:`./icon-${n}.png`, sizes:`${n}x${n}`, type:"image/png", purpose });
   const manifest = { name:title, short_name:[...title].slice(0,12).join("").trim(), lang, id:"./", start_url:"./", scope:"./", display:"standalone",
-    background_color:a, theme_color:a, icons:[icon(192,"any"), icon(512,"any"), icon(512,"maskable")] };
+    background_color:a, theme_color:a, icons:[icon(192,"any"), icon(512,"any"), { src:"./icon-maskable-512.png", sizes:"512x512", type:"image/png", purpose:"maskable" }] };
   const files = [["manifest.webmanifest", enc.encode(JSON.stringify(manifest))],
-    ["icon-192.png", iconPng(192, letter, a, fg)], ["icon-512.png", iconPng(512, letter, a, fg)], ["apple-touch-icon.png", iconPng(180, letter, a, fg)]];
+    ["icon-192.png", iconPng(192, letter, a, fg, "any")], ["icon-512.png", iconPng(512, letter, a, fg, "any")], ["icon-maskable-512.png", iconPng(512, letter, a, fg, "maskable")], ["apple-touch-icon.png", iconPng(180, letter, a, fg, "apple")]];
   files.push(["sw.js", enc.encode(swCode(["index.html", ...photoNames, ...files.map(f => f[0])]))]);
   return files;
 }
@@ -1577,6 +1619,13 @@ function ready(box) {
 async function call(path, opt) { try { return await fetch(WORKER + path, opt); } catch { throw new Error(t("net")); } }
 async function failure(r) { const d = await r.json().catch(() => ({})); return new Error(d.error || "HTTP " + r.status); }
 
+$("logoBtn").onclick = () => $("logoFile").click();
+$("logoFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  $("logoMsg").textContent = "";
+  try { setLogo(await toPng(f)); touched(); drawLogo(); } catch { $("logoMsg").textContent = t("badPhoto"); }
+};
+$("logoX").onclick = () => { setLogo(""); touched(); drawLogo(); };
 $("surge").onclick = async () => {
   const box = $("surgeOut"), slug = ready(box); if (!slug) return;
   const token = $("token").value.trim(); if (!token) return say(box, t("needToken"));
