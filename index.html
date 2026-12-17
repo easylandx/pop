@@ -1025,7 +1025,7 @@ h2{margin:0 0 8px;font-size:1.3rem}li{padding:11px 0;border-bottom:1px solid #ff
 main{max-width:680px;margin:auto;padding:40px clamp(22px,7vw,56px) 30px}
 header{padding:0 0 18px;border-bottom:2px solid #1d1d1d}h1{font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.1;text-transform:uppercase;letter-spacing:.04em;margin:0 0 12px;overflow-wrap:anywhere}.lead{margin:0}
 .hero{aspect-ratio:3/2;margin:24px 0 0;filter:grayscale(1) contrast(1.05);border:1px solid #1d1d1d}
-.actions{padding:22px 0 6px;justify-content:flex-start}.btn{background:transparent;color:#1d1d1d;border:2px solid #1d1d1d;text-align:left}.btn::before{content:"> "}
+.actions{padding:22px 0 6px;justify-content:flex-start}.btn{background:transparent;color:#1d1d1d;border:2px solid #1d1d1d;text-align:left}
 section{padding:22px 0 8px;border-top:1px dashed #1d1d1d;margin-top:26px}
 h2{font-size:1.1rem;margin:0 0 10px}h2::before{content:"# ";color:${a}}li{padding:6px 0}li::before{content:"- ";color:${a};font-weight:700}
 .where{padding:8px 0}`;
@@ -1068,6 +1068,14 @@ section{padding:6px 22px}h2{font-size:1.1rem;color:${ink}}li{padding:12px;margin
 }
 
 /* src(i) returns the image address; baseUrl is known only when publishing */
+const BTN_ICONS = {
+  wa: ["linear-gradient(135deg,#3ee87f,#12a150)", '<path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="currentColor" d="M9 7.2c.3 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.2.7l-.5.6c.8 1.5 2 2.6 3.5 3.3l.6-.7c.2-.2.4-.3.7-.2l1.8.9c.1 1.2-.9 2.2-2 2.2-3.200-.4-6.300-3.500-6.600-6.500 0-1.300.8-2.700 1.200-2.700z"/>'],
+  ig: ["radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 62%,#285aeb 92%)", '<rect x="3.500" y="3.500" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.200" cy="6.800" r="1.200" fill="currentColor"/>'],
+  call: ["linear-gradient(135deg,#4facfe,#2563eb)", '<path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720 12.840 12.840 0 0 0 .7 2.810 2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45 12.840 12.840 0 0 0 2.810.7A2 2 0 0 1 22 16.920z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
+  mail: ["linear-gradient(135deg,#ffa26b,#f2574b)", '<rect x="3" y="5" width="18" height="14" rx="2.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7.500l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
+  pin: ["linear-gradient(135deg,#ff7a9c,#e11d48)", '<path d="M12 21s7-6.200 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.600" fill="currentColor"/>'],
+  web: ["linear-gradient(135deg,#a78bfa,#6d3df0)", '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>']
+};
 function buildSite(src, baseUrl = "", pwa = false) {
   const val = id => $(id).value.trim(), es = lang === "es";
   const title = val("title") || (es ? "Tu nombre" : "Your name"), tagline = val("tagline");
@@ -1076,13 +1084,13 @@ function buildSite(src, baseUrl = "", pwa = false) {
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email")) ? val("email") : "", address = val("address");
   const ig = instaUrl(val("instagram")), web = httpUrl(val("website"));
   const a = $("accent").value, fg = lum(a) > .3 ? "#1d1020" : "#fff";
-  const btn = (href, label, ext = true) => `<a class="btn" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
+  const btn = (href, label, ext = true, kind = "web") => `<a class="btn" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}><span class="ic" style="background:${BTN_ICONS[kind][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${BTN_ICONS[kind][1]}</svg></span><span>${label}</span></a>`;
   const actions = [
-    digits && $("isWa").checked && btn("https://wa.me/" + digits, "💬 WhatsApp"),
-    tel && btn("tel:" + tel, es ? "📞 Llamar" : "📞 Call", false),
-    email && btn("mailto:" + email, "✉️ Email", false),
-    address && btn("https://www.openstreetmap.org/search?query=" + encodeURIComponent(address), es ? "📍 Cómo llegar" : "📍 Find us"),
-    ig && btn(ig, "📷 Instagram"), web && btn(web, es ? "🔗 Web" : "🔗 Website")
+    digits && $("isWa").checked && btn("https://wa.me/" + digits, "WhatsApp", true, "wa"),
+    tel && btn("tel:" + tel, es ? "Llamar" : "Call", false, "call"),
+    email && btn("mailto:" + email, "Email", false, "mail"),
+    address && btn("https://www.openstreetmap.org/search?query=" + encodeURIComponent(address), es ? "Cómo llegar" : "Find us", true, "pin"),
+    ig && btn(ig, "Instagram", true, "ig"), web && btn(web, es ? "Web" : "Website", true, "web")
   ].filter(Boolean).join("");
   const credits = photos.map((p,i) => p.credit ? `<li><a href="${esc(p.credit.page)}" target="_blank" rel="noopener">${es ? "Foto" : "Photo"} ${i+1}</a>: ${esc(p.credit.author)}, ${p.credit.licenseUrl ? `<a href="${esc(p.credit.licenseUrl)}" target="_blank" rel="noopener">${esc(p.credit.license)}</a>` : esc(p.credit.license)}</li>` : "").join("");
   const desc = (tagline || services.join(", ") || title).replace(/\s+/g," ").slice(0,160);
@@ -1102,7 +1110,7 @@ ${gallery}${vgallery}${address ? `<p class="where">📍 ${esc(address)}</p>` : "
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="${a}">${og}${pwa ? pwaHead(title) : ""}
 <style>*{box-sizing:border-box}body{margin:0;color:#241a29;font-size:17px;line-height:1.55}img{display:block;width:100%;object-fit:cover}ul{list-style:none;padding:0}a{color:inherit}
-.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.btn{flex:1 1 140px;padding:13px;font-weight:700;text-align:center;text-decoration:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.btn{flex:1 1 150px;min-height:50px;padding:9px 16px;font-weight:700;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}.btn .ic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;text-shadow:none;box-shadow:0 2px 6px #0003}.btn .ic svg{width:18px;height:18px;display:block}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gallery img{aspect-ratio:1;border-radius:12px}
 video{display:block;width:100%;background:#000;object-fit:contain}video.hero{object-fit:contain}.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.vgrid figure{margin:0}.vgrid video{aspect-ratio:16/9;border-radius:12px}.vgrid figcaption{font-size:.85rem;padding-top:6px;overflow-wrap:anywhere}
 .foot{text-align:center;font-size:.8rem;padding:24px 16px;opacity:.8}.foot .made{margin:12px 0 0;font-weight:700}.foot details ul{margin:6px 0}
