@@ -1455,7 +1455,7 @@ $("demo").onclick = $("demoBiz").onchange = runDemo;
 const b64bytes = d => Uint8Array.from(atob(d.split(",")[1]), c => c.charCodeAt(0));
 /* ---------- Installable app (PWA) for the published page ---------- */
 const pwaHead = title => `<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="${esc(title)}">`;
-const pwaBody = (es, a, fg) => `<div id="install" hidden style="position:sticky;bottom:0;z-index:9;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:${a};color:${fg};font:700 15px/1.35 system-ui,sans-serif;text-align:center">
+const pwaBody = (es, a, fg) => `<style>#install[hidden],#install [hidden]{display:none!important}</style><div id="install" hidden style="position:sticky;bottom:0;z-index:9;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:${a};color:${fg};font:700 15px/1.35 system-ui,sans-serif;text-align:center">
 <button type="button" id="installGo" hidden style="font:inherit;border:2px solid currentColor;border-radius:99px;padding:9px 18px;background:none;color:inherit;cursor:pointer">📲 ${es ? "Instalar app" : "Install app"}</button>
 <span id="installIos" hidden>📲 ${es ? "Instálala: toca Compartir y «Añadir a pantalla de inicio»." : "Install it: tap Share, then Add to Home Screen."}</span>
 <button type="button" id="installX" aria-label="${es ? "Cerrar" : "Close"}" style="font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:6px 10px">✕</button></div>
@@ -1464,12 +1464,14 @@ if ("serviceWorker" in navigator) addEventListener("load", function () { navigat
 (function () {
   var box = document.getElementById("install"), go = document.getElementById("installGo"), ask = null;
   var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  document.getElementById("installX").onclick = function () { box.hidden = true; };
+  function hide() { box.hidden = true; box.style.display = "none"; try { sessionStorage.setItem("installHidden", "1"); } catch (e) {} }
+  try { if (sessionStorage.getItem("installHidden")) { hide(); } } catch (e) {}
+  document.getElementById("installX").onclick = hide;
   if (app) return;
-  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ask = e; box.hidden = go.hidden = false; });
-  go.onclick = function () { if (ask) ask.prompt(); ask = null; box.hidden = true; };
-  addEventListener("appinstalled", function () { box.hidden = true; });
-  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) box.hidden = document.getElementById("installIos").hidden = false;
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ask = e; try { if (sessionStorage.getItem("installHidden")) return; } catch (x) {} box.style.display = "flex"; box.hidden = go.hidden = false; });
+  go.onclick = function () { if (ask) { ask.prompt(); if (ask.userChoice) ask.userChoice.then(hide, hide); else hide(); } ask = null; };
+  addEventListener("appinstalled", hide);
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { try { if (sessionStorage.getItem("installHidden")) return; } catch (x) {} box.style.display = "flex"; box.hidden = document.getElementById("installIos").hidden = false; }
 })();
 <\/script>`;
 /* Network first, so a republished page shows at once; the saved copy is for offline visits */
