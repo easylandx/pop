@@ -107,6 +107,17 @@ header .seg button[aria-pressed=true],.help-head .seg button[aria-pressed=true]{
 #helpBtn{background:var(--y);color:var(--p);border-color:var(--y);box-shadow:none}
 .editor{background:#f7f2ff}
 .stage{background:#efe5ff}
+/* Mobile: the form's children join the page flow so the preview sits right under the business/interest picker */
+@media(max-width:860px){
+.app{display:flex;flex-direction:column;align-items:stretch;background:#f7f2ff}
+.editor{display:contents}
+.editor>*{margin-left:16px;margin-right:16px}
+.editor>.wide{width:auto}
+.editor>:first-child{margin-top:18px}
+.editor>:last-child{margin-bottom:40px}
+.editor>.pick~*{order:2}
+.stage{order:1;margin:16px 0 0}
+}
 fieldset{box-shadow:0 0 0 1px #e6d8ff}
 legend{color:var(--p)}
 input,textarea,select{border-color:#cdb0ff}
