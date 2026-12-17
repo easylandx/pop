@@ -140,6 +140,12 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
 </g></svg><h1>Pop</h1></a></div><p data-t="tag"></p></div><div class="head-actions"><div class="quick"><a class="share" id="shareWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path fill="currentColor" stroke="none" d="M9 7.2c.3 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.2.7l-.5.6c.8 1.5 2 2.6 3.500 3.3l.6-.7c.2-.2.4-.3.700-.2l1.800.9c.1 1.2-.9 2.200-2 2.200-3.200-.4-6.300-3.500-6.600-6.500 0-1.3.8-2.7 1.2-2.7z"/></svg></a><a class="share" id="shareMail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.500l8 6 8-6"/></svg></a><button type="button" id="helpBtn" data-help aria-haspopup="dialog">i</button></div><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></div></header>
 <main class="app">
 <form class="editor" id="form" autocomplete="off">
+  <fieldset><legend data-t="topicHead"></legend>
+    <label for="topicQ" data-t="topicLabel"></label>
+    <div class="row"><input id="topicQ" class="grow" maxlength="60"><button type="button" class="main" id="topicGo" data-t="topicBtn"></button></div>
+    <small data-t="topicNote"></small>
+    <p class="msg" id="topicMsg" role="status"></p>
+  </fieldset>
   <button type="button" class="wide main" id="demo" data-t="demo"></button>
   <div class="row navrow"><button type="button" class="grow" id="demoPrev" data-t="demoPrev"></button><button type="button" class="grow" id="demoNext" data-t="demoNext"></button></div>
   <div class="pick"><div><label for="demoBiz" data-t="pickBiz"></label><select id="demoBiz"></select></div></div>
@@ -223,7 +229,7 @@ const $ = id => document.getElementById(id);
 const FIELDS = ["title","tagline","services","phone","email","address","instagram","website","slug"];
 
 const UI = {
-en:{shareWa:"Share on WhatsApp",shareMail:"Share by email",shareSub:"Try Pop",shareMsg:"Create your one-page website in under a minute with Pop 🎈",helpBtn:"Help / How to publish",needHelp:"Need help?",helpTitle:"About Pop & help",helpOk:"Got it",close:"Close",copyTok:"Copy",copiedTok:"✓ Copied!",copyEmpty:"There's no token to copy yet.",copyFail:"Your browser blocked copying. Try again, or open Pop in Safari or Chrome.",
+en:{topicHead:"Create a site about anything",topicLabel:"Type any topic (cats, jazz, volcanoes…)",topicBtn:"✨ Create",topicNote:"Pop searches Wikimedia from many angles and fills every field, photos and videos included.",topicPh:"cats",topicNeed:"Type a topic first.",topicBusy:"Searching Wikimedia from many angles…",topicNone:"Nothing found on Wikimedia for that topic. Try other words.",shareWa:"Share on WhatsApp",shareMail:"Share by email",shareSub:"Try Pop",shareMsg:"Create your one-page website in under a minute with Pop 🎈",helpBtn:"Help / How to publish",needHelp:"Need help?",helpTitle:"About Pop & help",helpOk:"Got it",close:"Close",copyTok:"Copy",copiedTok:"✓ Copied!",copyEmpty:"There's no token to copy yet.",copyFail:"Your browser blocked copying. Try again, or open Pop in Safari or Chrome.",
 tag:"Your one-page website in under a minute",demo:"🎲 Fill Random Demo",pickBiz:"Business or interest",rndBiz:"🎲 Random business only",rndTopic:"🎲 Random interest only (art, music, science…)",rndPhoto:"🎲 Random photo collection only",demoPrev:"↩ Previous",demoNext:"Next ↪",rndVideo:"🎲 Random video collection only",findVid:"🎬 Videos",vidHead:"Videos on your page (from Wikimedia Commons)",vidNote:"They play from Wikimedia Commons and are not copied into your ZIP.",netVideo:"Could not load videos from Wikimedia Commons. Check your connection and try again.",vidCredits:"Video credits",vidAdded:"Video added.",vidMax:"Maximum 4 videos.",pickTheme:"Theme",anyBiz:"🎲 Anything (random)",anyTheme:"🎲 Random theme",secText:"Your page",title:"Site title / name",tagline:"Tagline / short bio",services:"Services or highlights, one per line",
 secContact:"Contact and links (all optional)",phone:"Phone / WhatsApp, with country code",isWa:"This number has WhatsApp",address:"Address",website:"Website / link",
 secStyle:"Theme and style",accent:"Accent colour",secPhotos:"Photos (up to 6, the first is the cover)",drop:"Drop images here, or tap to choose",query:"Search free photos (English words work best)",find:"✨ Fetch Free Photos",
@@ -238,7 +244,7 @@ freeNote:"Free plan: 1 site, up to 3 MB, with a Tiiny Host banner. Sign in at le
 full:"You already have 6 photos.",badPhoto:"Could not read that image.",searching:"Searching…",none:"No photos found. Try other words.",netPhoto:"Could not load photos. Check your connection or upload your own.",added:"Photo added.",
 cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
 preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
-es:{shareWa:"Compartir por WhatsApp",shareMail:"Compartir por email",shareSub:"Prueba Pop",shareMsg:"Crea tu web de una página en menos de un minuto con Pop 🎈",helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Pop y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Pop en Safari o Chrome.",
+es:{topicHead:"Crea una web sobre lo que quieras",topicLabel:"Escribe cualquier tema (gatos, jazz, volcanes…)",topicBtn:"✨ Crear",topicNote:"Pop busca en Wikimedia desde muchos ángulos y rellena todos los campos, con fotos y vídeos.",topicPh:"gatos",topicNeed:"Escribe primero un tema.",topicBusy:"Buscando en Wikimedia desde muchos ángulos…",topicNone:"No se encontró nada en Wikimedia sobre ese tema. Prueba con otras palabras.",shareWa:"Compartir por WhatsApp",shareMail:"Compartir por email",shareSub:"Prueba Pop",shareMsg:"Crea tu web de una página en menos de un minuto con Pop 🎈",helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Pop y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Pop en Safari o Chrome.",
 tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",pickBiz:"Negocio o interés",rndBiz:"🎲 Solo negocios al azar",rndTopic:"🎲 Solo intereses al azar (arte, música, ciencia…)",rndPhoto:"🎲 Solo colecciones de fotos al azar",demoPrev:"↩ Anterior",demoNext:"Siguiente ↪",rndVideo:"🎲 Solo colecciones de vídeos al azar",findVid:"🎬 Vídeos",vidHead:"Vídeos en tu página (de Wikimedia Commons)",vidNote:"Se reproducen desde Wikimedia Commons y no se copian en tu ZIP.",netVideo:"No se pudieron cargar los vídeos de Wikimedia Commons. Revisa tu conexión e inténtalo de nuevo.",vidCredits:"Créditos de los vídeos",vidAdded:"Vídeo añadido.",vidMax:"Máximo 4 vídeos.",pickTheme:"Tema",anyBiz:"🎲 Cualquier cosa (al azar)",anyTheme:"🎲 Tema al azar",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
 secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
 secStyle:"Tema y estilo",accent:"Color de acento",secPhotos:"Fotos (hasta 6, la primera es la portada)",drop:"Arrastra imágenes aquí o toca para elegir",query:"Buscar fotos gratis (mejor en inglés)",find:"✨ Buscar fotos gratis",
@@ -265,6 +271,7 @@ Pop turns a short form into a real one-page website for your business, project o
 <li><b>Check the preview</b>, which updates as you type.</li>
 <li><b>Download or publish</b> your page and share the link.</li></ol></section>
 <section><h3>✨ All features</h3><ul>
+<li>✨ <b>Site about anything</b>: type a topic (cats, jazz, volcanoes…) and Pop builds a full page: title, tagline, highlights, contact details, style, photos and videos from Wikimedia Commons, searched from many angles. Spanish topics are also searched in English when they can be translated, for wider results.</li>
 <li>🎲 <b>Random demo</b>: fills in a sample business so you can try Pop in one tap. Pick a business or an interest (art, music, science, history, AI, finance…) from the menu under the button, or leave it on random. The theme is random too, unless you choose one below.</li>
 <li>🎨 <b>17 styles</b>: Minimal Card, Bold Editorial, Warm Local Shop, Sunny Pop, Soft Pastel, Retro Diner, Fresh Tiles, Party Confetti, Midnight Neon, Neo Brutalist, Magazine Serif, Aurora Gradient, Typewriter Mono, Bold Blocks, Paper Notebook, Big Poster and Glass Cards, with 5 preset colours or any colour you like.</li>
 <li>🖼️ <b>Up to 6 photos</b>: a cover plus a gallery, resized automatically.</li>
@@ -309,6 +316,7 @@ Pop convierte un formulario corto en una web real de una página para tu negocio
 <li><b>Revisa la vista previa</b>, que se actualiza mientras escribes.</li>
 <li><b>Descarga o publica</b> tu página y comparte el enlace.</li></ol></section>
 <section><h3>✨ Todas las funciones</h3><ul>
+<li>✨ <b>Web sobre cualquier tema</b>: escribe un tema (gatos, jazz, volcanes…) y Pop crea una página completa: título, eslogan, destacados, datos de contacto, estilo, fotos y vídeos de Wikimedia Commons, buscados desde muchos ángulos. Los temas en español también se buscan en inglés cuando se pueden traducir, para tener más resultados.</li>
 <li>🎲 <b>Ejemplo aleatorio</b>: rellena un negocio de muestra para probar Pop con un toque. Elige un negocio o un interés (arte, música, ciencia, historia, IA, finanzas…) en el menú bajo el botón, o déjalo en aleatorio. El tema también es aleatorio, salvo que elijas uno abajo.</li>
 <li>🎨 <b>17 estilos</b>: Minimal Card, Bold Editorial, Warm Local Shop, Sunny Pop, Soft Pastel, Retro Diner, Fresh Tiles, Party Confetti, Midnight Neon, Neo Brutalist, Magazine Serif, Aurora Gradient, Typewriter Mono, Bold Blocks, Paper Notebook, Big Poster y Glass Cards, con 5 colores listos o el color que quieras.</li>
 <li>🖼️ <b>Hasta 6 fotos</b>: portada y galería, redimensionadas automáticamente.</li>
@@ -805,6 +813,7 @@ function setLang(x) {
   fillDemoMenus();
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === x));
   $("helpBody").innerHTML = HELP[x];
+  $("topicQ").placeholder = t("topicPh");
   setShare();
   $("helpX").setAttribute("aria-label", t("close"));
   $("helpBtn").title = t("helpBtn"); $("helpBtn").setAttribute("aria-label", t("helpBtn"));
@@ -1013,6 +1022,95 @@ async function runDemo() {
   } catch { if (run !== photoRun) return; $("photoMsg").textContent = t("netPhoto"); }
   drawThumbs(); preview(); demoDone = true;
 }
+/* ---------- Site about anything: type a subject, Pop builds a varied page from Wikimedia ---------- */
+const wikiApi = (host, params) => fetch(`https://${host}/w/api.php?` + new URLSearchParams({ format:"json", formatversion:"2", origin:"*", ...params }))
+  .then(r => { if (!r.ok) throw new Error(); return r.json(); });
+/* Spanish (or accented) input is translated to English when a translation exists; otherwise it is left alone */
+async function toEnglish(q) {
+  if (!(lang === "es" || /[áéíóúñü¿¡]/i.test(q))) return q;
+  try { /* 1) Spanish Wikipedia article (or redirect) with an English interlanguage link */
+    const d = await wikiApi("es.wikipedia.org", { action:"query", redirects:"1", prop:"langlinks", lllang:"en", titles:q });
+    const en = d.query?.pages?.find(p => p.langlinks?.length)?.langlinks[0].title;
+    if (en) return en.replace(/\s*\(.*\)$/, "");
+  } catch {}
+  try { /* 2) phrase translation fallback */
+    const d = await (await fetch("https://api.mymemory.translated.net/get?langpair=es|en&q=" + encodeURIComponent(q))).json();
+    const x = (d.responseData?.translatedText || "").trim();
+    if (d.responseStatus == 200 && x && !/MYMEMORY|QUERY LENGTH|INVALID/i.test(x) && plain(x) !== plain(q)) return x.replace(/[.!?]+$/, "");
+  } catch {}
+  return q;
+}
+/* Related Wikipedia topics: used as extra search angles and as highlights (in the page language when available) */
+async function relatedTopics(en) {
+  const p = { action:"query", generator:"search", gsrsearch:en, gsrnamespace:"0", gsrlimit:"14" };
+  if (lang === "es") Object.assign(p, { prop:"langlinks", lllang:"es", lllimit:"max" });
+  const d = await wikiApi("en.wikipedia.org", p);
+  return (d.query?.pages || []).sort((a,b) => a.index - b.index)
+    .filter(pg => !/^(List|Lists|Index|Outline|Timeline) of/i.test(pg.title))
+    .map(pg => ({ en: pg.title.replace(/\s*\(.*\)$/, ""), loc: (pg.langlinks?.[0]?.title || pg.title).replace(/\s*\(.*\)$/, "") }));
+}
+let topicMade = false;
+async function runTopic() {
+  const raw = $("topicQ").value.trim().replace(/\s+/g, " ").slice(0, 60);
+  if (!raw) { $("topicMsg").textContent = t("topicNeed"); return $("topicQ").focus(); }
+  const mine = photos.some(p => !p.demo) || (lastDemo < 0 && !topicMade && $("title").value.trim());
+  if (mine && !confirm(t("replace"))) return;
+  saveForUndo(); demoDone = false; topicMade = true;
+  const run = ++photoRun, es = lang === "es", L = lang;
+  $("topicGo").disabled = true; $("topicMsg").textContent = t("topicBusy"); $("results").replaceChildren();
+  try {
+    const en = await toEnglish(raw);
+    if (en !== raw) $("topicMsg").textContent = t("topicBusy") + " (" + en + ")";
+    let related = []; try { related = await relatedTopics(en); } catch {}
+    if (run !== photoRun) return;
+
+    /* ---- every text field ---- */
+    const low = raw.toLowerCase(), T = raw.replace(/(^|[\s-])(\p{L})/gu, (m, p, c) => p + c.toUpperCase());
+    const N = pickOne(FIRST), city = pickOne(CITIES);
+    const titles = es ? [T, `Todo sobre ${T}`, `El rincón de ${T}`, `Mundo ${T}`, `${T} al día`, `Club ${T}`, `${T} Semanal`, `${T} por ${N}`]
+                      : [T, `All About ${T}`, `The ${T} Corner`, `${T} World`, `The ${T} Club`, `${T} Weekly`, `${T} by ${N}`, `${T} Daily`];
+    const title = pickOne(titles).slice(0, 60);
+    const own = es ? [`Todo lo que nos gusta de ${low}: fotos, vídeos e historias.`, `Un rincón de internet para quien ama ${low}.`, `Novedades sobre ${low} cada semana.`, `Empieza por donde quieras: de ${low} nunca se acaba.`]
+                   : [`Everything we love about ${low}: photos, videos and stories.`, `A little corner of the internet for ${low} fans.`, `Fresh finds about ${low} every week.`, `Start anywhere, you will never run out of ${low}.`];
+    const tagline = pickOne([...own, ...own, ...TAGS.topic[L], ...MORE_TAGS.topic[es ? 1 : 0]]).replace(/\{city\}/g, city).slice(0, 200);
+    const loc = related.map(x => x.loc).filter(x => plain(x) !== plain(raw) && x.length < 50);
+    const fixed = es ? [`Galería de fotos de ${low}`, `Vídeos sobre ${low}`, `Curiosidades de ${low}`, `Guía para empezar con ${low}`]
+                     : [`${T} photo gallery`, `Videos about ${low}`, `Fun facts about ${low}`, `Beginner's guide to ${low}`];
+    const services = shuffled([...shuffled(loc).slice(0, 3), ...shuffled(fixed).slice(0, 2), ...shuffled(EXTRA.topic[L]).slice(0, 2)]).slice(0, 6).join("\n");
+    const slug = cleanSlug(title).replace(/-/g, "").slice(0, 28) || "tema", tld = pickOne(["com", "org", "net"]);
+    const street = pickOne(STREETS[L]), num = 1 + Math.floor(Math.random() * 98), cp = pickOne(["28","08","46","41","29","48","50","18"]) + digits(3);
+    Object.entries({ title, tagline, services,
+      phone: `+34 ${pickOne(["6","7"])}${digits(2)} ${digits(3)} ${digits(3)}`,
+      email: `${pickOne(es ? ["hola","info","contacto"] : ["hello","info","contact"])}@${slug}.example.${tld}`,
+      address: `${street} ${num}, ${cp} ${city}`,
+      instagram: "@" + slug, website: `https://www.${slug}.example.${tld}` }).forEach(([k, v]) => $(k).value = v);
+    const th = themeRandom ? pickOne(THEMES.map(x => x[0]).filter(x => x !== tpl)) : tpl;
+    $("accent").value = pickOne(PALETTE.filter(c => c !== $("accent").value.toLowerCase()));
+    setTpl(th); $("query").value = en; slugEdited = false; $("slug").value = newSlug(title);
+    photos = []; videos = []; drawThumbs(); refresh();
+
+    /* ---- media: many angles on Commons, merged round-robin so results are varied ---- */
+    const qs = [...new Set([en, raw, ...related.slice(0, 6).map(x => x.en), ...["portrait", "close-up", "historic", "drawing"].map(m => en + " " + m)])];
+    const [pSets, vSets] = await Promise.all([
+      Promise.allSettled(qs.map(q => searchCommons(q))),
+      Promise.allSettled(qs.slice(0, 5).map(q => searchVideos(q)))
+    ]);
+    if (run !== photoRun) return;
+    const lists = pSets.map(s => s.status === "fulfilled" ? shuffled(s.value) : []), seen = new Set(), picked = [];
+    for (let k = 0; k < 6; k++) for (const l of lists) { const it = l[k]; if (it && !seen.has(it.url)) { seen.add(it.url); picked.push(it); } }
+    const vseen = new Set();
+    videos = shuffled(vSets.flatMap(s => s.status === "fulfilled" ? s.value : [])).filter(v => !vseen.has(v.poster) && vseen.add(v.poster)).slice(0, 3);
+    drawThumbs(); preview();
+    const got = await Promise.allSettled(picked.slice(0, 10).map(async i => ({ data: await downloadPhoto(i.url), credit: i.credit, demo: true })));
+    if (run !== photoRun) return;
+    photos = got.filter(g => g.status === "fulfilled").map(g => g.value).slice(0, MAX_PHOTOS);
+    $("topicMsg").textContent = photos.length || videos.length ? "" : t("topicNone");
+    drawThumbs(); preview(); demoDone = true;
+  } catch { if (run === photoRun) { $("topicMsg").textContent = t("netPhoto"); demoDone = true; } }
+  finally { $("topicGo").disabled = false; }
+}
+$("topicGo").onclick = runTopic;
+$("topicQ").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); runTopic(); } };
 $("demo").onclick = $("demoBiz").onchange = runDemo;
 
 /* ---------- Bundle, ZIP and tar.gz ---------- */
@@ -1189,7 +1287,7 @@ $("help").onclick = e => { /* tap on the backdrop closes it */
 /* ---------- Wiring ---------- */
 $("form").addEventListener("submit", e => e.preventDefault());
 $("form").addEventListener("input", e => {
-  if (["files","token","code","query","surgeEmail","surgePass"].includes(e.target.id)) return;
+  if (["files","token","code","query","surgeEmail","surgePass","topicQ"].includes(e.target.id)) return;
   if (e.target.id === "slug") { slugEdited = true; e.target.value = plain(e.target.value).replace(/[^a-z0-9-]/g,""); }
   if (e.target.id === "title" && !slugEdited) $("slug").value = newSlug(e.target.value);
   refresh();
