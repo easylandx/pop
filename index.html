@@ -190,6 +190,8 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
     <p class="msg" id="photoMsg" role="status"></p>
   </fieldset>
   <fieldset><legend data-t="secPublish"></legend>
+    <label><input type="checkbox" id="pwa" checked><span data-t="pwa"></span></label>
+    <small data-t="pwaNote"></small>
     <button type="button" class="wide" id="zip" data-t="zip"></button>
     <p class="msg" id="zipMsg" role="status"></p>
     <div class="free"><strong data-t="freeTitle"></strong>
@@ -254,7 +256,7 @@ freeTitle:"Free on Tiiny Host, no API key",free1:"Tap Download ZIP above.",free2
 freeNote:"Free plan: 1 site, up to 3 MB, with a Tiiny Host banner. Sign in at least once every 3 months to keep it online.",zipSize:"ZIP ready",tooBig:"Over Tiiny Host's free 3 MB limit: remove a photo and download again.",mobile:"📱 Mobile",desktop:"🖥️ Desktop",
 full:"You already have 6 photos.",badPhoto:"Could not read that image.",searching:"Searching…",none:"No photos found. Try other words.",netPhoto:"Could not load photos. Check your connection or upload your own.",added:"Photo added.",
 cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
-preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
+pwa:"Installable app (PWA)",pwaNote:"Visitors can add your page to their home screen and open it offline.",preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
 es:{topicHead:"Crea una web sobre lo que quieras",topicLabel:"Escribe cualquier tema (gatos, jazz, volcanes…)",topicBtn:"✨ Crear",topicNote:"Pop busca en Wikimedia desde muchos ángulos y rellena todos los campos, con fotos y vídeos.",topicPh:"gatos",topicNeed:"Escribe primero un tema.",topicBusy:"Buscando en Wikimedia desde muchos ángulos…",topicNone:"No se encontró nada en Wikimedia sobre ese tema. Prueba con otras palabras.",shareWa:"Compartir por WhatsApp",shareMail:"Compartir por email",shareSub:"Prueba Pop",shareMsg:"Crea tu web de una página en menos de un minuto con Pop 🎈",helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Pop y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Pop en Safari o Chrome.",
 tag:"Tu web de una página en menos de un minuto",demo:"🎲 Rellenar con un ejemplo",pickBiz:"Negocio o interés",rndBiz:"🎲 Solo negocios al azar",rndTopic:"🎲 Solo intereses al azar (arte, música, ciencia…)",rndPhoto:"🎲 Solo colecciones de fotos al azar",demoPrev:"↩ Anterior",demoNext:"Siguiente ↪",rndVideo:"🎲 Solo colecciones de vídeos al azar",findVid:"🎬 Vídeos",vidHead:"Vídeos en tu página (de Wikimedia Commons)",vidNote:"Se reproducen desde Wikimedia Commons y no se copian en tu ZIP.",netVideo:"No se pudieron cargar los vídeos de Wikimedia Commons. Revisa tu conexión e inténtalo de nuevo.",vidCredits:"Créditos de los vídeos",vidAdded:"Vídeo añadido.",vidMax:"Máximo 4 vídeos.",pickTheme:"Tema",anyBiz:"🎲 Cualquier cosa (al azar)",anyTheme:"🎲 Tema al azar",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
 secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
@@ -269,7 +271,7 @@ freeTitle:"Gratis en Tiiny Host, sin clave API",free1:"Toca Descargar ZIP, aquí
 freeNote:"Plan gratis: 1 web, hasta 3 MB, con un banner de Tiiny Host. Entra al menos una vez cada 3 meses para mantenerla en línea.",zipSize:"ZIP listo",tooBig:"Supera el límite gratis de 3 MB de Tiiny Host: quita una foto y descarga de nuevo.",mobile:"📱 Móvil",desktop:"🖥️ Escritorio",
 full:"Ya tienes 6 fotos.",badPhoto:"No se pudo leer esa imagen.",searching:"Buscando…",none:"No hay fotos. Prueba con otras palabras.",netPhoto:"No se pudieron cargar las fotos. Revisa la conexión o sube las tuyas.",added:"Foto añadida.",
 cover:"Portada",makeCover:"Usar de portada",remove:"Quitar",needTitle:"Escribe primero un título.",needToken:"Pega primero tu token de Surge.",needCode:"Escribe primero el código de acceso.",busy:"Publicando…",live:"Publicada:",copy:"Copiar enlace",copied:"Copiado",
-preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
+pwa:"App instalable (PWA)",pwaNote:"Tus visitantes pueden añadir la web a su pantalla de inicio y abrirla sin conexión.",preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
 
 const HELP = {
 en:`<section><h3>🎈 What is Pop?</h3>
@@ -282,6 +284,7 @@ Pop turns a short form into a real one-page website for your business, project o
 <li><b>Check the preview</b>, which updates as you type.</li>
 <li><b>Download or publish</b> your page and share the link.</li></ol></section>
 <section><h3>✨ All features</h3><ul>
+<li><strong>Installable app:</strong> your published page can be added to the home screen and opens offline. Videos need a connection.</li>
 <li>✨ <b>Site about anything</b>: type a topic (cats, jazz, volcanoes…) and Pop builds a full page: title, tagline, highlights, contact details, style, photos and videos from Wikimedia Commons, searched from many angles. Spanish topics are also searched in English when they can be translated, for wider results.</li>
 <li>🎲 <b>Random demo</b>: fills in a sample business so you can try Pop in one tap. Pick a business or an interest (art, music, science, history, AI, finance…) from the menu under the button, or leave it on random. The theme is random too, unless you choose one below.</li>
 <li>🎨 <b>17 styles</b>: Minimal Card, Bold Editorial, Warm Local Shop, Sunny Pop, Soft Pastel, Retro Diner, Fresh Tiles, Party Confetti, Midnight Neon, Neo Brutalist, Magazine Serif, Aurora Gradient, Typewriter Mono, Bold Blocks, Paper Notebook, Big Poster and Glass Cards, with 5 preset colours or any colour you like.</li>
@@ -327,6 +330,7 @@ Pop convierte un formulario corto en una web real de una página para tu negocio
 <li><b>Revisa la vista previa</b>, que se actualiza mientras escribes.</li>
 <li><b>Descarga o publica</b> tu página y comparte el enlace.</li></ol></section>
 <section><h3>✨ Todas las funciones</h3><ul>
+<li><strong>App instalable:</strong> tu web publicada se puede añadir a la pantalla de inicio y se abre sin conexión. Los vídeos necesitan internet.</li>
 <li>✨ <b>Web sobre cualquier tema</b>: escribe un tema (gatos, jazz, volcanes…) y Pop crea una página completa: título, eslogan, destacados, datos de contacto, estilo, fotos y vídeos de Wikimedia Commons, buscados desde muchos ángulos. Los temas en español también se buscan en inglés cuando se pueden traducir, para tener más resultados.</li>
 <li>🎲 <b>Ejemplo aleatorio</b>: rellena un negocio de muestra para probar Pop con un toque. Elige un negocio o un interés (arte, música, ciencia, historia, IA, finanzas…) en el menú bajo el botón, o déjalo en aleatorio. El tema también es aleatorio, salvo que elijas uno abajo.</li>
 <li>🎨 <b>17 estilos</b>: Minimal Card, Bold Editorial, Warm Local Shop, Sunny Pop, Soft Pastel, Retro Diner, Fresh Tiles, Party Confetti, Midnight Neon, Neo Brutalist, Magazine Serif, Aurora Gradient, Typewriter Mono, Bold Blocks, Paper Notebook, Big Poster y Glass Cards, con 5 colores listos o el color que quieras.</li>
@@ -912,7 +916,7 @@ function makeDemo(d) {
 }
 
 let lang = /^es/i.test(navigator.language) ? "es" : "en";
-let tpl = "card", device = "mobile", photos = [], videos = [], slugEdited = false, lastDemo = -1, photoRun = 0, qrNo = 0;
+let tpl = "card", device = "mobile", photos = [], videos = [], slugEdited = false, edited = false, lastDemo = -1, photoRun = 0, qrNo = 0;
 const t = k => UI[lang][k];
 const store = (k,v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k,v); } catch {} return null; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1059,7 +1063,7 @@ section{padding:6px 22px}h2{font-size:1.1rem;color:${ink}}li{padding:12px;margin
 }
 
 /* src(i) returns the image address; baseUrl is known only when publishing */
-function buildSite(src, baseUrl = "") {
+function buildSite(src, baseUrl = "", pwa = false) {
   const val = id => $(id).value.trim(), es = lang === "es";
   const title = val("title") || (es ? "Tu nombre" : "Your name"), tagline = val("tagline");
   const services = val("services").split("\n").map(s => s.trim()).filter(Boolean);
@@ -1091,14 +1095,14 @@ ${services.length ? `<section class="services"><h2>${es ? "Servicios" : "What we
 ${gallery}${vgallery}${address ? `<p class="where">📍 ${esc(address)}</p>` : ""}`;
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="${a}">${og}
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="${a}">${og}${pwa ? pwaHead(title) : ""}
 <style>*{box-sizing:border-box}body{margin:0;color:#241a29;font-size:17px;line-height:1.55}img{display:block;width:100%;object-fit:cover}ul{list-style:none;padding:0}a{color:inherit}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.btn{flex:1 1 140px;padding:13px;font-weight:700;text-align:center;text-decoration:none}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gallery img{aspect-ratio:1;border-radius:12px}
 video{display:block;width:100%;background:#000;object-fit:contain}video.hero{object-fit:contain}.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.vgrid figure{margin:0}.vgrid video{aspect-ratio:16/9;border-radius:12px}.vgrid figcaption{font-size:.85rem;padding-top:6px;overflow-wrap:anywhere}
 .foot{text-align:center;font-size:.8rem;padding:24px 16px;opacity:.8}.foot .made{margin:12px 0 0;font-weight:700}.foot details ul{margin:6px 0}
 ${themeCss(a, fg)}</style></head><body><main>${body}
-<footer class="foot">© ${esc(title)}${vcredits ? `<details><summary>${es ? "Créditos de los vídeos (de Wikimedia Commons)" : "Video credits (from Wikimedia Commons)"}</summary><ul>${vcredits}</ul></details>` : ""}${credits ? `<details><summary>${es ? "Créditos de las fotos (redimensionadas)" : "Photo credits (resized)"}</summary><ul>${credits}</ul></details>` : ""}<p class="made">${es ? "Creado con" : "Created with"} <a href="https://easylandx.github.io/pop/" target="_blank" rel="noopener">Pop</a></p></footer></main></body></html>`;
+<footer class="foot">© ${esc(title)}${vcredits ? `<details><summary>${es ? "Créditos de los vídeos (de Wikimedia Commons)" : "Video credits (from Wikimedia Commons)"}</summary><ul>${vcredits}</ul></details>` : ""}${credits ? `<details><summary>${es ? "Créditos de las fotos (redimensionadas)" : "Photo credits (resized)"}</summary><ul>${credits}</ul></details>` : ""}<p class="made">${es ? "Creado con" : "Created with"} <a href="https://easylandx.github.io/pop/" target="_blank" rel="noopener">Pop</a></p></footer></main>${pwa ? pwaBody(es, a, fg) : ""}</body></html>`;
 }
 
 /* ---------- Preview ---------- */
@@ -1108,8 +1112,32 @@ function fit() {
   v.style.width = w + "px"; v.style.height = f.clientHeight / k + "px"; v.style.transform = `translateX(-50%) scale(${k})`;
 }
 let timer;
-function preview() { clearTimeout(timer); timer = setTimeout(() => $("view").srcdoc = buildSite(i => photos[i].data), 150); }
-function saveDraft() { store("poppage_draft", JSON.stringify({ v: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), tpl, accent: $("accent").value, isWa: $("isWa").checked, lang, slugEdited })); }
+function preview() { clearTimeout(timer); timer = setTimeout(() => { $("view").srcdoc = buildSite(i => photos[i].data); saveMedia(); }, 150); }
+/* Photos are too big for localStorage, so photos and videos live in IndexedDB */
+let mediaReady = false, savedMedia = "";
+const mediaDb = () => new Promise((ok, no) => { const r = indexedDB.open("poppage", 1); r.onupgradeneeded = () => r.result.createObjectStore("media"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const mediaKey = () => JSON.stringify([photos.map(p => [p.data.length, p.data.slice(-40)]), videos.map(v => v.poster)]);
+async function saveMedia() {
+  if (!mediaReady) return;
+  const key = mediaKey(); if (key === savedMedia) return;
+  savedMedia = key;
+  try { const db = await mediaDb(), tx = db.transaction("media", "readwrite"); tx.objectStore("media").put({ photos:[...photos], videos:[...videos] }, "draft"); tx.oncomplete = tx.onabort = () => db.close(); }
+  catch { savedMedia = ""; }
+}
+async function loadMedia() {
+  const run = photoRun;
+  try {
+    const db = await mediaDb();
+    const m = await new Promise((ok, no) => { const r = db.transaction("media").objectStore("media").get("draft"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    db.close();
+    /* skip if the person already added something while this was loading */
+    if (m && run === photoRun && !photos.length && !videos.length) { photos = m.photos || []; videos = m.videos || []; savedMedia = mediaKey(); drawThumbs(); }
+  } catch {}
+  mediaReady = true; preview();
+}
+function saveDraft() { store("poppage_draft", JSON.stringify({ v: Object.fromEntries(FIELDS.map(f => [f, $(f).value])), tpl, accent: $("accent").value, isWa: $("isWa").checked, pwa: $("pwa").checked, lang, slugEdited, edited })); }
+const touched = () => { edited = true; saveDraft(); };
+const hasOwnWork = () => edited && (photos.length > 0 || videos.length > 0 || FIELDS.some(f => f !== "slug" && $(f).value.trim()));
 function refresh() { $("count").textContent = $("tagline").value.length + " / 200"; preview(); saveDraft(); }
 function setTpl(x) { tpl = x; document.querySelectorAll("[data-tpl]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tpl === x)); }
 function fillDemoMenus() {
@@ -1146,8 +1174,8 @@ function drawThumbs() {
     const f = document.createElement("figure");
     f.innerHTML = `<img src="${p.data}" alt="">${i === 0 ? `<span class="cover">${t("cover")}</span>` : ""}<figcaption>${i ? `<button type="button" title="${t("makeCover")}" aria-label="${t("makeCover")}">★</button>` : ""}<button type="button" title="${t("remove")}" aria-label="${t("remove")}">✕</button></figcaption>`;
     const b = f.querySelectorAll("button");
-    if (i) b[0].onclick = () => { photos.unshift(...photos.splice(i,1)); drawThumbs(); preview(); };
-    b[b.length-1].onclick = () => { photos.splice(i,1); drawThumbs(); preview(); };
+    if (i) b[0].onclick = () => { photos.unshift(...photos.splice(i,1)); touched(); drawThumbs(); preview(); };
+    b[b.length-1].onclick = () => { photos.splice(i,1); touched(); drawThumbs(); preview(); };
     return f;
   }));
   drawVideos();
@@ -1159,7 +1187,7 @@ function drawVideos() {
     const d = document.createElement("div"); d.className = "v";
     const im = new Image(); im.src = v.poster; im.alt = ""; const sp = document.createElement("span"); sp.textContent = v.title;
     const b = document.createElement("button"); b.type = "button"; b.textContent = "✕"; b.title = b.ariaLabel = t("remove");
-    b.onclick = () => { videos.splice(i,1); drawVideos(); preview(); };
+    b.onclick = () => { videos.splice(i,1); touched(); drawVideos(); preview(); };
     d.append(im, sp, b); return d;
   });
   const n = document.createElement("small"); n.textContent = t("vidNote");
@@ -1169,7 +1197,7 @@ async function addFiles(list) {
   $("photoMsg").textContent = "";
   for (const file of list) {
     if (photos.length >= MAX_PHOTOS) { $("photoMsg").textContent = t("full"); break; }
-    try { const data = await toJpeg(file); if (photos.length < MAX_PHOTOS) photos.push({ data }); } catch { $("photoMsg").textContent = t("badPhoto"); }
+    try { const data = await toJpeg(file); if (photos.length < MAX_PHOTOS) { photos.push({ data }); touched(); } } catch { $("photoMsg").textContent = t("badPhoto"); }
   }
   drawThumbs(); preview();
 }
@@ -1233,7 +1261,7 @@ $("find").onclick = async () => {
         if (photos.length >= MAX_PHOTOS) return $("photoMsg").textContent = t("full");
         b.disabled = true;
         try { const data = await downloadPhoto(item.url); if (photos.length >= MAX_PHOTOS) return $("photoMsg").textContent = t("full");
-          photos.push({ data, credit: item.credit }); drawThumbs(); preview(); $("photoMsg").textContent = t("added"); b.remove(); }
+          photos.push({ data, credit: item.credit }); touched(); drawThumbs(); preview(); $("photoMsg").textContent = t("added"); b.remove(); }
         catch { b.disabled = false; $("photoMsg").textContent = t("netPhoto"); }
       };
       return b;
@@ -1252,7 +1280,7 @@ $("findVid").onclick = async () => {
       img.src = v.poster; img.alt = b.title; img.loading = "lazy"; b.append(img);
       b.onclick = () => {
         if (videos.length >= MAX_VIDEOS) return $("photoMsg").textContent = t("vidMax");
-        videos.push(v); drawVideos(); preview(); $("photoMsg").textContent = t("vidAdded"); b.remove();
+        videos.push(v); touched(); drawVideos(); preview(); $("photoMsg").textContent = t("vidAdded"); b.remove();
       };
       return b;
     }));
@@ -1274,12 +1302,12 @@ function shuffled(list) {
 const HIST_MAX = 15;
 let hist = [], histAt = -1, liveSnap = null, demoDone = true; /* histAt -1 = showing the newest page */
 function snap() {
-  return { v:Object.fromEntries(FIELDS.map(f => [f, $(f).value])), tpl, accent:$("accent").value, isWa:$("isWa").checked, query:$("query").value, photos:[...photos], videos:[...videos] };
+  return { v:Object.fromEntries(FIELDS.map(f => [f, $(f).value])), tpl, accent:$("accent").value, isWa:$("isWa").checked, query:$("query").value, edited, photos:[...photos], videos:[...videos] };
 }
 function restore(sn) {
   photoRun++; demoDone = true; /* stop any demo still loading */
   FIELDS.forEach(f => $(f).value = sn.v[f] || ""); $("accent").value = sn.accent; $("isWa").checked = sn.isWa; $("query").value = sn.query;
-  slugEdited = true; setTpl(sn.tpl); photos = [...sn.photos]; videos = [...sn.videos];
+  slugEdited = true; edited = sn.edited; setTpl(sn.tpl); photos = [...sn.photos]; videos = [...sn.videos];
   $("photoMsg").textContent = ""; $("results").replaceChildren(); drawThumbs(); refresh(); navState();
 }
 function navState() {
@@ -1299,15 +1327,14 @@ function goNext() {
 }
 function saveForUndo() { /* called right before a demo replaces the page */
   if (histAt !== -1) { hist[histAt] = snap(); hist.length = histAt + 1; histAt = -1; liveSnap = null; }
-  else if (demoDone && ($("title").value.trim() || photos.length || videos.length)) hist.push(snap());
+  else if (hasOwnWork() || (demoDone && ($("title").value.trim() || photos.length || videos.length))) hist.push(snap());
   if (hist.length > HIST_MAX) hist.shift();
   navState();
 }
 $("demoPrev").onclick = goPrev; $("demoNext").onclick = goNext;
 async function runDemo() {
-  const mine = photos.some(p => !p.demo) || (lastDemo < 0 && $("title").value.trim());
-  if (mine && !confirm(t("replace"))) return;
-  saveForUndo(); demoDone = false;
+  if (hasOwnWork() && !confirm(t("replace"))) return;
+  saveForUndo(); demoDone = false; edited = false;
   const pickB = $("demoBiz").value;
   const kindOf = x => x.video ? "video" : x.cat === "photo" ? "photo" : x.topic ? "topic" : "biz";
   const only = ["biz","topic","photo","video"].includes(pickB) ? DEMOS.map((x,i) => i).filter(i => kindOf(DEMOS[i]) === pickB && i !== lastDemo) : null;
@@ -1362,13 +1389,11 @@ async function relatedTopics(en) {
     .filter(pg => !/^(List|Lists|Index|Outline|Timeline) of/i.test(pg.title))
     .map(pg => ({ en: pg.title.replace(/\s*\(.*\)$/, ""), loc: (pg.langlinks?.[0]?.title || pg.title).replace(/\s*\(.*\)$/, "") }));
 }
-let topicMade = false;
 async function runTopic() {
   const raw = $("topicQ").value.trim().replace(/\s+/g, " ").slice(0, 60);
   if (!raw) { $("topicMsg").textContent = t("topicNeed"); return $("topicQ").focus(); }
-  const mine = photos.some(p => !p.demo) || (lastDemo < 0 && !topicMade && $("title").value.trim());
-  if (mine && !confirm(t("replace"))) return;
-  saveForUndo(); demoDone = false; topicMade = true;
+  if (hasOwnWork() && !confirm(t("replace"))) return;
+  saveForUndo(); demoDone = false; edited = false;
   const run = ++photoRun, es = lang === "es", L = lang;
   $("topicGo").disabled = true; $("topicMsg").textContent = t("topicBusy"); $("results").replaceChildren();
   try {
@@ -1428,9 +1453,67 @@ $("demo").onclick = $("demoBiz").onchange = runDemo;
 
 /* ---------- Bundle, ZIP and tar.gz ---------- */
 const b64bytes = d => Uint8Array.from(atob(d.split(",")[1]), c => c.charCodeAt(0));
+/* ---------- Installable app (PWA) for the published page ---------- */
+const pwaHead = title => `<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="${esc(title)}">`;
+const pwaBody = (es, a, fg) => `<div id="install" hidden style="position:sticky;bottom:0;z-index:9;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:${a};color:${fg};font:700 15px/1.35 system-ui,sans-serif;text-align:center">
+<button type="button" id="installGo" hidden style="font:inherit;border:2px solid currentColor;border-radius:99px;padding:9px 18px;background:none;color:inherit;cursor:pointer">📲 ${es ? "Instalar app" : "Install app"}</button>
+<span id="installIos" hidden>📲 ${es ? "Instálala: toca Compartir y «Añadir a pantalla de inicio»." : "Install it: tap Share, then Add to Home Screen."}</span>
+<button type="button" id="installX" aria-label="${es ? "Cerrar" : "Close"}" style="font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:6px 10px">✕</button></div>
+<script>
+if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+(function () {
+  var box = document.getElementById("install"), go = document.getElementById("installGo"), ask = null;
+  var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  document.getElementById("installX").onclick = function () { box.hidden = true; };
+  if (app) return;
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ask = e; box.hidden = go.hidden = false; });
+  go.onclick = function () { if (ask) ask.prompt(); ask = null; box.hidden = true; };
+  addEventListener("appinstalled", function () { box.hidden = true; });
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) box.hidden = document.getElementById("installIos").hidden = false;
+})();
+<\/script>`;
+/* Network first, so a republished page shows at once; the saved copy is for offline visits */
+function swCode(names) {
+  return `const PREFIX = "pop-site:" + self.registration.scope + ":";
+const CACHE = PREFIX + "${Date.now()}";
+const FILES = ${JSON.stringify(["./", ...names.map(n => "./" + n)])};
+self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("fetch", e => {
+  const r = e.request;
+  if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
+  e.respondWith(fetch(r.url, { cache: "no-cache" }).then(res => {
+    if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(r, copy))); }
+    return res;
+  }).catch(async () => (await caches.match(r, { ignoreSearch: true })) || (r.mode === "navigate" ? caches.match("./") : Response.error())));
+});
+`;
+}
+/* Icon: the initial of the name on the accent colour, inside the safe area of round masks */
+function iconPng(size, letter, bg, fg) {
+  const cv = document.createElement("canvas"); cv.width = cv.height = size;
+  const x = cv.getContext("2d"); x.fillStyle = bg; x.fillRect(0, 0, size, size);
+  x.fillStyle = fg; x.font = `800 ${Math.round(size * .52)}px "Pop Inter",system-ui,sans-serif`; x.textAlign = "center";
+  const m = x.measureText(letter); x.fillText(letter, size / 2, size / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+  return b64bytes(cv.toDataURL("image/png"));
+}
+function pwaFiles(photoNames) {
+  const enc = new TextEncoder(), title = $("title").value.trim() || (lang === "es" ? "Tu nombre" : "Your name");
+  const a = $("accent").value, fg = lum(a) > .3 ? "#1d1020" : "#ffffff";
+  const letter = (title.match(/[\p{L}\p{N}]/u) || ["P"])[0].toUpperCase();
+  const icon = (n, purpose) => ({ src:`./icon-${n}.png`, sizes:`${n}x${n}`, type:"image/png", purpose });
+  const manifest = { name:title, short_name:[...title].slice(0,12).join("").trim(), lang, id:"./", start_url:"./", scope:"./", display:"standalone",
+    background_color:a, theme_color:a, icons:[icon(192,"any"), icon(512,"any"), icon(512,"maskable")] };
+  const files = [["manifest.webmanifest", enc.encode(JSON.stringify(manifest))],
+    ["icon-192.png", iconPng(192, letter, a, fg)], ["icon-512.png", iconPng(512, letter, a, fg)], ["apple-touch-icon.png", iconPng(180, letter, a, fg)]];
+  files.push(["sw.js", enc.encode(swCode(["index.html", ...photoNames, ...files.map(f => f[0])]))]);
+  return files;
+}
 function bundle(baseUrl) {
-  const files = [["index.html", new TextEncoder().encode(buildSite(i => `./img-${i+1}.jpg`, baseUrl))]];
+  const pwa = $("pwa").checked;
+  const files = [["index.html", new TextEncoder().encode(buildSite(i => `./img-${i+1}.jpg`, baseUrl, pwa))]];
   photos.forEach((p,i) => files.push([`img-${i+1}.jpg`, b64bytes(p.data)]));
+  if (pwa) files.push(...pwaFiles(photos.map((p,i) => `img-${i+1}.jpg`)));
   return files;
 }
 const zipOf = files => { const z = new JSZip(); files.forEach(([n,d]) => z.file(n,d)); return z.generateAsync({ type:"blob", compression:"DEFLATE" }); };
@@ -1600,7 +1683,8 @@ $("help").onclick = e => { /* tap on the backdrop closes it */
 /* ---------- Wiring ---------- */
 $("form").addEventListener("submit", e => e.preventDefault());
 $("form").addEventListener("input", e => {
-  if (["files","token","code","query","surgeEmail","surgePass","topicQ"].includes(e.target.id)) return;
+  if (["files","token","code","query","surgeEmail","surgePass","topicQ","demoBiz"].includes(e.target.id)) return;
+  if (!["accent","slug","pwa"].includes(e.target.id)) edited = true;
   if (e.target.id === "slug") { slugEdited = true; e.target.value = plain(e.target.value).replace(/[^a-z0-9-]/g,""); }
   if (e.target.id === "title" && !slugEdited) $("slug").value = newSlug(e.target.value);
   refresh();
@@ -1625,9 +1709,10 @@ $("token").value = store("poppage_surge_token") || "";
 let draftTpl = "card";
 try {
   const d = JSON.parse(store("poppage_draft"));
-  FIELDS.forEach(f => $(f).value = d.v[f] || ""); draftTpl = d.tpl; $("accent").value = d.accent; $("isWa").checked = d.isWa; lang = d.lang === "es" ? "es" : "en"; slugEdited = d.slugEdited;
+  FIELDS.forEach(f => $(f).value = d.v[f] || ""); draftTpl = d.tpl; $("accent").value = d.accent; $("isWa").checked = d.isWa; lang = d.lang === "es" ? "es" : "en"; slugEdited = d.slugEdited; $("pwa").checked = d.pwa !== false;
+  edited = d.edited ?? !!d.v.title; /* drafts saved before this flag count as your own work */
 } catch {}
-setTpl(draftTpl); setDevice("mobile"); setLang(lang); navState();
+setTpl(draftTpl); setDevice("mobile"); setLang(lang); navState(); loadMedia();
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("pop-sw.js").catch(() => {}));
 </script>
 </body>
