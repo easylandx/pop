@@ -1,17 +1,37 @@
 {
-  "id": "/pop/",
-  "name": "Pop: your one-page website",
-  "short_name": "Pop",
-  "description": "Fill a short form, pick a style and publish a one-page website. English and Spanish.",
-  "start_url": "/pop/",
-  "scope": "/pop/",
+  "name": "Popit",
+  "short_name": "Popit",
+  "description": "One click invents a complete one-page website.",
+  "lang": "en",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#8b3dff",
   "theme_color": "#8b3dff",
-  "categories": ["business", "productivity"],
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
