@@ -1227,8 +1227,9 @@ function saveShot(file) { const a = document.createElement("a"); a.href = URL.cr
 function postData() {
   let url = "";
   try { const l = JSON.parse(store("poppage_live")); if (l.url === `https://${cleanSlug($("slug").value)}.surge.sh`) url = l.url; } catch {}
-  const full = [pageTitle(), $("tagline").value.trim(), url].filter(Boolean).join("\n");
-  const say = k => { $("xMsg").textContent = k ? t(k) + (url ? " Link: " + url : "") : ""; };
+  const link = url || "easylandx.github.io/pop/"; /* no Surge publish yet: point to Popit */
+  const full = [pageTitle(), $("tagline").value.trim(), link].filter(Boolean).join("\n");
+  const say = k => { $("xMsg").textContent = k ? t(k) + " Link: " + link : ""; };
   return { say, url, full, file: imageFile() };
 }
 function shareTo(site) {
