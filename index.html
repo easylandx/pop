@@ -69,7 +69,7 @@ small{display:block;opacity:.75;margin-top:4px}
 .free{margin-top:10px;padding:12px;border-radius:12px;background:#ffe3ec}.free ol{margin:6px 0;padding-left:20px}.free a{color:#2457d6;font-weight:700}
 .gen{margin-top:14px;padding:12px;border-radius:12px;background:#dcf7f4}.gen .err{color:#a3142f}
 .qr{margin-top:10px;padding:10px;background:#fff;width:max-content;border-radius:8px}
-.seg{display:flex;gap:6px;justify-content:center}
+.seg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .frame{flex:1;min-height:0;position:relative;overflow:hidden}
 .frame iframe{position:absolute;top:0;left:50%;border:0;background:#fff;box-shadow:0 8px 30px #0002;transform-origin:top center}
 footer{text-align:center;padding:14px;background:#fff6b8;font-size:.9rem}footer a{color:#6d28d9;font-weight:700}
@@ -118,6 +118,7 @@ header .seg button[aria-pressed=true],.help-head .seg button[aria-pressed=true]{
 .editor>:last-child{margin-bottom:40px}
 .editor>.pick~*{order:2}
 .stage{order:1;margin:16px 0 0}
+.stage.desk{height:auto}.stage.desk .frame{flex:none}
 }
 fieldset{box-shadow:0 0 0 1px #e6d8ff}
 legend{color:var(--p)}
@@ -220,7 +221,7 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
   </fieldset>
 </form>
 <section class="stage" aria-label="Preview">
-  <div class="seg" id="devices"><button type="button" data-dev="mobile" data-t="mobile"></button><button type="button" data-dev="desktop" data-t="desktop"></button></div>
+  <div class="seg" id="devices"><button type="button" data-dev="mobile" data-t="mobile"></button><button type="button" data-dev="desktop" data-t="desktop"></button><button type="button" id="openFull" data-t="openFull"></button></div>
   <div class="frame" id="frame"><iframe id="view" title="Preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
 </section>
 </main>
@@ -256,7 +257,7 @@ freeTitle:"Free on Tiiny Host, no API key",free1:"Tap Download ZIP above.",free2
 freeNote:"Free plan: 1 site, up to 3 MB, with a Tiiny Host banner. Sign in at least once every 3 months to keep it online.",zipSize:"ZIP ready",tooBig:"Over Tiiny Host's free 3 MB limit: remove a photo and download again.",mobile:"📱 Mobile",desktop:"🖥️ Desktop",
 full:"You already have 6 photos.",badPhoto:"Could not read that image.",searching:"Searching…",none:"No photos found. Try other words.",netPhoto:"Could not load photos. Check your connection or upload your own.",added:"Photo added.",
 cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
-pwa:"Installable app (PWA)",pwaNote:"Visitors can add your page to their home screen and open it offline.",logoLabel:"Logo for the app icon (optional)",logoBtn:"Upload logo",logoNote:"Used as the home-screen icon of your installable app. Without a logo, Popit uses the first letter of your title on a soft gradient of your accent colour.",preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
+openFull:"Open full page",pwa:"Installable app (PWA)",pwaNote:"Visitors can add your page to their home screen and open it offline.",logoLabel:"Logo for the app icon (optional)",logoBtn:"Upload logo",logoNote:"Used as the home-screen icon of your installable app. Without a logo, Popit uses the first letter of your title on a soft gradient of your accent colour.",preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
 es:{topicHead:"Crea una web sobre lo que quieras",topicLabel:"Escribe cualquier tema (gatos, jazz, volcanes…)",topicBtn:"✨ Crear",topicNote:"Popit busca en Wikimedia desde muchos ángulos y rellena todos los campos, con fotos y vídeos.",topicPh:"gatos",topicNeed:"Escribe primero un tema.",topicBusy:"Buscando en Wikimedia desde muchos ángulos…",topicNone:"No se encontró nada en Wikimedia sobre ese tema. Prueba con otras palabras.",shareWa:"Compartir por WhatsApp",shareMail:"Compartir por email",shareSub:"Prueba Popit",shareMsg:"Con un clic, Popit inventa una web completa de una página 🎈",helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Popit y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Popit en Safari o Chrome.",
 tag:"Un clic inventa una web completa",demo:"🎲 Rellenar con un ejemplo",pickBiz:"Negocio o interés",rndBiz:"🎲 Solo negocios al azar",rndTopic:"🎲 Solo intereses al azar (arte, música, ciencia…)",rndPhoto:"🎲 Solo colecciones de fotos al azar",demoPrev:"↩ Anterior",demoNext:"Siguiente ↪",rndVideo:"🎲 Solo colecciones de vídeos al azar",findVid:"🎬 Vídeos",vidHead:"Vídeos en tu página (de Wikimedia Commons)",vidNote:"Se reproducen desde Wikimedia Commons y no se copian en tu ZIP.",netVideo:"No se pudieron cargar los vídeos de Wikimedia Commons. Revisa tu conexión e inténtalo de nuevo.",vidCredits:"Créditos de los vídeos",vidAdded:"Vídeo añadido.",vidMax:"Máximo 4 vídeos.",pickTheme:"Tema",anyBiz:"🎲 Cualquier cosa (al azar)",anyTheme:"🎲 Tema al azar",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
 secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
@@ -271,7 +272,7 @@ freeTitle:"Gratis en Tiiny Host, sin clave API",free1:"Toca Descargar ZIP, aquí
 freeNote:"Plan gratis: 1 web, hasta 3 MB, con un banner de Tiiny Host. Entra al menos una vez cada 3 meses para mantenerla en línea.",zipSize:"ZIP listo",tooBig:"Supera el límite gratis de 3 MB de Tiiny Host: quita una foto y descarga de nuevo.",mobile:"📱 Móvil",desktop:"🖥️ Escritorio",
 full:"Ya tienes 6 fotos.",badPhoto:"No se pudo leer esa imagen.",searching:"Buscando…",none:"No hay fotos. Prueba con otras palabras.",netPhoto:"No se pudieron cargar las fotos. Revisa la conexión o sube las tuyas.",added:"Foto añadida.",
 cover:"Portada",makeCover:"Usar de portada",remove:"Quitar",needTitle:"Escribe primero un título.",needToken:"Pega primero tu token de Surge.",needCode:"Escribe primero el código de acceso.",busy:"Publicando…",live:"Publicada:",copy:"Copiar enlace",copied:"Copiado",
-pwa:"App instalable (PWA)",pwaNote:"Tus visitantes pueden añadir la web a su pantalla de inicio y abrirla sin conexión.",logoLabel:"Logo para el icono de la app (opcional)",logoBtn:"Subir logo",logoNote:"Se usa como icono en la pantalla de inicio. Sin logo, Popit usa la inicial de tu título sobre un degradado suave de tu color.",preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
+openFull:"Abrir página completa",pwa:"App instalable (PWA)",pwaNote:"Tus visitantes pueden añadir la web a su pantalla de inicio y abrirla sin conexión.",logoLabel:"Logo para el icono de la app (opcional)",logoBtn:"Subir logo",logoNote:"Se usa como icono en la pantalla de inicio. Sin logo, Popit usa la inicial de tu título sobre un degradado suave de tu color.",preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
 
 const HELP = {
 en:`<section><h3>🎈 What is Popit?</h3>
@@ -1119,10 +1120,21 @@ ${themeCss(a, fg)}</style></head><body><main>${body}
 
 /* ---------- Preview ---------- */
 function fit() {
-  const f = $("frame"), v = $("view"), w = device === "mobile" ? 390 : 1100;
-  const k = Math.min(1, f.clientWidth / w);
-  v.style.width = w + "px"; v.style.height = f.clientHeight / k + "px"; v.style.transform = `translateX(-50%) scale(${k})`;
+  const f = $("frame"), v = $("view"), mob = device === "mobile", w = mob ? 390 : 1100;
+  const k = Math.min(1, f.clientWidth / w), small = matchMedia("(max-width:860px)").matches;
+  /* Desktop keeps a real desktop screen shape (1100 x 760), like Dropz; scroll inside to see the rest */
+  document.querySelector(".stage").classList.toggle("desk", !mob);
+  f.style.height = !mob && small ? Math.round(760 * k) + "px" : "";
+  const h = mob ? f.clientHeight / k : small ? 760 : Math.min(760, f.clientHeight / k);
+  v.style.width = w + "px"; v.style.height = h + "px"; v.style.transform = `translateX(-50%) scale(${k})`;
 }
+/* Open full page: the same site in its own tab; with Desktop selected it keeps the desktop layout, on phones too */
+$("openFull").onclick = () => {
+  let html = buildSite(i => photos[i].data);
+  if (device === "desktop") html = html.replace('content="width=device-width,initial-scale=1"', 'content="width=1100"');
+  const u = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+  window.open(u, "_blank"); setTimeout(() => URL.revokeObjectURL(u), 120000);
+};
 let timer;
 function preview() { clearTimeout(timer); timer = setTimeout(() => { $("view").srcdoc = buildSite(i => photos[i].data); saveMedia(); }, 150); }
 /* Photos are too big for localStorage, so photos and videos live in IndexedDB */
