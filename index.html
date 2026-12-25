@@ -148,6 +148,7 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
 .stage .seg button.soc:hover{transform:translateY(-2px)}
 .socs{display:flex;gap:8px}
 .stage .seg .busy{opacity:.45}
+.stage .seg button.armed{outline:3px solid #ffb300;outline-offset:2px}
 .socs:has(.busy)::after{content:"";align-self:center;width:18px;height:18px;border:3px solid #cdb0ff;border-top-color:#8b3dff;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .soc::before{content:"";width:22px;height:22px;background:#fff;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
@@ -273,7 +274,7 @@ freeTitle:"Free on Tiiny Host, no API key",free1:"Tap Download ZIP above.",free2
 freeNote:"Free plan: 1 site, up to 3 MB, with a Tiiny Host banner. Sign in at least once every 3 months to keep it online.",zipSize:"ZIP ready",tooBig:"Over Tiiny Host's free 3 MB limit: remove a photo and download again.",mobile:"📱 Mobile",desktop:"🖥️ Desktop",
 full:"You already have 6 photos.",badPhoto:"Could not read that image.",searching:"Searching…",none:"No photos found. Try other words.",netPhoto:"Could not load photos. Check your connection or upload your own.",added:"Photo added.",
 cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
-openFull:"Open full page",saveImg:"⬇ Save image",saveIos:"Tap Save Image in the menu.",saved:"Image saved to your downloads.",waCopied:"Image copied: paste it into the chat if you want to send it too.",noLink:"No Surge link: publish to Surge.sh first.",xPhone:"Text also copied: paste it if the post is missing it.",capPhone:"Text copied: paste it as your caption.",capDesk:"Image downloaded and text copied: add the image to your post and paste the text.",capManual:"Image downloaded. Copy this text into your post:",xWait:"Preparing the image… tap the button again in a moment.",xPaste:"Image copied: paste it into your post (Ctrl+V or ⌘V).",xSaved:"Image downloaded: add it to your post.",xFail:"Couldn't make the image, so only the text was added.",pwa:"Installable app (PWA)",pwaNote:"Visitors can add your page to their home screen and open it offline.",logoLabel:"Logo for the app icon (optional)",logoBtn:"Upload logo",logoNote:"Used as the home-screen icon of your installable app. Without a logo, Popit uses the first letter of your title on a soft gradient of your accent colour.",preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
+openFull:"Open full page",tapAgain:"Text copied. Save the image, then tap the same button again to open the app.",webLink:"Didn't open? Use the website.",saveImg:"⬇ Save image",saveIos:"Tap Save Image in the menu.",saved:"Image saved to your downloads.",waCopied:"Image copied: paste it into the chat if you want to send it too.",noLink:"No Surge link: publish to Surge.sh first.",xPhone:"Text also copied: paste it if the post is missing it.",capPhone:"Text copied: paste it as your caption.",capDesk:"Image downloaded and text copied: add the image to your post and paste the text.",capManual:"Image downloaded. Copy this text into your post:",xWait:"Preparing the image… tap the button again in a moment.",xPaste:"Image copied: paste it into your post (Ctrl+V or ⌘V).",xSaved:"Image downloaded: add it to your post.",xFail:"Couldn't make the image, so only the text was added.",pwa:"Installable app (PWA)",pwaNote:"Visitors can add your page to their home screen and open it offline.",logoLabel:"Logo for the app icon (optional)",logoBtn:"Upload logo",logoNote:"Used as the home-screen icon of your installable app. Without a logo, Popit uses the first letter of your title on a soft gradient of your accent colour.",preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
 es:{topicHead:"Crea una web sobre lo que quieras",topicLabel:"Escribe cualquier tema (gatos, jazz, volcanes…)",topicBtn:"✨ Crear",topicNote:"Popit busca en Wikimedia desde muchos ángulos y rellena todos los campos, con fotos y vídeos.",topicPh:"gatos",topicNeed:"Escribe primero un tema.",topicBusy:"Buscando en Wikimedia desde muchos ángulos…",topicNone:"No se encontró nada en Wikimedia sobre ese tema. Prueba con otras palabras.",shareWa:"Compartir por WhatsApp",shareMail:"Compartir por email",shareSub:"Prueba Popit",shareMsg:"Con un clic, Popit inventa una web completa de una página 🎈",helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Popit y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Popit en Safari o Chrome.",
 tag:"Un clic inventa una web completa",demo:"🎲 Rellenar con un ejemplo",pickBiz:"Negocio o interés",rndBiz:"🎲 Solo negocios al azar",rndTopic:"🎲 Solo intereses al azar (arte, música, ciencia…)",rndPhoto:"🎲 Solo colecciones de fotos al azar",demoPrev:"↩ Anterior",demoNext:"Siguiente ↪",rndVideo:"🎲 Solo colecciones de vídeos al azar",findVid:"🎬 Vídeos",vidHead:"Vídeos en tu página (de Wikimedia Commons)",vidNote:"Se reproducen desde Wikimedia Commons y no se copian en tu ZIP.",netVideo:"No se pudieron cargar los vídeos de Wikimedia Commons. Revisa tu conexión e inténtalo de nuevo.",vidCredits:"Créditos de los vídeos",vidAdded:"Vídeo añadido.",vidMax:"Máximo 4 vídeos.",pickTheme:"Tema",anyBiz:"🎲 Cualquier cosa (al azar)",anyTheme:"🎲 Tema al azar",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
 secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
@@ -288,7 +289,7 @@ freeTitle:"Gratis en Tiiny Host, sin clave API",free1:"Toca Descargar ZIP, aquí
 freeNote:"Plan gratis: 1 web, hasta 3 MB, con un banner de Tiiny Host. Entra al menos una vez cada 3 meses para mantenerla en línea.",zipSize:"ZIP listo",tooBig:"Supera el límite gratis de 3 MB de Tiiny Host: quita una foto y descarga de nuevo.",mobile:"📱 Móvil",desktop:"🖥️ Escritorio",
 full:"Ya tienes 6 fotos.",badPhoto:"No se pudo leer esa imagen.",searching:"Buscando…",none:"No hay fotos. Prueba con otras palabras.",netPhoto:"No se pudieron cargar las fotos. Revisa la conexión o sube las tuyas.",added:"Foto añadida.",
 cover:"Portada",makeCover:"Usar de portada",remove:"Quitar",needTitle:"Escribe primero un título.",needToken:"Pega primero tu token de Surge.",needCode:"Escribe primero el código de acceso.",busy:"Publicando…",live:"Publicada:",copy:"Copiar enlace",copied:"Copiado",
-openFull:"Abrir página completa",saveImg:"⬇ Guardar imagen",saveIos:"Pulsa Guardar imagen en el menú.",saved:"Imagen guardada en tus descargas.",waCopied:"Imagen copiada: pégala en el chat si también quieres enviarla.",noLink:"Sin enlace de Surge: publica primero en Surge.sh.",xPhone:"El texto también se ha copiado: pégalo si falta en la publicación.",capPhone:"Texto copiado: pégalo como descripción.",capDesk:"Imagen descargada y texto copiado: añade la imagen a tu publicación y pega el texto.",capManual:"Imagen descargada. Copia este texto en tu publicación:",xWait:"Preparando la imagen… pulsa el botón otra vez en un momento.",xPaste:"Imagen copiada: pégala en tu publicación (Ctrl+V o ⌘V).",xSaved:"Imagen descargada: añádela a tu publicación.",xFail:"No se pudo crear la imagen; solo se añadió el texto.",pwa:"App instalable (PWA)",pwaNote:"Tus visitantes pueden añadir la web a su pantalla de inicio y abrirla sin conexión.",logoLabel:"Logo para el icono de la app (opcional)",logoBtn:"Subir logo",logoNote:"Se usa como icono en la pantalla de inicio. Sin logo, Popit usa la inicial de tu título sobre un degradado suave de tu color.",preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
+openFull:"Abrir página completa",tapAgain:"Texto copiado. Guarda la imagen y vuelve a pulsar el mismo botón para abrir la app.",webLink:"¿No se abre? Usa la web.",saveImg:"⬇ Guardar imagen",saveIos:"Pulsa Guardar imagen en el menú.",saved:"Imagen guardada en tus descargas.",waCopied:"Imagen copiada: pégala en el chat si también quieres enviarla.",noLink:"Sin enlace de Surge: publica primero en Surge.sh.",xPhone:"El texto también se ha copiado: pégalo si falta en la publicación.",capPhone:"Texto copiado: pégalo como descripción.",capDesk:"Imagen descargada y texto copiado: añade la imagen a tu publicación y pega el texto.",capManual:"Imagen descargada. Copia este texto en tu publicación:",xWait:"Preparando la imagen… pulsa el botón otra vez en un momento.",xPaste:"Imagen copiada: pégala en tu publicación (Ctrl+V o ⌘V).",xSaved:"Imagen descargada: añádela a tu publicación.",xFail:"No se pudo crear la imagen; solo se añadió el texto.",pwa:"App instalable (PWA)",pwaNote:"Tus visitantes pueden añadir la web a su pantalla de inicio y abrirla sin conexión.",logoLabel:"Logo para el icono de la app (opcional)",logoBtn:"Subir logo",logoNote:"Se usa como icono en la pantalla de inicio. Sin logo, Popit usa la inicial de tu título sobre un degradado suave de tu color.",preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
 
 const HELP = {
 en:`<section><h3>🎈 What is Popit?</h3>
@@ -1161,7 +1162,7 @@ let timer;
 /* The image is made ahead of time, so a tap can share it at once (browsers refuse after a delay).
    If the full-page picture isn't ready in 4 seconds, a simple card stands in until it is. */
 let shot = null, shotFull = false, shotTimer, shotRun = 0;
-const busy = on => document.querySelectorAll(".soc, #saveImg").forEach(x => x.classList.toggle("busy", on));
+const busy = on => document.querySelectorAll(".soc, #saveImg").forEach(x => { x.classList.toggle("busy", on); if (on) x.classList.remove("armed"); });
 function queueShot() { shot = null; shotFull = false; shotRun++; busy(true); clearTimeout(shotTimer); shotTimer = setTimeout(makeShot, 700); }
 const toBlob = c => new Promise(r => c.toBlob(r, "image/png"));
 const pageTitle = () => $("title").value.trim() || (lang === "es" ? "Tu nombre" : "Your name");
@@ -1232,14 +1233,30 @@ function postData() {
   const say = k => { $("xMsg").textContent = k ? t(k) + " Link: " + link : ""; };
   return { say, url, full, file: imageFile() };
 }
+const SOCIAL = { x: "shareX", fb: "shareFb", ig: "shareIg", in: "shareIn", wa: "sendWa" };
+let opened = {}; /* which buttons already saved the current image */
+function openApp(site, full) {
+  const q = encodeURIComponent(full);
+  const [app, web] = { x: ["twitter://post?message=" + q, "https://x.com/intent/post?text=" + q], wa: ["whatsapp://send?text=" + q, "https://wa.me/?text=" + q],
+    fb: ["fb://", "https://www.facebook.com/"], ig: ["instagram://app", "https://www.instagram.com/"], in: ["linkedin://", "https://www.linkedin.com/feed/"] }[site];
+  location.href = app;
+  setTimeout(() => { /* still here: the app may not be installed */
+    if (document.hidden) return;
+    const a = document.createElement("a"); a.href = web; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("webLink");
+    $("xMsg").append(" ", a);
+  }, 1800);
+}
 function shareTo(site) {
   const { say, url, full, file } = postData(), q = new URLSearchParams({ text: full });
   const copyText = k => (navigator.clipboard?.writeText(full) || Promise.reject()).then(() => say(k), () => { say("capManual"); $("xMsg").textContent += " " + full; });
-  if (phone()) { /* same on iPhone and Android: text to the clipboard, image to the share menu */
+  if (phone()) { /* iPhone and Android: first tap saves the image, second tap opens the app */
     if (!file) return say("xWait");
-    copyText("capPhone");
-    if (canSheet(file)) return navigator.share({ files: [file] }).catch(() => {});
-    return saveShot(file);
+    const ready = opened[site] === shot || opened.all === shot;
+    copyText(ready ? "capPhone" : "tapAgain");
+    if (ready) return openApp(site, full);
+    const arm = () => { opened[site] = file && shot; $(SOCIAL[site]).classList.add("armed"); };
+    if (canSheet(file)) return navigator.share({ files: [file] }).then(arm, () => {});
+    saveShot(file); return arm();
   }
   if (!file && site !== "wa") return say("xWait");
   const link = { x: "https://x.com/intent/post?" + q, wa: "https://web.whatsapp.com/send?" + q,
@@ -1252,13 +1269,14 @@ function shareTo(site) {
   } else { saveShot(file); copyText("capDesk"); }
   window.open(link, "_blank", "noopener");
 }
-for (const [id, site] of [["shareX","x"],["shareFb","fb"],["shareIg","ig"],["shareIn","in"],["sendWa","wa"]]) $(id).onclick = () => shareTo(site);
+for (const [site, id] of Object.entries(SOCIAL)) $(id).onclick = () => shareTo(site);
 /* Save to photos: iPhone offers "Save Image" in its menu; Android and computers download it */
+const armAll = () => { opened.all = shot; Object.values(SOCIAL).forEach(id => $(id).classList.add("armed")); };
 $("saveImg").onclick = () => {
   const file = imageFile(), say = k => { $("xMsg").textContent = t(k); };
   if (!file) return say("xWait");
-  if (/iPhone|iPad|iPod/.test(navigator.userAgent) && canSheet(file)) { say("saveIos"); return navigator.share({ files: [file] }).catch(() => {}); }
-  saveShot(file); say("saved");
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) && canSheet(file)) { say("saveIos"); return navigator.share({ files: [file] }).then(armAll, () => {}); }
+  saveShot(file); say("saved"); if (phone()) armAll();
 };
 function preview() { clearTimeout(timer); timer = setTimeout(() => { $("view").srcdoc = buildSite(i => photos[i].data); saveMedia(); queueShot(); }, 150); }
 /* Photos are too big for localStorage, so photos and videos live in IndexedDB */
