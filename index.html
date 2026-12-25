@@ -225,7 +225,7 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
 <section class="stage" aria-label="Preview">
   <div class="seg" id="devices"><button type="button" data-dev="mobile" data-t="mobile"></button><button type="button" data-dev="desktop" data-t="desktop"></button><button type="button" id="openFull" data-t="openFull"></button><button type="button" id="shareX" class="soc" aria-label="Post on X" title="Post on X">𝕏</button><button type="button" id="shareFb" class="soc" aria-label="Post on Facebook" title="Facebook">f</button><button type="button" id="shareIg" class="soc" aria-label="Post on Instagram" title="Instagram">📷</button><button type="button" id="shareIn" class="soc" aria-label="Post on LinkedIn" title="LinkedIn">in</button></div>
   <p class="msg" id="xMsg" role="status" style="text-align:center;margin:0"></p>
-  <div class="frame" id="frame"><iframe id="view" title="Preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+  <div class="frame" id="frame"><iframe id="view" title="Preview" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
 </section>
 </main>
 <dialog id="help" aria-labelledby="helpTitle">
@@ -1124,13 +1124,24 @@ ${themeCss(a, fg)}</style></head><body><main>${body}
 /* ---------- Preview ---------- */
 function fit() {
   const f = $("frame"), v = $("view"), mob = device === "mobile", w = mob ? 390 : 1100;
-  const k = Math.min(1, f.clientWidth / w), small = matchMedia("(max-width:860px)").matches;
-  /* Desktop keeps a real desktop screen shape (1100 x 760), like Dropz; scroll inside to see the rest */
+  const small = matchMedia("(max-width:860px)").matches;
   document.querySelector(".stage").classList.toggle("desk", !mob);
-  f.style.height = !mob && small ? Math.round(760 * k) + "px" : "";
-  const h = mob ? f.clientHeight / k : small ? 760 : Math.min(760, f.clientHeight / k);
-  v.style.width = w + "px"; v.style.height = h + "px"; v.style.transform = `translateX(-50%) scale(${k})`;
+  if (mob) {
+    f.style.height = "";
+    const k = Math.min(1, f.clientWidth / w);
+    v.style.width = w + "px"; v.style.height = f.clientHeight / k + "px"; v.style.transform = `translateX(-50%) scale(${k})`;
+    return;
+  }
+  /* Desktop shows the whole page, top to bottom, scaled to fit */
+  f.style.height = small ? "" : Math.max(300, innerHeight - f.getBoundingClientRect().top + document.querySelector(".stage").getBoundingClientRect().top - 14) + "px";
+  v.style.width = w + "px"; v.style.height = "619px";
+  const h = pageHeight(v.contentDocument) || 619;
+  const k = Math.min(1, f.clientWidth / w, small ? 1 : parseFloat(f.style.height) / h);
+  v.style.height = h + "px"; v.style.transform = `translateX(-50%) scale(${k})`;
+  if (small) f.style.height = Math.ceil(h * k) + "px";
 }
+const pageHeight = d => d?.body ? Math.ceil(Math.max(d.body.scrollHeight, d.body.getBoundingClientRect().height)) : 0;
+$("view").addEventListener("load", fit);
 /* Open full page: the same site in its own tab; with Desktop selected it keeps the desktop layout, on phones too */
 $("openFull").onclick = () => {
   let html = buildSite(i => photos[i].data);
@@ -1142,6 +1153,15 @@ let timer;
 /* ---------- Post on X, Facebook and Instagram ---------- */
 /* The image is made ahead of time, so the tap can share or copy it at once (browsers refuse after a delay) */
 let shot = null, shotFailed = false, shotTimer, shotRun = 0;
+/* Social feeds crop anything taller than 4:5, so a long page is fitted whole inside a 4:5 image */
+function frameShot(page) {
+  if (page.height <= page.width * 1.25) return page;
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+  const x = c.getContext("2d"), k = c.height / page.height, w = page.width * k;
+  x.fillStyle = "#f1e7ff"; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(page, (c.width - w) / 2, 0, w, c.height);
+  return c;
+}
 function queueShot() { shot = null; shotFailed = false; clearTimeout(shotTimer); shotTimer = setTimeout(makeShot, 1200); }
 async function makeShot() {
   const run = ++shotRun, fr = document.createElement("iframe");
@@ -1153,7 +1173,10 @@ async function makeShot() {
     const d = fr.contentDocument;
     d.querySelectorAll("video").forEach(v => { const im = d.createElement("img"); im.className = v.className; im.src = v.poster; im.style.aspectRatio = "16/9"; v.replaceWith(im); });
     await Promise.all([...d.images].map(im => im.decode().catch(() => {})));
-    const c = await html2canvas(d.documentElement, { width: 1100, height: 619, windowWidth: 1100, windowHeight: 619, scale: 1200 / 1100, useCORS: true, logging: false, backgroundColor: "#ffffff" });
+    const h = Math.max(619, Math.min(6000, pageHeight(d)));
+    fr.style.height = h + "px";
+    const page = await html2canvas(d.documentElement, { width: 1100, height: h, windowWidth: 1100, windowHeight: h, scale: 1080 / 1100, useCORS: true, logging: false, backgroundColor: "#ffffff" });
+    const c = frameShot(page);
     const blob = await new Promise(r => c.toBlob(r, "image/png"));
     if (run === shotRun) { shot = blob; shotFailed = !blob; }
   } catch { if (run === shotRun) shotFailed = true; }
