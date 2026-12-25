@@ -1123,19 +1123,13 @@ ${themeCss(a, fg)}</style></head><body><main>${body}
 
 /* ---------- Preview ---------- */
 function fit() {
-  const f = $("frame"), v = $("view"), mob = device === "mobile", w = mob ? 390 : 1100;
-  const small = matchMedia("(max-width:860px)").matches;
-  document.querySelector(".stage").classList.toggle("desk", !mob);
-  if (mob) {
-    f.style.height = "";
-    const k = Math.min(1, f.clientWidth / w);
-    v.style.width = w + "px"; v.style.height = f.clientHeight / k + "px"; v.style.transform = `translateX(-50%) scale(${k})`;
-    return;
-  }
-  /* Desktop shows the whole page, top to bottom, scaled to fit */
-  f.style.height = small ? "" : Math.max(300, innerHeight - f.getBoundingClientRect().top + document.querySelector(".stage").getBoundingClientRect().top - 14) + "px";
-  v.style.width = w + "px"; v.style.height = "619px";
-  const h = pageHeight(v.contentDocument) || 619;
+  const f = $("frame"), v = $("view"), mob = device === "mobile", w = mob ? 390 : 1100, base = mob ? 700 : 619;
+  const stage = document.querySelector(".stage"), small = matchMedia("(max-width:860px)").matches;
+  stage.classList.add("desk");
+  /* Both views show the whole page, top to bottom, scaled to fit */
+  f.style.height = small ? "" : Math.max(300, innerHeight - f.getBoundingClientRect().top + stage.getBoundingClientRect().top - 14) + "px";
+  v.style.width = w + "px"; v.style.height = base + "px";
+  const h = pageHeight(v.contentDocument) || base;
   const k = Math.min(1, f.clientWidth / w, small ? 1 : parseFloat(f.style.height) / h);
   v.style.height = h + "px"; v.style.transform = `translateX(-50%) scale(${k})`;
   if (small) f.style.height = Math.ceil(h * k) + "px";
@@ -1166,16 +1160,18 @@ function queueShot() { shot = null; shotFailed = false; clearTimeout(shotTimer);
 async function makeShot() {
   const run = ++shotRun, fr = document.createElement("iframe");
   fr.setAttribute("sandbox", "allow-same-origin"); fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
-  fr.style.cssText = "position:fixed;left:-10000px;top:0;width:1100px;height:619px;border:0";
+  fr.style.cssText = "position:fixed;left:-10000px;top:0;border:0";
+  const w = device === "mobile" ? 390 : 1100, base = device === "mobile" ? 700 : 619;
+  fr.style.width = w + "px"; fr.style.height = base + "px";
   try {
     const loaded = new Promise(r => fr.onload = r);
     fr.srcdoc = buildSite(i => photos[i].data); document.body.append(fr); await loaded;
     const d = fr.contentDocument;
     d.querySelectorAll("video").forEach(v => { const im = d.createElement("img"); im.className = v.className; im.src = v.poster; im.style.aspectRatio = "16/9"; v.replaceWith(im); });
     await Promise.all([...d.images].map(im => im.decode().catch(() => {})));
-    const h = Math.max(619, Math.min(6000, pageHeight(d)));
+    const h = Math.min(6000, pageHeight(d) || base);
     fr.style.height = h + "px";
-    const page = await html2canvas(d.documentElement, { width: 1100, height: h, windowWidth: 1100, windowHeight: h, scale: 1080 / 1100, useCORS: true, logging: false, backgroundColor: "#ffffff" });
+    const page = await html2canvas(d.documentElement, { width: w, height: h, windowWidth: w, windowHeight: h, scale: 1080 / w, useCORS: true, logging: false, backgroundColor: "#ffffff" });
     const c = frameShot(page);
     const blob = await new Promise(r => c.toBlob(r, "image/png"));
     if (run === shotRun) { shot = blob; shotFailed = !blob; }
@@ -1853,7 +1849,7 @@ $("tpls").onclick = e => {
 };
 ACCENTS.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.className = "sw"; b.style.background = c; b.setAttribute("aria-label", c); b.onclick = () => { $("accent").value = c; refresh(); }; $("swatches").append(b); });
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
-function setDevice(d) { device = d; document.querySelectorAll("[data-dev]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dev === d)); fit(); }
+function setDevice(d) { device = d; queueShot(); document.querySelectorAll("[data-dev]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dev === d)); fit(); }
 $("devices").onclick = e => { const b = e.target.closest("[data-dev]"); if (b) setDevice(b.dataset.dev); };
 new ResizeObserver(fit).observe($("frame"));
 $("drop").onclick = () => $("files").click();
