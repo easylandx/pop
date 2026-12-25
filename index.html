@@ -222,7 +222,7 @@ footer{background:#efe5ff;color:#24103f}footer a{color:var(--pd)}
   </fieldset>
 </form>
 <section class="stage" aria-label="Preview">
-  <div class="seg" id="devices"><button type="button" data-dev="mobile" data-t="mobile"></button><button type="button" data-dev="desktop" data-t="desktop"></button><button type="button" id="openFull" data-t="openFull"></button><button type="button" id="shareX" aria-label="Post on X" title="Post on X">𝕏</button></div>
+  <div class="seg" id="devices"><button type="button" data-dev="mobile" data-t="mobile"></button><button type="button" data-dev="desktop" data-t="desktop"></button><button type="button" id="openFull" data-t="openFull"></button><button type="button" id="shareX" aria-label="Post on X" title="Post on X">𝕏</button><button type="button" id="shareFb">Facebook</button><button type="button" id="shareIg">Instagram</button></div>
   <p class="msg" id="xMsg" role="status" style="text-align:center;margin:0"></p>
   <div class="frame" id="frame"><iframe id="view" title="Preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
 </section>
@@ -259,7 +259,7 @@ freeTitle:"Free on Tiiny Host, no API key",free1:"Tap Download ZIP above.",free2
 freeNote:"Free plan: 1 site, up to 3 MB, with a Tiiny Host banner. Sign in at least once every 3 months to keep it online.",zipSize:"ZIP ready",tooBig:"Over Tiiny Host's free 3 MB limit: remove a photo and download again.",mobile:"📱 Mobile",desktop:"🖥️ Desktop",
 full:"You already have 6 photos.",badPhoto:"Could not read that image.",searching:"Searching…",none:"No photos found. Try other words.",netPhoto:"Could not load photos. Check your connection or upload your own.",added:"Photo added.",
 cover:"Cover",makeCover:"Use as cover",remove:"Remove",needTitle:"Add a site title first.",needToken:"Paste your Surge token first.",needCode:"Type the access code first.",busy:"Publishing…",live:"Published:",copy:"Copy link",copied:"Copied",
-openFull:"Open full page",xWait:"Preparing the image… tap 𝕏 again in a moment.",xPaste:"Image copied: paste it into your post (Ctrl+V or ⌘V).",xSaved:"Image downloaded: add it to your post.",xFail:"Couldn't make the image, so only the text was added.",pwa:"Installable app (PWA)",pwaNote:"Visitors can add your page to their home screen and open it offline.",logoLabel:"Logo for the app icon (optional)",logoBtn:"Upload logo",logoNote:"Used as the home-screen icon of your installable app. Without a logo, Popit uses the first letter of your title on a soft gradient of your accent colour.",preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
+openFull:"Open full page",capPhone:"Text copied: paste it as your caption.",capDesk:"Image downloaded and text copied: add the image to your post and paste the text.",capManual:"Image downloaded. Copy this text into your post:",xWait:"Preparing the image… tap the button again in a moment.",xPaste:"Image copied: paste it into your post (Ctrl+V or ⌘V).",xSaved:"Image downloaded: add it to your post.",xFail:"Couldn't make the image, so only the text was added.",pwa:"Installable app (PWA)",pwaNote:"Visitors can add your page to their home screen and open it offline.",logoLabel:"Logo for the app icon (optional)",logoBtn:"Upload logo",logoNote:"Used as the home-screen icon of your installable app. Without a logo, Popit uses the first letter of your title on a soft gradient of your accent colour.",preview:"This is a temporary preview link. Check your Tiiny Host account.",fail:"Publishing failed: ",net:"cannot reach the publishing server.",libs:"A library did not load. Check your connection and reload.",replace:"This will replace your fields and photos with a sample. Continue?"},
 es:{topicHead:"Crea una web sobre lo que quieras",topicLabel:"Escribe cualquier tema (gatos, jazz, volcanes…)",topicBtn:"✨ Crear",topicNote:"Popit busca en Wikimedia desde muchos ángulos y rellena todos los campos, con fotos y vídeos.",topicPh:"gatos",topicNeed:"Escribe primero un tema.",topicBusy:"Buscando en Wikimedia desde muchos ángulos…",topicNone:"No se encontró nada en Wikimedia sobre ese tema. Prueba con otras palabras.",shareWa:"Compartir por WhatsApp",shareMail:"Compartir por email",shareSub:"Prueba Popit",shareMsg:"Con un clic, Popit inventa una web completa de una página 🎈",helpBtn:"Ayuda / Cómo publicar",needHelp:"¿Necesitas ayuda?",helpTitle:"Sobre Popit y ayuda",helpOk:"Entendido",close:"Cerrar",copyTok:"Copiar",copiedTok:"✓ ¡Copiado!",copyEmpty:"Todavía no hay ningún token que copiar.",copyFail:"Tu navegador bloqueó la copia. Inténtalo otra vez o abre Popit en Safari o Chrome.",
 tag:"Un clic inventa una web completa",demo:"🎲 Rellenar con un ejemplo",pickBiz:"Negocio o interés",rndBiz:"🎲 Solo negocios al azar",rndTopic:"🎲 Solo intereses al azar (arte, música, ciencia…)",rndPhoto:"🎲 Solo colecciones de fotos al azar",demoPrev:"↩ Anterior",demoNext:"Siguiente ↪",rndVideo:"🎲 Solo colecciones de vídeos al azar",findVid:"🎬 Vídeos",vidHead:"Vídeos en tu página (de Wikimedia Commons)",vidNote:"Se reproducen desde Wikimedia Commons y no se copian en tu ZIP.",netVideo:"No se pudieron cargar los vídeos de Wikimedia Commons. Revisa tu conexión e inténtalo de nuevo.",vidCredits:"Créditos de los vídeos",vidAdded:"Vídeo añadido.",vidMax:"Máximo 4 vídeos.",pickTheme:"Tema",anyBiz:"🎲 Cualquier cosa (al azar)",anyTheme:"🎲 Tema al azar",secText:"Tu página",title:"Título / nombre",tagline:"Eslogan / descripción corta",services:"Servicios o destacados, uno por línea",
 secContact:"Contacto y enlaces (todo opcional)",phone:"Teléfono / WhatsApp, con prefijo",isWa:"Este número tiene WhatsApp",address:"Dirección",website:"Web / enlace",
@@ -274,7 +274,7 @@ freeTitle:"Gratis en Tiiny Host, sin clave API",free1:"Toca Descargar ZIP, aquí
 freeNote:"Plan gratis: 1 web, hasta 3 MB, con un banner de Tiiny Host. Entra al menos una vez cada 3 meses para mantenerla en línea.",zipSize:"ZIP listo",tooBig:"Supera el límite gratis de 3 MB de Tiiny Host: quita una foto y descarga de nuevo.",mobile:"📱 Móvil",desktop:"🖥️ Escritorio",
 full:"Ya tienes 6 fotos.",badPhoto:"No se pudo leer esa imagen.",searching:"Buscando…",none:"No hay fotos. Prueba con otras palabras.",netPhoto:"No se pudieron cargar las fotos. Revisa la conexión o sube las tuyas.",added:"Foto añadida.",
 cover:"Portada",makeCover:"Usar de portada",remove:"Quitar",needTitle:"Escribe primero un título.",needToken:"Pega primero tu token de Surge.",needCode:"Escribe primero el código de acceso.",busy:"Publicando…",live:"Publicada:",copy:"Copiar enlace",copied:"Copiado",
-openFull:"Abrir página completa",xWait:"Preparando la imagen… pulsa 𝕏 otra vez en un momento.",xPaste:"Imagen copiada: pégala en tu publicación (Ctrl+V o ⌘V).",xSaved:"Imagen descargada: añádela a tu publicación.",xFail:"No se pudo crear la imagen; solo se añadió el texto.",pwa:"App instalable (PWA)",pwaNote:"Tus visitantes pueden añadir la web a su pantalla de inicio y abrirla sin conexión.",logoLabel:"Logo para el icono de la app (opcional)",logoBtn:"Subir logo",logoNote:"Se usa como icono en la pantalla de inicio. Sin logo, Popit usa la inicial de tu título sobre un degradado suave de tu color.",preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
+openFull:"Abrir página completa",capPhone:"Texto copiado: pégalo como descripción.",capDesk:"Imagen descargada y texto copiado: añade la imagen a tu publicación y pega el texto.",capManual:"Imagen descargada. Copia este texto en tu publicación:",xWait:"Preparando la imagen… pulsa el botón otra vez en un momento.",xPaste:"Imagen copiada: pégala en tu publicación (Ctrl+V o ⌘V).",xSaved:"Imagen descargada: añádela a tu publicación.",xFail:"No se pudo crear la imagen; solo se añadió el texto.",pwa:"App instalable (PWA)",pwaNote:"Tus visitantes pueden añadir la web a su pantalla de inicio y abrirla sin conexión.",logoLabel:"Logo para el icono de la app (opcional)",logoBtn:"Subir logo",logoNote:"Se usa como icono en la pantalla de inicio. Sin logo, Popit usa la inicial de tu título sobre un degradado suave de tu color.",preview:"Es un enlace temporal. Revisa tu cuenta de Tiiny Host.",fail:"No se pudo publicar: ",net:"no se puede conectar con el servidor.",libs:"Una librería no cargó. Revisa la conexión y recarga.",replace:"Esto sustituirá tus campos y fotos por un ejemplo. ¿Continuar?"}};
 
 const HELP = {
 en:`<section><h3>🎈 What is Popit?</h3>
@@ -1138,7 +1138,7 @@ $("openFull").onclick = () => {
   window.open(u, "_blank"); setTimeout(() => URL.revokeObjectURL(u), 120000);
 };
 let timer;
-/* ---------- Post on X ---------- */
+/* ---------- Post on X, Facebook and Instagram ---------- */
 /* The image is made ahead of time, so the tap can share or copy it at once (browsers refuse after a delay) */
 let shot = null, shotFailed = false, shotTimer, shotRun = 0;
 function queueShot() { shot = null; shotFailed = false; clearTimeout(shotTimer); shotTimer = setTimeout(makeShot, 1200); }
@@ -1158,24 +1158,44 @@ async function makeShot() {
   } catch { if (run === shotRun) shotFailed = true; }
   fr.remove();
 }
-$("shareX").onclick = () => {
+/* What every share button posts: title, tagline and the Surge link */
+function postData() {
   const say = k => { $("xMsg").textContent = k ? t(k) : ""; };
-  if (!shot && !shotFailed) return say("xWait");
+  if (!shot && !shotFailed) { say("xWait"); return null; }
   const title = $("title").value.trim() || (lang === "es" ? "Tu nombre" : "Your name");
   const text = [title, $("tagline").value.trim()].filter(Boolean).join("\n");
   let url = ""; /* the Surge link, only if it was published under this same title */
   try { const l = JSON.parse(store("poppage_live")); if (l.title === $("title").value.trim()) url = l.url; } catch {}
+  return { say, text, url, full: url ? text + "\n" + url : text, file: shot && new File([shot], "popit-preview.png", { type: "image/png" }) };
+}
+const canSheet = file => file && matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [file] });
+function saveShot(file) { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+$("shareX").onclick = () => {
+  const d = postData(); if (!d) return;
+  const { say, text, url, file } = d;
   const intent = () => window.open("https://x.com/intent/post?" + new URLSearchParams(url ? { text, url } : { text }), "_blank", "noopener");
   if (!shot) { say("xFail"); return intent(); }
-  const file = new File([shot], "popit-preview.png", { type: "image/png" });
-  if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [file] })) {
+  if (canSheet(file)) {
     say(""); /* phones: the share sheet carries image and text straight into the X app */
-    return navigator.share({ files: [file], text: url ? text + "\n" + url : text }).catch(() => {});
+    return navigator.share({ files: [file], text: d.full }).catch(() => {});
   }
-  const save = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(shot); a.download = file.name; a.click(); say("xSaved"); };
+  const save = () => { saveShot(file); say("xSaved"); };
   try { navigator.clipboard.write([new ClipboardItem({ "image/png": shot })]).then(() => say("xPaste"), save); } catch { save(); }
   intent();
 };
+/* Facebook and Instagram don't accept pre-written text, so it goes to the clipboard */
+function shareTo(site) {
+  const d = postData(); if (!d) return;
+  const { say, url, full, file } = d;
+  const copied = navigator.clipboard?.writeText(full) || Promise.reject();
+  const tell = k => copied.then(() => say(file ? k : "xFail"), () => { say("capManual"); $("xMsg").textContent += " " + full; });
+  if (canSheet(file)) { tell("capPhone"); return navigator.share({ files: [file] }).catch(() => {}); }
+  if (file) saveShot(file);
+  tell("capDesk");
+  window.open(site === "fb" ? (url ? "https://www.facebook.com/sharer/sharer.php?" + new URLSearchParams({ u: url }) : "https://www.facebook.com/") : "https://www.instagram.com/", "_blank", "noopener");
+}
+$("shareFb").onclick = () => shareTo("fb");
+$("shareIg").onclick = () => shareTo("ig");
 function preview() { clearTimeout(timer); timer = setTimeout(() => { $("view").srcdoc = buildSite(i => photos[i].data); saveMedia(); queueShot(); }, 150); }
 /* Photos are too big for localStorage, so photos and videos live in IndexedDB */
 let mediaReady = false, savedMedia = "";
