@@ -1,8 +1,8 @@
 /* Popit service worker. Network first, so updates show at once; saved copy for offline use. */
 const PREFIX = "popit:";            /* the origin is shared with other apps: only ever touch our own caches */
-const CACHE = PREFIX + "v1";
+const CACHE = PREFIX + "v2";
 const FILES = ["./","index.html","pop.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-32.png","favicon.ico","og.png"];
-const LIBS = ["https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js","https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"];
+const LIBS = ["https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js","https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js","https://cdn.jsdelivr.net/npm/html2canvas-pro@2.6.6/dist/html2canvas-pro.min.js"];
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
   await Promise.allSettled(FILES.map(f => c.add(new Request(f, { cache: "reload" }))));
