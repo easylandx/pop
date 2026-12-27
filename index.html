@@ -1725,7 +1725,7 @@ function pwaFiles(photoNames) {
   const a = $("accent").value, fg = lum(a) > .3 ? "#1d1020" : "#ffffff";
   const letter = (title.match(/[\p{L}\p{N}]/u) || ["P"])[0].toUpperCase();
   const icon = (n, purpose) => ({ src:`./icon-${n}.png`, sizes:`${n}x${n}`, type:"image/png", purpose });
-  const manifest = { name:title, short_name:[...title].slice(0,12).join("").trim(), lang, id:"./", start_url:"./", scope:"./", display:"standalone",
+  const manifest = { name:title, short_name:[...title].slice(0,12).join("").trim(), lang, start_url:"./", scope:"./", display:"standalone",
     background_color:a, theme_color:a, icons:[icon(192,"any"), icon(512,"any"), { src:"./icon-maskable-512.png", sizes:"512x512", type:"image/png", purpose:"maskable" }] };
   const files = [["manifest.webmanifest", enc.encode(JSON.stringify(manifest))],
     ["icon-192.png", iconPng(192, letter, a, fg, "any")], ["icon-512.png", iconPng(512, letter, a, fg, "any")], ["icon-maskable-512.png", iconPng(512, letter, a, fg, "maskable")], ["apple-touch-icon.png", iconPng(180, letter, a, fg, "apple")]];
